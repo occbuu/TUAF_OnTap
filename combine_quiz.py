@@ -13,6 +13,8 @@ Cách dùng:
 Ảnh trong đề (nếu có) được lưu vào thư mục images/ và gắn field tùy chọn
 "images" trong JSON — câu không có ảnh giữ nguyên schema/cách hiển thị cũ.
 Tài khoản eTUAF (.env): chỉ đăng nhập khi đề có ảnh chưa có file local.
+Câu trùng chỉ bị bỏ khi cùng đề VÀ cùng các lựa chọn (cùng đề khác đáp án vẫn giữ).
+Câu Moodle chưa hiện đáp án đúng thì không thêm. Câu đã có mà thiếu đáp án sẽ được cập nhật khi quét lại.
 
 Yêu cầu:
     pip install beautifulsoup4
@@ -114,6 +116,52 @@ def get_text(tag) -> str:
 
 def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
+
+def question_key(text: str, answers=None) -> str:
+    """Khóa trùng: cùng đề VÀ cùng tập lựa chọn (thứ tự A/B/C/D không tính).
+    Cùng đề nhưng khác nội dung đáp án vẫn được giữ."""
+    parts = [normalize(text or "")]
+    if answers:
+        parts.append(" || ".join(sorted(normalize(a) for a in answers)))
+    return "\n".join(parts)
+
+def stem_key(text: str) -> str:
+    return normalize(text or "")
+
+def parsed_has_correct(q: dict) -> bool:
+    """Moodle đã hiện đáp án đúng và khớp được với một lựa chọn."""
+    return bool(q.get("answers")) and int(q.get("correct_index", -1)) >= 0
+
+def existing_missing_correct(eq: dict) -> bool:
+    answers = eq.get("answers") or []
+    try:
+        correct = int(eq.get("correct", -1))
+    except (TypeError, ValueError):
+        correct = -1
+    return (not answers) or correct < 0
+
+def fill_answers_from_parsed(eq: dict, q: dict) -> bool:
+    """Điền đáp án/giải thích vào câu đã có (khi trước đó chưa có). Trả về True nếu đổi."""
+    if not parsed_has_correct(q):
+        return False
+    changed = False
+    answers = list(q["answers"])
+    correct = int(q["correct_index"])
+    if eq.get("answers") != answers:
+        eq["answers"] = answers
+        changed = True
+    if eq.get("correct") != correct:
+        eq["correct"] = correct
+        changed = True
+    fb = (q.get("feedback") or "").strip()
+    if fb and not (eq.get("explanation") or "").strip():
+        eq["explanation"] = fb
+        changed = True
+    ref = (q.get("reference") or "").strip()
+    if ref and not (eq.get("reference") or "").strip():
+        eq["reference"] = ref
+        changed = True
+    return changed
 
 
 # ── Ảnh trong đề Moodle (field JSON tùy chọn, không bắt buộc) ──
@@ -437,8 +485,12 @@ def read_existing_output(filepath: Path):
         last_id = 0
         for blk in soup.find_all("div", class_="question-block"):
             qtag = blk.find("div", class_="question-text")
+            answers = [
+                get_text(a)
+                for a in blk.select(".answer-text, .answer-item .answer-text")
+            ]
             if qtag:
-                existing_texts.add(normalize(get_text(qtag)))
+                existing_texts.add(question_key(get_text(qtag), answers or None))
             mid = re.match(r"q(\d+)", blk.get("id", ""))
             if mid:
                 last_id = max(last_id, int(mid.group(1)))
@@ -461,7 +513,7 @@ def read_existing_output(filepath: Path):
                   "(vd: file có thể đã bị trình soạn thảo format lại).")
             sys.exit(1)
 
-    existing_texts = {normalize(q["text"]) for q in data}
+    existing_texts = {question_key(q.get("text", ""), q.get("answers")) for q in data}
     last_id = max((q["id"] for q in data), default=0)
     return data, existing_texts, last_id
 
@@ -993,8 +1045,16 @@ def main():
     # ── Trích câu hỏi mới ──
     new_qs     = []
     seen_in_new = set()
-    image_map  = {}   # normalize(text) -> [image paths]
+    image_map  = {}   # question_key(text, answers) -> [image paths]
+    image_map_stem = {}  # stem_key -> [image paths] (câu cũ chưa có đáp án)
     img_ok = img_miss = 0
+    answers_updated = 0
+
+    existing_by_key = {}
+    existing_by_stem = {}
+    for eq in existing_qs:
+        existing_by_key[question_key(eq.get("text", ""), eq.get("answers"))] = eq
+        existing_by_stem.setdefault(stem_key(eq.get("text", "")), []).append(eq)
 
     for filepath in input_files:
         fname = os.path.basename(filepath)
@@ -1004,27 +1064,64 @@ def main():
             print(f"  [!] Lỗi đọc {fname}: {e}")
             continue
 
-        new_cnt = dup_exist = dup_new = 0
+        new_cnt = dup_exist = dup_new = skip_no_ans = upd_cnt = 0
         for q in qs:
-            norm = normalize(q["question_text"])
+            qkey = question_key(q["question_text"], q.get("answers"))
+            stem = stem_key(q["question_text"])
+            has_correct = parsed_has_correct(q)
             if q.get("images"):
-                image_map[norm] = q["images"]
+                image_map[qkey] = q["images"]
+                image_map_stem[stem] = q["images"]
                 for src in q["images"]:
                     s = str(src)
                     if s.startswith("images/") or s.startswith("data:"):
                         img_ok += 1
                     else:
                         img_miss += 1
-            if norm in existing_texts:
-                dup_exist += 1
-            elif norm in seen_in_new:
-                dup_new += 1
-            else:
-                new_qs.append(q)
-                seen_in_new.add(norm)
-                new_cnt += 1
 
-        print(f"  {fname}: {len(qs)} câu | mới: {new_cnt} | trùng output: {dup_exist} | trùng nhau: {dup_new}")
+            target = existing_by_key.get(qkey)
+            if target is None:
+                for eq in existing_by_stem.get(stem, []):
+                    if existing_missing_correct(eq):
+                        target = eq
+                        break
+
+            if target is not None:
+                if has_correct and existing_missing_correct(target):
+                    old_key = question_key(target.get("text", ""), target.get("answers"))
+                    if fill_answers_from_parsed(target, q):
+                        new_key = question_key(target.get("text", ""), target.get("answers"))
+                        existing_texts.discard(old_key)
+                        existing_texts.add(new_key)
+                        existing_by_key.pop(old_key, None)
+                        existing_by_key[new_key] = target
+                        answers_updated += 1
+                        upd_cnt += 1
+                    else:
+                        dup_exist += 1
+                else:
+                    dup_exist += 1
+                continue
+
+            if not has_correct:
+                skip_no_ans += 1
+                continue
+
+            if qkey in seen_in_new:
+                dup_new += 1
+                continue
+
+            new_qs.append(q)
+            seen_in_new.add(qkey)
+            new_cnt += 1
+
+        extra = []
+        if upd_cnt:
+            extra.append(f"cập nhật đáp án: {upd_cnt}")
+        if skip_no_ans:
+            extra.append(f"bỏ (chưa có đáp án): {skip_no_ans}")
+        extra_s = (" | " + " | ".join(extra)) if extra else ""
+        print(f"  {fname}: {len(qs)} câu | mới: {new_cnt} | trùng output: {dup_exist} | trùng nhau: {dup_new}{extra_s}")
 
     print(f"\nTổng câu mới: {len(new_qs)}")
     if image_map:
@@ -1033,10 +1130,12 @@ def main():
             print("  [!] Moodle chặn tải ảnh khi chưa đăng nhập.")
             print("      Lưu lại trang dạng 'Webpage, Complete' (có thư mục *_files) rồi chạy lại.")
 
-    # Gắn ảnh vào câu đã có (không đổi id/text/đáp án)
+    # Gắn ảnh vào câu đã có (không đổi id/text nếu đã đủ đáp án)
     images_updated = 0
     for eq in existing_qs:
-        imgs = image_map.get(normalize(eq.get("text", "")))
+        imgs = image_map.get(question_key(eq.get("text", ""), eq.get("answers")))
+        if not imgs:
+            imgs = image_map_stem.get(stem_key(eq.get("text", "")))
         if not imgs:
             continue
         imgs = [html_image_src(s) for s in imgs]
@@ -1045,13 +1144,15 @@ def main():
             images_updated += 1
     if images_updated:
         print(f"Đã bổ sung ảnh cho {images_updated} câu đã có.")
+    if answers_updated:
+        print(f"Đã cập nhật đáp án cho {answers_updated} câu đã có.")
 
     imaged_ids = [eq["id"] for eq in existing_qs if eq.get("images")]
     if imaged_ids:
         print("Câu có hình: " + ", ".join(f"q{i}" for i in imaged_ids))
 
-    # Không có câu mới: vẫn ghi lại nếu vừa gắn ảnh, hoặc nếu file chưa có renderer ảnh
-    need_rewrite = bool(new_qs) or bool(images_updated)
+    # Không có câu mới: vẫn ghi lại nếu vừa gắn ảnh / cập nhật đáp án, hoặc nếu file chưa có renderer ảnh
+    need_rewrite = bool(new_qs) or bool(images_updated) or bool(answers_updated)
     if not need_rewrite and existing_qs and image_map:
         old_html = output_file.read_text(encoding="utf-8") if output_file.exists() else ""
         if ".q-images" not in old_html or "q.images" not in old_html:
