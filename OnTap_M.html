@@ -1,1863 +1,395 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ôn Tập - Vệ sinh gia súc (100 câu)</title>
-    <style>
-      :root {
-        --blue: #2563eb;
-        --blue-dark: #1e40af;
-        --blue-bg: #eff6ff;
-        --green: #16a34a;
-        --green-bg: #f0fdf4;
-        --green-bd: #86efac;
-        --yellow-bg: #fefce8;
-        --yellow-bd: #fde047;
-        --gray: #6b7280;
-        --gray-lt: #f3f4f6;
-        --border: #e5e7eb;
-        --text: #111827;
-        --radius: 12px;
-        --shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06);
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      body {
-        font-family:
-          "Segoe UI",
-          system-ui,
-          -apple-system,
-          sans-serif;
-        background: #f1f5f9;
-        color: var(--text);
-        line-height: 1.65;
-        font-size: 15px;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập - Vệ sinh gia súc (200 câu)</title>
+<style>
+:root {
+  --blue:      #2563eb;
+  --blue-dark: #1e40af;
+  --blue-bg:   #eff6ff;
+  --green:     #16a34a;
+  --green-bg:  #f0fdf4;
+  --green-bd:  #86efac;
+  --yellow-bg: #fefce8;
+  --yellow-bd: #fde047;
+  --gray:      #6b7280;
+  --gray-lt:   #f3f4f6;
+  --border:    #e5e7eb;
+  --text:      #111827;
+  --radius:    12px;
+  --shadow:    0 1px 4px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #f1f5f9; color: var(--text);
+  line-height: 1.65; font-size: 15px;
+}
 
-      /* ── HEADER ── */
-      .page-header {
-        background: linear-gradient(
-          135deg,
-          var(--blue-dark) 0%,
-          var(--blue) 100%
-        );
-        color: #fff;
-        padding: 28px 20px 22px;
-        text-align: center;
-        position: relative;
-      }
-      .page-header h1 {
-        font-size: clamp(1.1em, 4vw, 1.7em);
-        font-weight: 700;
-        margin-bottom: 5px;
-      }
-      .page-header p {
-        opacity: 0.85;
-        font-size: 0.88em;
-      }
-      .back-btn {
-        position: absolute;
-        left: 14px;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(255, 255, 255, 0.18);
-        border: 1.5px solid rgba(255, 255, 255, 0.35);
-        color: #fff;
-        padding: 6px 13px;
-        border-radius: 7px;
-        text-decoration: none;
-        font-size: 0.82em;
-        font-weight: 600;
-        white-space: nowrap;
-        transition: background 0.15s;
-        line-height: 1.4;
-      }
-      .back-btn:hover {
-        background: rgba(255, 255, 255, 0.3);
-      }
-      @media (max-width: 480px) {
-        .back-btn {
-          position: static;
-          transform: none;
-          display: inline-block;
-          margin-bottom: 10px;
-          font-size: 0.8em;
-        }
-        .page-header {
-          padding-top: 16px;
-        }
-      }
+/* ── HEADER ── */
+.page-header {
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+  color: #fff; padding: 28px 20px 22px; text-align: center;
+  position: relative;
+}
+.page-header h1 { font-size: clamp(1.1em, 4vw, 1.7em); font-weight: 700; margin-bottom: 5px; }
+.page-header p  { opacity: .85; font-size: .88em; }
+.back-btn {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.18); border: 1.5px solid rgba(255,255,255,.35);
+  color: #fff; padding: 6px 13px; border-radius: 7px;
+  text-decoration: none; font-size: .82em; font-weight: 600;
+  white-space: nowrap; transition: background .15s; line-height: 1.4;
+}
+.back-btn:hover { background: rgba(255,255,255,.3); }
+@media (max-width: 480px) {
+  .back-btn { position: static; transform: none; display: inline-block;
+              margin-bottom: 10px; font-size: .8em; }
+  .page-header { padding-top: 16px; }
+}
 
-      /* ── SEARCH BAR ── */
-      .search-wrap {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        background: #fff;
-        border-bottom: 1px solid var(--border);
-        padding: 10px 16px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      }
-      .search-inner {
-        max-width: 860px;
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .search-box {
-        flex: 1;
-        position: relative;
-      }
-      .search-box input {
-        width: 100%;
-        padding: 9px 36px 9px 38px;
-        border: 1.5px solid var(--border);
-        border-radius: 8px;
-        font-size: 0.95em;
-        outline: none;
-        background: var(--gray-lt);
-        transition:
-          border-color 0.15s,
-          background 0.15s;
-        -webkit-appearance: none;
-      }
-      .search-box input:focus {
-        border-color: var(--blue);
-        background: #fff;
-      }
-      .search-icon {
-        position: absolute;
-        left: 11px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--gray);
-        pointer-events: none;
-        font-size: 1em;
-      }
-      .search-clear {
-        position: absolute;
-        right: 9px;
-        top: 50%;
-        transform: translateY(-50%);
-        background: none;
-        border: none;
-        cursor: pointer;
-        color: var(--gray);
-        font-size: 1.1em;
-        padding: 2px 4px;
-        display: none;
-        line-height: 1;
-        border-radius: 50%;
-      }
-      .search-clear:hover {
-        color: #111;
-        background: var(--gray-lt);
-      }
-      .search-count {
-        white-space: nowrap;
-        font-size: 0.88em;
-        color: var(--gray);
-        min-width: 90px;
-        text-align: right;
-      }
-      .search-count strong {
-        color: var(--blue-dark);
-      }
+/* ── SEARCH BAR ── */
+.search-wrap {
+  position: sticky; top: 0; z-index: 100;
+  background: #fff; border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.search-inner {
+  max-width: 860px; margin: 0 auto;
+  display: flex; align-items: center; gap: 10px;
+}
+.search-box { flex: 1; position: relative; }
+.search-box input {
+  width: 100%; padding: 9px 36px 9px 38px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-size: .95em; outline: none; background: var(--gray-lt);
+  transition: border-color .15s, background .15s;
+  -webkit-appearance: none;
+}
+.search-box input:focus { border-color: var(--blue); background: #fff; }
+.search-icon {
+  position: absolute; left: 11px; top: 50%;
+  transform: translateY(-50%); color: var(--gray);
+  pointer-events: none; font-size: 1em;
+}
+.search-clear {
+  position: absolute; right: 9px; top: 50%;
+  transform: translateY(-50%); background: none; border: none;
+  cursor: pointer; color: var(--gray); font-size: 1.1em;
+  padding: 2px 4px; display: none; line-height: 1; border-radius: 50%;
+}
+.search-clear:hover { color: #111; background: var(--gray-lt); }
+.search-count {
+  white-space: nowrap; font-size: .88em; color: var(--gray);
+  min-width: 90px; text-align: right;
+}
+.search-count strong { color: var(--blue-dark); }
 
-      /* ── CONTAINER ── */
-      .container {
-        max-width: 860px;
-        margin: 18px auto;
-        padding: 0 14px 80px;
-      }
+/* ── CONTAINER ── */
+.container {
+  max-width: 860px; margin: 18px auto;
+  padding: 0 14px 80px;
+}
 
-      /* ── QUESTION CARD ── */
-      .question-block {
-        background: #fff;
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        margin-bottom: 16px;
-        border-left: 4px solid var(--blue);
-        overflow: hidden;
-        transition: box-shadow 0.15s;
-      }
-      .question-block:hover {
-        box-shadow:
-          0 2px 8px rgba(0, 0, 0, 0.12),
-          0 6px 20px rgba(0, 0, 0, 0.08);
-      }
+/* ── QUESTION CARD ── */
+.question-block {
+  background: #fff; border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-bottom: 16px;
+  border-left: 4px solid var(--blue);
+  overflow: hidden;
+  transition: box-shadow .15s;
+}
+.question-block:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,.12), 0 6px 20px rgba(0,0,0,.08);
+}
 
-      .question-header {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--blue-bg);
-        padding: 8px 14px;
-        border-bottom: 1px solid #dbeafe;
-      }
-      .q-badge {
-        background: var(--blue);
-        color: #fff;
-        border-radius: 20px;
-        padding: 1px 9px;
-        font-size: 0.78em;
-        font-weight: 700;
-        letter-spacing: 0.3px;
-      }
+.question-header {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--blue-bg); padding: 8px 14px;
+  border-bottom: 1px solid #dbeafe;
+}
+.q-badge {
+  background: var(--blue); color: #fff;
+  border-radius: 20px; padding: 1px 9px;
+  font-size: .78em; font-weight: 700; letter-spacing: .3px;
+}
 
-      .question-text {
-        padding: 14px 16px 8px;
-        font-size: 1em;
-        font-weight: 500;
-        color: #1e293b;
-      }
-      .question-text mark {
-        background: #fef08a;
-        color: inherit;
-        border-radius: 3px;
-        padding: 0 2px;
-      }
-      .q-images {
-        padding: 6px 16px 12px;
-      }
-      .q-images img {
-        max-width: 100%;
-        height: auto;
-        display: block;
-        border-radius: 8px;
-        border: 1.5px solid var(--border);
-        background: #fff;
-        margin-top: 6px;
-      }
+.question-text {
+  padding: 14px 16px 8px;
+  font-size: 1em; font-weight: 500; color: #1e293b;
+}
+.question-text mark {
+  background: #fef08a; color: inherit;
+  border-radius: 3px; padding: 0 2px;
+}
+.q-images { padding: 6px 16px 12px; }
+.q-images img {
+  max-width: 100%; height: auto; display: block;
+  border-radius: 8px; border: 1.5px solid var(--border);
+  background: #fff; margin-top: 6px;
+}
 
-      /* ── ANSWERS ── */
-      .answers {
-        padding: 4px 16px 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-      .answer-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 8px 12px;
-        border-radius: 8px;
-        border: 1.5px solid var(--border);
-        background: var(--gray-lt);
-      }
-      .answer-item.correct {
-        background: var(--green-bg);
-        border-color: var(--green-bd);
-        font-weight: 600;
-      }
-      .answer-letter {
-        font-weight: 700;
-        font-size: 0.9em;
-        width: 22px;
-        flex-shrink: 0;
-        padding-top: 1px;
-        color: var(--gray);
-      }
-      .answer-item.correct .answer-letter {
-        color: var(--green);
-      }
-      .answer-text {
-        flex: 1;
-        color: #374151;
-        font-size: 0.95em;
-      }
-      .answer-item.correct .answer-text {
-        color: #14532d;
-      }
-      .answer-text mark {
-        background: #bbf7d0;
-        color: inherit;
-        border-radius: 3px;
-        padding: 0 2px;
-      }
-      .check-mark {
-        flex-shrink: 0;
-        margin-left: auto;
-        padding-left: 6px;
-        color: var(--green);
-        font-weight: 700;
-      }
+/* ── ANSWERS ── */
+.answers {
+  padding: 4px 16px 12px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.answer-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 12px; border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--gray-lt);
+}
+.answer-item.correct {
+  background: var(--green-bg);
+  border-color: var(--green-bd);
+  font-weight: 600;
+}
+.answer-letter {
+  font-weight: 700; font-size: .9em;
+  width: 22px; flex-shrink: 0; padding-top: 1px; color: var(--gray);
+}
+.answer-item.correct .answer-letter { color: var(--green); }
+.answer-text {
+  flex: 1; color: #374151; font-size: .95em;
+}
+.answer-item.correct .answer-text { color: #14532d; }
+.answer-text mark {
+  background: #bbf7d0; color: inherit;
+  border-radius: 3px; padding: 0 2px;
+}
+.check-mark {
+  flex-shrink: 0; margin-left: auto; padding-left: 6px;
+  color: var(--green); font-weight: 700;
+}
 
-      /* ── FEEDBACK ── */
-      .feedback-section {
-        background: var(--yellow-bg);
-        border-top: 1.5px solid var(--yellow-bd);
-        padding: 10px 16px;
-        font-size: 0.875em;
-        color: #44403c;
-      }
-      .feedback-section p {
-        margin: 3px 0;
-      }
-      .feedback-section strong {
-        color: #1c1917;
-      }
+/* ── FEEDBACK ── */
+.feedback-section {
+  background: var(--yellow-bg);
+  border-top: 1.5px solid var(--yellow-bd);
+  padding: 10px 16px; font-size: .875em; color: #44403c;
+}
+.feedback-section p { margin: 3px 0; }
+.feedback-section strong { color: #1c1917; }
 
-      /* ── EMPTY STATE ── */
-      #noResults {
-        display: none;
-        text-align: center;
-        padding: 60px 20px;
-        color: var(--gray);
-      }
-      #noResults .nr-icon {
-        font-size: 2.5em;
-        margin-bottom: 12px;
-      }
-      #noResults p {
-        font-size: 0.95em;
-      }
+/* ── EMPTY STATE ── */
+#noResults {
+  display: none; text-align: center;
+  padding: 60px 20px; color: var(--gray);
+}
+#noResults .nr-icon { font-size: 2.5em; margin-bottom: 12px; }
+#noResults p { font-size: .95em; }
 
-      /* ── SCROLL TOP ── */
-      #scrollTopBtn {
-        position: fixed;
-        bottom: 20px;
-        right: 16px;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: var(--blue);
-        color: #fff;
-        border: none;
-        font-size: 1.3em;
-        cursor: pointer;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4);
-        transition:
-          background 0.15s,
-          transform 0.15s;
-        z-index: 200;
-        text-decoration: none;
-        line-height: 44px;
-        text-align: center;
-      }
-      #scrollTopBtn:hover {
-        background: var(--blue-dark);
-        transform: translateY(-2px);
-      }
+/* ── SCROLL TOP ── */
+#scrollTopBtn {
+  position: fixed; bottom: 20px; right: 16px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--blue); color: #fff; border: none;
+  font-size: 1.3em; cursor: pointer; display: none;
+  align-items: center; justify-content: center;
+  box-shadow: 0 3px 10px rgba(37,99,235,.4);
+  transition: background .15s, transform .15s;
+  z-index: 200; text-decoration: none;
+  line-height: 44px; text-align: center;
+}
+#scrollTopBtn:hover { background: var(--blue-dark); transform: translateY(-2px); }
 
-      /* ── MOBILE ── */
-      @media (max-width: 600px) {
-        body {
-          font-size: 14px;
-        }
-        .page-header {
-          padding: 18px 14px 14px;
-        }
-        .container {
-          margin: 12px auto;
-          padding: 0 10px 80px;
-        }
-        .question-text {
-          padding: 12px 12px 6px;
-        }
-        .q-images {
-          padding: 4px 12px 10px;
-        }
-        .answers {
-          padding: 4px 12px 10px;
-          gap: 5px;
-        }
-        .answer-item {
-          padding: 7px 10px;
-        }
-        .feedback-section {
-          padding: 9px 12px;
-        }
-        .search-count {
-          display: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="page-header">
-      <a href="index.html" class="back-btn">&#8592; Trang ch&#7911;</a>
-      <h1>Ôn Tập Vệ sinh gia súc</h1>
-      <p>Câu hỏi trắc nghiệm có đáp án &mdash; Nguồn: LT_M01 – LT_M02</p>
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  .page-header { padding: 18px 14px 14px; }
+  .container { margin: 12px auto; padding: 0 10px 80px; }
+  .question-text { padding: 12px 12px 6px; }
+  .q-images { padding: 4px 12px 10px; }
+  .answers { padding: 4px 12px 10px; gap: 5px; }
+  .answer-item { padding: 7px 10px; }
+  .feedback-section { padding: 9px 12px; }
+  .search-count { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <a href="index.html" class="back-btn">&#8592; Trang ch&#7911;</a>
+  <h1>Ôn Tập Vệ sinh gia súc</h1>
+  <p>Câu hỏi trắc nghiệm có đáp án &mdash; Nguồn: LT_M01 – LT_M02</p>
+</div>
+
+<div class="search-wrap">
+  <div class="search-inner">
+    <div class="search-box">
+      <span class="search-icon">&#128269;</span>
+      <input type="search" id="searchInput"
+             placeholder="Tìm câu hỏi hoặc đáp án..." autocomplete="off">
+      <button class="search-clear" id="searchClear" title="Xóa">&#10005;</button>
     </div>
-
-    <div class="search-wrap">
-      <div class="search-inner">
-        <div class="search-box">
-          <span class="search-icon">&#128269;</span>
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Tìm câu hỏi hoặc đáp án..."
-            autocomplete="off"
-          />
-          <button class="search-clear" id="searchClear" title="Xóa">
-            &#10005;
-          </button>
-        </div>
-        <div class="search-count" id="searchCount">
-          <strong>100</strong> / 100 câu
-        </div>
-      </div>
+    <div class="search-count" id="searchCount">
+      <strong>200</strong> / 200 câu
     </div>
+  </div>
+</div>
 
-    <div class="container" id="questionContainer">
-      <div id="noResults">
-        <div class="nr-icon">&#128269;</div>
-        <p>Không tìm thấy câu hỏi phù hợp.</p>
-      </div>
-    </div>
+<div class="container" id="questionContainer">
+  <div id="noResults">
+    <div class="nr-icon">&#128269;</div>
+    <p>Không tìm thấy câu hỏi phù hợp.</p>
+  </div>
+</div>
 
-    <a href="#" id="scrollTopBtn" title="Lên đầu trang">&#8679;</a>
+<a href="#" id="scrollTopBtn" title="Lên đầu trang">&#8679;</a>
 
-    <script>
-      const QUESTIONS = [
-        {
-          id: 1,
-          text: "Độ ẩm thích hợp của hàng nông sản khi đem vào bảo quản, thích hợp nhất là",
-          answers: ["A. < 9%", "B. 9 – 10%", "C. 12 – 15%", "D. 10 – 12%"],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: 12 – 15% Vì: Vì hàm lượng nước trong nông sản lớn, phải phơi (sấy) lâu để giảm độ ẩm (xuống đến 12-15%).",
-          reference: "Mục 1.2.2.4.",
-        },
-        {
-          id: 2,
-          text: "Hàm lượng oxy giảm xuống đến bao nhiêu % mới gây ra phản ứng cơ thể gia súc có biểu hiện hô hấp sâu ?",
-          answers: ["A. 6%", "B. 13%", "C. 9%", "D. 15%"],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: 15% Vì: Chỉ khi lượng oxy biến động giảm xuống 15% mới gây ra phản ứng cơ thể, gia súc biểu hiện hô hấp sâu, nhịp tim tăng, mạch nhanh, quá trình oxy hoá giảm",
-          reference: "Mục 1.2.7.2",
-        },
-        {
-          id: 3,
-          text: "Chế độ nhiệt có ảnh hưởng đến chu trình nước trong tự nhiên vì",
-          answers: [
-            "A. Nhiệt độ cao hơn có thể làm tăng tốc độ bốc hơi nước ngầm, làm giảm mực nước ngầm.",
-            "B. Vì nó liên quan đến cơ chế bốc hơi, ngưng tụ nước, lượng mưa, tuyết và băng, dòng chảy, nước ngầm",
-            "C. Chế độ nhiệt ảnh hưởng đến sự phân bố và cường độ mưa.",
-            "D. Chế độ nhiệt ảnh hưởng đến dòng chảy sông và suối thông qua tác động đến lượng mưa và tan chảy băng tuyết.",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Vì nó liên quan đến cơ chế bốc hơi, ngưng tụ nước, lượng mưa, tuyết và băng, dòng chảy, nước ngầm Vì: Vì nó liên quan đến cơ chế bốc hơi, ngưng tụ nước, lượng mưa, tuyết và băng, dòng chảy, nước ngầm",
-          reference: "Mục 1.2.1.",
-        },
-        {
-          id: 4,
-          text: "Hàm lượng khí CO2 tăng đến bao nhiêu thì bắt đầu có ảnh hưởng đến cơ năng hô hấp của gia súc?",
-          answers: ["A. 3 – 5 %", "B. 0,25 – 0,3%", "C. 1%", "D. 0,03%"],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: 0,25 – 0,3% Vì: Vì chỉ tiêu vệ sinh chất khí CO2 cho phép trong khu vực chuồng nuôi từ 0,25-0,3%",
-          reference: "Mục 1.2.7.2",
-        },
-        {
-          id: 5,
-          text: "Thức ăn thô xanh bảo quản tốt nhất trong điều kiện độ ẩm không khí",
-          answers: [
-            "A. Từ 60 – 70%",
-            "B. Từ 75 – 85%",
-            "C. Từ 65 – 75%",
-            "D. Từ 80 – 90%",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Từ 80 – 90% Vì: Vì độ ẩm thấp sẽ làm cho thức ăn xanh bị mất nước do quá trình bốc hơi lớn, dẫn tới khô héo, vàng úa, giảm chất lượng",
-          reference: "Mục 1.2.2.4.",
-        },
-        {
-          id: 6,
-          text: "Hàm lượng khí CO 2 tăng đến bao nhiêu thì gia súc rơi vào trạng thái trúng độc cấp tính ?",
-          answers: ["A. 14 – 16%", "B. 3 – 5%", "C. 5 – 8%", "D. 15%"],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: 5 – 8% Vì: Vì CO 2 hòa tan trong máu tạo thành axit carbonic, làm tăng độ axit của máu. Gây sản sinh độc tố trong máu, làm cho gia súc trúng độc cấp tính",
-          reference: "Mục 1.2.7.2.",
-        },
-        {
-          id: 7,
-          text: "Quá trình oxy hoá của cơ thể gia súc bị ngừng trệ khi hàm lượng khí CO là bao nhiêu?",
-          answers: ["A. 0,25 – 0,30%", "B. 0,01%", "C. 1%", "D. 0,03%"],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: 0,01% Vì: Khi nồng độ CO 2 trong không khí tăng cao, nó sẽ làm giảm lượng oxy có sẵn cho gia súc hô hấp. O 2 dư thừa trong máu có thể làm thay đổi độ pH, dẫn đến tình trạng nhiễm toan. ồng độ CO 2 quá cao có thể gây ức chế hệ thần kinh trung ương, dẫn đến các triệu chứng như khó thở, co giật và thậm chí tử vong",
-          reference: "Mục 1.2.7.2.",
-        },
-        {
-          id: 8,
-          text: "Nguồn gốc của bụi trong chuồng nuôi gia súc chủ yếu là",
-          answers: [
-            "A. Từ gia súc, đệm lót, chất thải",
-            "B. Từ các chất hoá học sát trùngTừ dụng cụ chăn nuôi",
-            "C. Do vệ sinh không sạch sẽ",
-            "D. Từ đất",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Từ gia súc, đệm lót, chất thải Vì: Vì các hoạt động hàng ngày của con vật là nguyên nhân hình thành và phát sinh ra bụi",
-          reference: "Mục 1.2.5.1.",
-        },
-        {
-          id: 9,
-          text: "Yếu tố nào là một trong những điều kiện quan trọng ảnh hưởng sâu sắc nhất đến sự tồn tại, sinh trưởng và phát triển của sinh vật?",
-          answers: ["A. Dinh dưỡng", "B. Nước", "C. Không khí", "D. Oxi"],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Không khí Vì: Vì thành phần của không khí là môi trường sống quan trọng đối với VSV. Đặc biệt là nhiệt độ và ẩm độ của không khí",
-          reference: "Mục 1.2.5.2",
-        },
-        {
-          id: 10,
-          text: "Độ ẩm thích hợp trong chuồng nuôi trâu bò là",
-          answers: ["A. 80 – 85%", "B. 62 – 95%", "C. 75 – 80%", "D. 62 – 75%"],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: 80 – 85% Vì: Vì nếu ấm độ cao hơn 85% sẽ là môi trường thuận lợi cho VSV gây bệnh cho vật nuôi.",
-          reference: "Mục 1.2.2.4",
-        },
-        {
-          id: 11,
-          text: "Tiêu chuẩn vệ sinh của tiếng ồn ở mức cho phép đối với cơ thể gia súc tối đa là :",
-          answers: [
-            "A. 50 – 70dB",
-            "B. 40 – 50dB",
-            "C. 30 – 40dB",
-            "D. 40 – 60 dB",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: 40 – 50dB Vì: Nếu giới hạn tiếng ồn vượt quá ngưỡng giới hạn tối đa cho phép sẽ ảnh hưởng nghiêm trọng đến cơ thể vật nuôi",
-          reference: "Mục 1.2.6",
-        },
-        {
-          id: 12,
-          text: "Vùng nhiệt độ dễ chịu của động vật trưởng thành là bao nhiêu ?",
-          answers: [
-            "A. Từ 10 – 30 o C",
-            "B. Từ 21 – 26 o C",
-            "C. Từ 18 – 24 o C",
-            "D. Từ 15 – 30 o C",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Từ 21 – 26 o C Vì: Ở khu nhiệt này động vật cảm thấy dễ chịu, khoẻ mạnh, sự sinh trưởng, phát triển, sản xuất đều đạt ở mức cao nhất.",
-          reference: "Mục 1.2.1.3",
-        },
-        {
-          id: 13,
-          text: "Thân nhiệt tăng cao một cách nhanh chóng kết hợp với loạn nhịp tuần hoàn, hô hấp là triệu chứng lâm sàng điển hình của hiện tượng ...",
-          answers: [
-            "A. Cảm lạnh",
-            "B. Cảm nắng",
-            "C. Nhiễm ký sinh trùng",
-            "D. Cảm nóng",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Cảm nóng Vì: Hậu quả của sự tích luỹ nhiệt quá cao và phản ứng điều tiết nhiệt của cơ thể động vật đối với nóng",
-          reference: "Mục 1.2.1.4.",
-        },
-        {
-          id: 14,
-          text: "Khi hơi nước chưa đạt độ bão hoà nhưng khi nhiệt độ tiếp tục xuống thấp tuy không có thêm hơi nước tăng cường nhưng hơi nước trong không khí sẽ chuyển sang trạng thái bão hoà, thời điểm đó được gọi là....",
-          answers: [
-            "A. Độ ẩm chênh lệch",
-            "B. Độ ẩm bão hoà",
-            "C. Điểm sương",
-            "D. Độ ẩm tuyệt đối",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Điểm sương Vì: Điểm sương là nhiệt độ mà tại đó không khí chứa một lượng hơi nước nhất định trở nên bão hòa. Khi nhiệt độ giảm, khả năng chứa hơi nước của không khí giảm, dẫn đến tăng độ ẩm tương đối và đạt trạng thái bão hòa tại điểm sương.",
-          reference: "Mục 1.2.2.1",
-        },
-        {
-          id: 15,
-          text: "Quá trình toả nhiệt của cơ thể gia súc theo phương thức bốc hơi bị cản trở là do:",
-          answers: [
-            "A. Nhiệt độ cao, ẩm độ thấp",
-            "B. Nhiệt độ cao, ẩm độ cao",
-            "C. Nhiệt độ thấp, ẩm độ cao",
-            "D. Nhiệt độ cao, ẩm độ thấp",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Nhiệt độ cao, ẩm độ cao Vì: Khi độ ẩm không khí cao, không khí đã chứa nhiều hơi nước, khiến cho quá trình bay hơi mồ hôi diễn ra chậm hơn.",
-          reference: "Mục 1.2.2.3",
-        },
-        {
-          id: 16,
-          text: "Nguồn nhiệt trong chuồng nuôi gia súc chịu ảnh hưởng của:",
-          answers: [
-            "A. Nhiệt độ không khí",
-            "B. Bức xạ mặt trời",
-            "C. Nhiệt độ bề mặt đất",
-            "D. Nhiệt độ không khí và thân nhiệt gia súc",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Nhiệt độ không khí và thân nhiệt gia súc Vì: Vì nhiệt độ của không khí chịu tác động của bức xạ mặt trời chiếu thẳng xuống trái đất. Nên khi nhiệt độ không khí tăn lên hay giám đi sẽ ảnh hưởng đến nhiệt độ của chuồng nuôi, nhiệt của cơ thể gia súc",
-          reference: "Mục 1.2.1.3.",
-        },
-        {
-          id: 17,
-          text: "Trong chuồng nuôi gia súc hơi nước được sản sinh ra nhiều nhất từ",
-          answers: [
-            "A. Hơi nước không khí từ ngoài đưa vào",
-            "B. Chất thải của gia súc",
-            "C. Từ cơ thể gia súc",
-            "D. Thức ăn, nước uống",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Từ cơ thể gia súc Vì: Hơi nước trong chuồng nuôi, chiếm khoảng 75% được sản sinh từ cơ thể gia súc",
-          reference: "Mục 1.2.2.4.",
-        },
-        {
-          id: 18,
-          text: "Khu nhiệt điều hoà sẽ tăng nếu gia súc ăn khẩu phần",
-          answers: [
-            "A. Duy trì",
-            "B. Duy trì và sản xuất",
-            "C. Sản xuất",
-            "D. Khẩu phần không ảnh hưởng",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Duy trì Vì: Vì quá trình tiêu hóa và chuyển hóa thức ăn tạo ra nhiệt lượng. Ngay cả với khẩu phần duy trì, các phản ứng sinh hóa vẫn diễn ra, dẫn đến tăng sinh nhiệt.",
-          reference: "Mục 1.2.1.3.",
-        },
-        {
-          id: 19,
-          text: "Địa hình cứ lên cao thêm 1000m thì nhiệt độ sẽ giảm....",
-          answers: [
-            "A. 3 – 4 o C",
-            "B. 2 – 3 o C",
-            "C. 5 – 6 o C",
-            "D. 4 – 5 o C",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: 5 – 6 o C Vì: Độ cao càng tăng thì nhiệt độ giảm đi rõ rệt",
-          reference: "Mục 1.1.2",
-        },
-        {
-          id: 20,
-          text: "Độ ẩm tương đối trong chuồng ngựa khoảng......",
-          answers: ["A. 70%", "B. 60%", "C. 80%", "D. 65 – 70%"],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: 80% Vì: Độ ẩm tương đối trong chuồng ngựa khoảng 80% là một mức lý tưởng, bởi vì nó mang lại sự cân bằng giữa việc duy trì sức khỏe của ngựa và ngăn ngừa các vấn đề liên quan đến độ ẩm.",
-          reference: "Mục 1.2.2.4.",
-        },
-        {
-          id: 21,
-          text: "Sự thay đổi áp suất không khí dẫn đến sự thay đổi:",
-          answers: [
-            "A. Hàm lượng khí Nitơ",
-            "B. Hàm lượng khí CO",
-            "C. Hàm lượng khí O 2",
-            "D. Hàm lượng khí CO 2",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Hàm lượng khí O 2 Vì: Áp suất không khí là sức nén của trọng lực không khí trên một đơn vị diện tích bề mặt tiếp xúc. Ở nơi cao thì áp suất không khí thấp, ở chỗ thấp thì có khí áp cao. Trên cùng một mặt phẳng, áp suất không khí cũng luôn thay đổi do hàm lượng hơi nước và sự chuyển động của không khí.",
-          reference: "Mục 1.2.3.2.",
-        },
-        {
-          id: 22,
-          text: ".............là chất khí không màu, rất độc với cơ quan hô hấp và thị giác",
-          answers: [
-            "A. Oxit cacbon (CO)",
-            "B. Cácbonic (CO 2 )",
-            "C. NH 3",
-            "D. H 2 S",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: NH 3 Vì: Vì NH 3 có tính ăn mòn mạnh, đặc biệt khi ở nồng độ cao. Khi tiếp xúc với các mô ẩm ướt như mắt, mũi, họng và phổi, NH 3 sẽ phản ứng với nước tạo thành amoni hydroxit (NH 4 OH), một chất kiềm mạnh.",
-          reference: "Mục 1.2.7.1.",
-        },
-        {
-          id: 23,
-          text: "Khi nhiệt độ của gió thấp hơn nhiệt độ của da sẽ dẫn tới",
-          answers: [
-            "A. Thúc đẩy quá trình toả nhiệt của cơ thể qua bức xạ nhiệt",
-            "B. Cả 3 phương án trên",
-            "C. Thúc đẩy quá trình toả nhiệt của cơ thể qua truyền dẫn đối lưu",
-            "D. Thúc đẩy quá trình toả nhiệt của cơ thể qua bốc hơi",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Thúc đẩy quá trình toả nhiệt của cơ thể qua truyền dẫn đối lưu Vì: Vì gió làm tăng tốc độ quá trình truyền nhiệt từ cơ thể ra môi trường. Cơ thể sẽ mất nhiệt nhanh hơn do sự chênh lệch nhiệt độ giữa da và không khí. Quá trình này diễn ra thông qua dẫn truyền và đối lưu nhiệt.",
-          reference: "Mục 1.2.1.5",
-        },
-        {
-          id: 24,
-          text: "Hậu quả của nhiệt độ quá cao đối với cơ thể gia súc:",
-          answers: [
-            "A. Tăng sản nhiệt, tăng hô hấp, huyết áp tăng",
-            "B. Tăng sản nhiệt, hô hấp giảm, tăng hoạt động tiết niệu, huyết áp tăng",
-            "C. Giảm sản nhiệt, giảm hô hấp, giảm tiêu hoá hấp thu",
-            "D. Giảm sản nhiệt, hô hấp tăng, khả năng tiêu hoá hấp thu kém, cử động chậm chạp",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Giảm sản nhiệt, hô hấp tăng, khả năng tiêu hoá hấp thu kém, cử động chậm chạp Vì: Vì Khi nhiệt độ môi trường quá cao, cơ thể động vật sẽ trải qua một loạt các thay đổi sinh lý để cố gắng duy trì nhiệt độ cơ thể ổn định.",
-          reference: "Mục 1.2.1.4.",
-        },
-        {
-          id: 25,
-          text: "Khi nhiệt độ không khí giảm đi 1oC tác dụng trao đổi chất sẽ tăng",
-          answers: ["A. 3 - 4%", "B. 2 – 5%", "C. 1 - 2%", "D. 5 – 6%"],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: 2 – 5% Vì: Vì khi nhiệt độ môi trường giảm xuống, cơ thể cũng có thể tăng cường quá trình đốt cháy chất béo, đặc biệt là mỡ nâu, để tạo ra nhiệt.",
-          reference: "Mục 1.2.1.3.",
-        },
-        {
-          id: 26,
-          text: "Loài vật nào lấy gián tiếp các nguyên tố hoá học trong đất qua cây cỏ?",
-          answers: [
-            "A. Gia súc nhai lại",
-            "B. Lợn",
-            "C. Gà",
-            "D. Cả 3 loài trên",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Gia súc nhai lại Vì: Vì gia súc nhai lại mới ăn cỏ Tham khảo:",
-          reference: "Mục 2.3.1.",
-        },
-        {
-          id: 27,
-          text: "Quá trình tự rửa sạch của đất chính là quá trình",
-          answers: [
-            "A. Oxy hoá các hợp chất hữu cơ",
-            "B. Vô cơ hoá các hợp chất hữu cơ",
-            "C. Phân giải hiếu khí các chất hữu cơ",
-            "D. Phân giải yếm khí các chất hữu cơ",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Vô cơ hoá các hợp chất hữu cơ Vì: Vì Quá trình tự làm sạch của đất chủ yếu dựa vào hoạt động của vi sinh vật. Vi sinh vật trong đất phân hủy các chất hữu cơ phức tạp thành các chất vô cơ đơn giản hơn như CO 2 , H 2 O, NO 3 - , NH 4 + , và các khoáng chất. Quá trình này được gọi là vô cơ hóa, và nó loại bỏ các chất ô nhiễm hữu cơ khỏi đất. Tham khảo:",
-          reference: "Mục 2.4.3.",
-        },
-        {
-          id: 28,
-          text: "Sản phẩm cuối cùng của quá trình phân giải các hợp chất hữu cơ chứa nitơ là:",
-          answers: ["A. NH 3", "B. H 2 S", "C. Cl 2", "D. NO 3"],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: NO 3 Vì: Vì NO 3 - (nitrat) là sản phẩm cuối cùng của quá trình phân giải các hợp chất hữu cơ chứa nitơ thông qua một loạt các phản ứng sinh hóa phức tạp. Quá trình này được gọi là chu trình nitơ, Tham khảo:",
-          reference: "Mục 2.3.3.",
-        },
-        {
-          id: 29,
-          text: "Độ oxy hoá của đất là chỉ tiêu gián tiếp để xác định",
-          answers: [
-            "A. Hàm lượng vi sinh vật có trong đất",
-            "B. Hàm lượng chất hữu cơ có trong đất",
-            "C. Hàm lượng oxy có trong đất",
-            "D. Cả 3 ý đều đúng",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Hàm lượng chất hữu cơ có trong đất Vì: Vì: Chất hữu cơ trong đất chứa nhiều carbon và hydro, là những nguyên tố có khả năng cung cấp electron trong các phản ứng oxy hóa khử, Khi chất hữu cơ bị phân hủy bởi vi sinh vật, electron được giải phóng, làm tăng độ oxy hóa của đất. Tham khảo:",
-          reference: "Mục 2.3.3.",
-        },
-        {
-          id: 30,
-          text: "Dạng nước mà cây trồng có thể sử dụng trực tiếp là:",
-          answers: [
-            "A. Nước liên kết",
-            "B. Cả 3 dạng đều đúng",
-            "C. Nước mao dẫn",
-            "D. Nước trọng lực",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Nước mao dẫn Vì: Nước mao dẫn di chuyển trong đất thông qua các lỗ rỗng nhỏ (mao quản) giữa các hạt đất. Sự di chuyển này diễn ra nhờ lực mao dẫn, cho phép nước di chuyển ngược chiều trọng lực, từ vùng ẩm ướt đến vùng khô ráo. Điều này giúp nước phân phối đều trong đất, cung cấp nước cho rễ cây ở mọi vị trí. Tham khảo:",
-          reference: "Mục 2.2.1",
-        },
-        {
-          id: 31,
-          text: "Về cấu tạo cơ học, đất do những viên đất hoặc những hạt đất lớn nhỏ khác nhau hợp thành. Chúng là thành phần rắn của đất, được coi là bộ xương của đất, quyết định.............",
-          answers: [
-            "A. Trạng thái không khí của đất",
-            "B. Trạng thái nước trong đất và những tính chất khác",
-            "C. Nhiệt độ của đất",
-            "D. Độ màu mỡ của đất",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Trạng thái nước trong đất và những tính chất khác Vì: nó ảnh hưởng trực tiếp đến khả năng giữ nước, thoát nước, lưu thông không khí và các quá trình hóa học, sinh học diễn ra trong đất. Tham khảo:",
-          reference: "Mục 2.2.",
-        },
-        {
-          id: 32,
-          text: "Hạt đất càng lớn, càng có nhiều...",
-          answers: ["A. SiO 2", "B. Fe", "C. O 2", "D. Ca"],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: SiO 2 Vì: Vì Các hạt lớn hơn, như cát, ít bị ảnh hưởng bởi quá trình phong hóa hóa học hơn so với các hạt nhỏ hơn. Do đó, chúng giữ lại thành phần khoáng vật ban đầu của chúng, bao gồm hàm lượng SiO 2 cao. Tham khảo:",
-          reference: "Mục 2.3",
-        },
-        {
-          id: 33,
-          text: "Hoá chất bảo vệ thực vật phun trên cây trồng sẽ rơi xuống đất khoảng",
-          answers: ["A. 30%", "B. 50%", "C. 40%", "D. 60%"],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: 50% Vì: Do sự bay hơi, rửa trôi của hóa chất hoặc sự phân hủy của hóa chất  bởi ánh sáng mặt trời, nhiệt độ, độ ẩm và các yếu tố môi trường khác. Tham khảo:",
-          reference: "Mục 2.3.3.",
-        },
-        {
-          id: 34,
-          text: "Cấu tạo cơ học của đất quyết định đến tính thấm nước và …. trong đất.",
-          answers: [
-            "A. Oxi",
-            "B. Độ thông thông thoáng",
-            "C. Độ liên kết",
-            "D. Không khí",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Độ thông thông thoáng Vì: Vì thông qua kích thước và sự phân bố của các hạt đất sẽ quyết định đến tính thấm nước và độ thông thoáng trong đất Tham khảo:",
-          reference: "Mục 2.2.1.",
-        },
-        {
-          id: 35,
-          text: "Loại chất nào có ở độ sâu 1m, chứng tỏ đất đã nhiễm bẩn từ lâu?",
-          answers: ["A. NO 2", "B. Cl 2", "C. H 2 S", "D. NO 3"],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Cl 2 Vì: Vì Clo là một nguyên tố tương đối ít di động trong đất, Do đó, khi clo xâm nhập vào đất, nó có xu hướng tích tụ tại vị trí xâm nhập hoặc di chuyển chậm theo chiều sâu. Việc phát hiện clo ở độ sâu 1m cho thấy clo đã có thời gian đủ dài để di chuyển đến độ sâu đó. Tham khảo:",
-          reference: "Mục 2.3.3.",
-        },
-        {
-          id: 36,
-          text: "Hạt đất................càng có nhiều chất dinh dưỡng cho cây trồng",
-          answers: [
-            "A. Càng nhỏ",
-            "B. Tơi xốp",
-            "C. Càng thoáng khí",
-            "D. Trung bình",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Càng nhỏ Vì: Vì: Hạt đất nhỏ, đặc biệt là hạt sét, có diện tích bề mặt lớn hơn nhiều so với hạt đất lớn như cát. Diện tích bề mặt lớn này tạo điều kiện cho các ion dinh dưỡng (như kali, canxi, magie, amoni) bám vào bề mặt hạt đất. Tham khảo:",
-          reference: "Mục 2.2.",
-        },
-        {
-          id: 37,
-          text: "Hàm lượng chất nào tăng cao trong đất, chứng tỏ đất bị ô nhiễm các hợp chất hữu cơ nguồn gốc động vật ?",
-          answers: ["A. H 2 S", "B. NH 3", "C. NO 2", "D. NO 3"],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: NH 3 Vì: Vì Các hợp chất hữu cơ động vật thường chứa hàm lượng nitơ cao. Khi các hợp chất này phân hủy, nitơ được giải phóng vào đất dưới dạng amoniac. Sự tích tụ amoniac trong đất là dấu hiệu cho thấy sự dư thừa nitơ từ nguồn gốc động vật. Tham khảo:",
-          reference: "Mục 2.3.3.",
-        },
-        {
-          id: 38,
-          text: "Tại sao hạt đất nhỏ thì lượng nước trong đất lớn",
-          answers: [
-            "A. Hạt đất càng nhỏ, hợp chất keo và mùn nhiều thì lượng chứa nước lớn.",
-            "B. Do độ liên kết của đất tốt",
-            "C. Vì khe hở đất nhỏ",
-            "D. Vì khả năng thấm hút tốt",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Hạt đất càng nhỏ, hợp chất keo và mùn nhiều thì lượng chứa nước lớn. Vì: Hạt đất càng nhỏ, hợp chất keo và mùn nhiều thì lượng chứa nước lớn. Tham khảo:",
-          reference: "Mục 2.2.1.",
-        },
-        {
-          id: 39,
-          text: "Tại sao lớp đất sâu không khí có ít O 2 và nhiều CO 2",
-          answers: [
-            "A. Ở lớp đất sâu, do ít tiếp xúc với không khí hơn, sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO 2 và giảm lượng O 2 .",
-            "B. Ở lớp đất sâu sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO 2 và giảm lượng O 2 .",
-            "C. Quá trình phân hủy chất hữu cơ bởi vi sinh vật cũng tiêu thụ O 2",
-            "D. Ở lớp đất sâu, do độ ẩm thấp, sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO 2 và giảm lượng O 2 .",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Ở lớp đất sâu, do ít tiếp xúc với không khí hơn, sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO 2 và giảm lượng O 2 . Vì: Ở lớp đất sâu, do ít tiếp xúc với không khí hơn, sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO2 và giảm lượng O 2 . Tham khảo:",
-          reference: "Mục 2.2.2.",
-        },
-        {
-          id: 40,
-          text: "Những điều kiện bất lợi cho sự sinh trưởng phát triển của vi sinh vật?",
-          answers: [
-            "A. Đất ở độ sâu 2 – 3 m",
-            "B. Đất có nhiều chất hữu cơ",
-            "C. Đất ẩm ướt",
-            "D. Đất khô",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Đất ở độ sâu 2 – 3 m Vì: Càng xuống sâu, lượng oxy trong đất càng giảm. Nhiều vi sinh vật đất là vi sinh vật hiếu khí, cần oxy để hoạt động. Ở độ sâu 2-3 mét, lượng chất hữu cơ giảm đáng kể, làm giảm nguồn thức ăn cho vi sinh vật. ự thiếu ánh sáng ở độ sâu này làm hạn chế sự phát triển của chúng. Tham khảo:",
-          reference: "Mục 2.4.1.2.",
-        },
-        {
-          id: 41,
-          text: "Thành phần gây ô nhiễm đất do chất phế thải sinh hoạt thường ở những dạng nào ?",
-          answers: [
-            "A. Chất rắn và chất khí",
-            "B. Chất rắn và chất lỏng",
-            "C. Chất rắn và vi sinh vật",
-            "D. Chất  lỏng và chất khí",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Chất rắn và chất lỏng Vì: Vì chất thải rắn khó phân hủy, chứa nhiều chất độc hại; chất thải lỏng dễ dàng thấm sâu vào lòng đất, lan rộng và gây ô nhiễm trên diện rộng và chứa nhiều chất độc hại gây ô nhiễm môi trường và ảnh hưởng đến môi trường và sức khỏe con người, động vật Tham khảo:",
-          reference: "Mục 2.5.1.",
-        },
-        {
-          id: 42,
-          text: "Nguồn gốc hữu cơ của muối Clo",
-          answers: [
-            "A. Từ các chất thải của nhà máy hoá chất",
-            "B. Từ các hợp chất Clo trong đất",
-            "C. Từ phân, nước tiểu gia súc và chất phế thải sinh hoạt",
-            "D. Tất cả các yếu tố",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Từ phân, nước tiểu gia súc và chất phế thải sinh hoạt Vì: Từ phân, nước tiểu gia súc và chất phế thải sinh hoạt, khi phân hủy các chất thải này có thể giải phóng clo hữu cơ vào môi trường. Tham khảo:",
-          reference: "Mục 2.5.1.",
-        },
-        {
-          id: 43,
-          text: "Nhóm vi sinh vật nào thường xuyên có mặt trong đất ?",
-          answers: [
-            "A. Nhóm vi sinh vật gây bệnh",
-            "B. Nhóm vi sinh vật hiếu khí",
-            "C. Nhóm vi sinh vật yếm khí",
-            "D. Nhóm vi sinh vật cố định đạm",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Nhóm vi sinh vật cố định đạm Vì: Vì để duy trì độ phì nhiêu của đất, cung cấp nitơ cho cây trồng và đảm bảo sự cân bằng của chu trình nitơ. Tham khảo:",
-          reference: "Mục 2.3.3.",
-        },
-        {
-          id: 44,
-          text: "Quá trình tự rửa sạch Clo trong đất ở độ sâu 1m phải cần đến",
-          answers: ["A. 1 năm", "B. 3 năm", "C. 4 năm", "D. 5 năm"],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: 3 năm Vì: Vì Clo là một nguyên tố tương đối ít di động trong đất, đặc biệt là khi nó liên kết với các chất hữu cơ hoặc khoáng chất. Do đó, khi clo xâm nhập vào đất, nó có xu hướng tích tụ tại vị trí xâm nhập hoặc di chuyển chậm theo chiều sâu. Tham khảo:",
-          reference: "Mục 2.3.3.",
-        },
-        {
-          id: 45,
-          text: "Chỉ tiêu nào chứng tỏ đất đã ở giai đoạn cuối cùng của quá trình nhiễm bẩn?",
-          answers: ["A. H 2 S", "B. Cl 2", "C. NO 3", "D. NO 2"],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: NO 3 Vì: Nitrat là một ion hòa tan cao, dễ dàng bị rửa trôi khỏi đất bởi nước mưa hoặc nước tưới. Do đó, sự hiện diện của nitrat trong đất có thể cho thấy rằng quá trình phân giải các hợp chất hữu cơ chứa nitơ đã diễn ra từ lâu, và nitrat đã có thời gian để tích tụ. Tham khảo:",
-          reference: "Mục 2.3.3.",
-        },
-        {
-          id: 46,
-          text: "Loại đất nào bất lợi cho vi sinh sinh vật phát triển",
-          answers: [
-            "A. Đất nhiều mùn và chất hữu cơ",
-            "B. Đất thoáng khí",
-            "C. Đất khô hoặc ngập nước",
-            "D. Đất có độ ẩm vừa phải",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Đất khô hoặc ngập nước Vì: Đất khô hạn làm giảm độ ẩm cần thiết cho các hoạt động sinh lý của vi sinh vật, bao gồm cả sự phân hủy chất hữu cơ và chu trình dinh dưỡng. Đất ngập nước thiếu oxy, tạo ra môi trường kỵ khí. Trong điều kiện thiếu oxy, hoạt động của vi sinh vật hiếu khí bị ức chế, và các quá trình sinh học quan trọng như nitrat hóa bị chậm lại. Tham khảo:",
-          reference: "Mục 2.4.1.2",
-        },
-        {
-          id: 47,
-          text: "Hàm lượng chất nào tăng cao trong đất chứng tỏ đất bị nhiễm bẩn vô cơ hoặc hữu cơ.",
-          answers: ["A. NO 3", "B. Cl 2", "C. NO 2", "D. H 2 S"],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Cl 2 Vì: Cl 2 có nguồn gốc vô cơ: Nước thải công nghiệp, Muối khoáng, Các hóa chất chứa clo, như thuốc tẩy hoặc chất khử trùng. Cl 2 có nguồn gốc hữu cơ bao gồm: Thuốc trừ sâu và thuốc diệt cỏ. Một số chất thải hữu cơ, như chất thải từ ngành công nghiệp nhựa hoặc dược phẩm, có thể chứa clo. Tham khảo:",
-          reference: "Mục 2.3.3.",
-        },
-        {
-          id: 48,
-          text: "Sự phân giải các chất hữu cơ trong điểu kiện........sẽ sản sinh nhiều CH 4 , NH 3 , H 2 S",
-          answers: [
-            "A. Hiếu khí tuỳ tiện",
-            "B. Yếm khí",
-            "C. Hiếu khí",
-            "D. Yếm khí tuỳ tiện",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Yếm khí Vì: Vì khi không có oxy, vi sinh vật yếm khí (kỵ khí) phải sử dụng các chất khác thay thế oxy để phân giải chất hữu cơ. Quá trình này tạo ra các sản phẩm phụ khác nhau, bao gồm CH 4 , NH 3 , và H 2 S. Tham khảo:",
-          reference: "Mục 2.2.2.",
-        },
-        {
-          id: 49,
-          text: "Đất có mối liên quan chặt chẽ đến khí hậu, nguồn nước, chuồng trại, bãi chăn thả, cây thức ăn  v.v... Đất cũng là môi trường ......... nên ảnh hưởng lớn đến  dịch bệnh và sức khoẻ vật nuôi",
-          answers: [
-            "A. Chứa nhiều chất độc",
-            "B. Chứa nhiều trứng giun sán",
-            "C. Chứa nhiều mầm bệnh",
-            "D. Chứa nhiều vi khuẩn",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Chứa nhiều mầm bệnh Vì: Vì đất là môi trường sống của nhiều loại VSV trong đó có VSV gây bệnh, bao gồm vi khuẩn, nấm, virus, và ký sinh trùng. Tham khảo:",
-          reference: "Mục 2.1.",
-        },
-        {
-          id: 50,
-          text: "Sự biến đổi của nhiệt độ của đất sẽ ảnh hưởng đến.....",
-          answers: [
-            "A. Quá trình điều tiết nhiệt của cơ thể gia súc",
-            "B. Quá trình tự rửa sạch của đất",
-            "C. Quá trình hoạt động của vi sinh vật",
-            "D. Quá trình oxy hoá các chất hữu cơ",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Quá trình điều tiết nhiệt của cơ thể gia súc Vì: Vì Nhiệt độ không khí là một yếu tố quan trọng ảnh hưởng đến quá trình điều tiết nhiệt của cơ thể gia súc. Tham khảo:",
-          reference: "Mục 2.2.3.",
-        },
-        {
-          id: 51,
-          text: "Nước nhiễm hợp chất vô cơ Mn, Fe cặn sẽ có màu :",
-          answers: ["A. Xanh lục", "B. Hơi xám", "C. Trắng", "D. Vàng nâu"],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Vàng nâu Vì: Vì do các phản ứng hóa học xảy ra khi chúng tiếp xúc với oxy trong không khí. Tham khảo:",
-          reference: "Mục 3.3.2.",
-        },
-        {
-          id: 52,
-          text: "Những vùng đất có nhiều quặng sắt và muối lưu huỳnh thì nước ngầm có đặc điểm:",
-          answers: [
-            "A. Màu vàng, mùi hôi",
-            "B. Màu vàng, mùi tanh",
-            "C. Màu đen, mùi hôi",
-            "D. Màu đen, mùi tanh",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Màu vàng, mùi tanh Vì: Do sự hòa tan sắt, sự hình thành khí H 2 S và các phản ứng hóa học giữa sắt và lưu huỳnh. Tham khảo:",
-          reference: "Mục 3.2.2.",
-        },
-        {
-          id: 53,
-          text: "Tổng số vi khuẩn hiếu khí cho phép trong nước giếng :",
-          answers: [
-            "A. 200 – 300 vi khuẩn/ml",
-            "B. 300 – 400 vi khuẩn/ml",
-            "C. 100 – 200 vi khuẩn/ml",
-            "D. 100 – 1000 vi khuẩn/ml",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: 100 – 1000 vi khuẩn/ml Vì: Vì Nước giếng bị ô nhiễm vi khuẩn có thể gây ra các bệnh đường ruột và các vấn đề sức khỏe khác. Tham khảo:",
-          reference: "Mục 3.5.",
-        },
-        {
-          id: 54,
-          text: "Nhiệt độ nước uống thích hợp đối với gia súc non là :",
-          answers: [
-            "A. Từ 30 – 35 o C",
-            "B. Từ 22 – 28 o C",
-            "C. Từ 28 – 30 o C",
-            "D. Từ 20 – 25 o C",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Từ 30 – 35 o C Vì: Vì đối với gia súc non trong những ngày đầu đời, khi chúng chưa có khả năng điều chỉnh nhiệt độ cơ thể tốt, dẫn đến dễ mắc bệnh Tham khảo:",
-          reference: "Mục 2.2.3.",
-        },
-        {
-          id: 55,
-          text: "Độ cứng vĩnh cửu của nước........",
-          answers: [
-            "A. Do các muối Ca++, Mg++ quyết định",
-            "B. Chủ yếu do các muối sulfat hoà tan",
-            "C. Do các loại muối trên",
-            "D. Chủ yếu do các muối bicacbonat hoà tan",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Chủ yếu do các muối sulfat hoà tan Vì: Do các muối sunfat, clorua và nitrat của canxi và magie gây ra. Không thể loại bỏ bằng cách đun sôi Tham khảo:",
-          reference: "Mục 3.4.7.",
-        },
-        {
-          id: 56,
-          text: "Nước có nhiều Fe(HCO 3 ) 2 có vị:",
-          answers: ["A. Chua", "B. Đắng", "C. Tanh", "D. Chát"],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Chát Vì: Vì vị chát trong nước có nhiều Fe(HCO 3 ) 2 là do sự kết hợp của các phản ứng hóa học, bao gồm thủy phân, oxy hóa sắt và sự hiện diện của các ion kim loại khác. Tham khảo:",
-          reference: "Mục 3.3.4.",
-        },
-        {
-          id: 57,
-          text: "Nước có vai trò",
-          answers: [
-            "A. Tham gia vào quá trình trao đổi chất, chuyển hoá các chất",
-            "B. Cả 3 ý đều đúng",
-            "C. Điều hoà thân nhiệt",
-            "D. Cân bằng chất điện giải, thải chất độc ra ngoài",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Cả 3 ý đều đúng Vì: Tham gia vào quá trình trao đổi chất, chuyển hoá các chất; Cân bằng chất điện giải, thải chất độc ra ngoài và điều hòa thân nhiệt Tham khảo:",
-          reference: "Mục 3.1.",
-        },
-        {
-          id: 58,
-          text: "Chọn đáp án sai trong câu sau: Quá trình tự rửa sạch của nước:",
-          answers: [
-            "A. Phải có khoảng thời gian nhất định",
-            "B. Phải có nhiệt độ nhất định",
-            "C. Phải có quãng đường nhất định",
-            "D. Chất hữu cơ bị chuyển thành những chất vô cơ đơn giản",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Phải có nhiệt độ nhất định Vì: Nhiệt độ không liên quan đến quá trình tự rửa sạch của nước Tham khảo:",
-          reference: "Mục 3.9.2.",
-        },
-        {
-          id: 59,
-          text: "Nước có nhiều Fe(HCO 3 ) 2 có màu:",
-          answers: ["A. Đỏ gạch", "B. Hồng nhạt", "C. Vàng nâu", "D. Xanh lục"],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Vàng nâu Vì: Vì do quá trình oxy hóa sắt trong nước tạo ra một chất kết tủa có màu vàng nâu. Mặt khác Fe(OH) 3 là một chất keo, tạo thành các hạt nhỏ lơ lửng trong nước. Các hạt này tán xạ ánh sáng, khiến nước có màu vàng nâu. Tham khảo:",
-          reference: "Mục 3.3.2.",
-        },
-        {
-          id: 60,
-          text: "Độ oxy hoá của nước là",
-          answers: [
-            "A. Nhu cầu tiêu thu oxy để oxy hoá các chất vô cơ",
-            "B. Lượng oxy hoà tan trong nước",
-            "C. Lượng oxy tiêu hao dùng để oxy hoá các chất hữu cơ trong nước",
-            "D. Nhu cầu tiêu thụ oxy sinh học",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Lượng oxy tiêu hao dùng để oxy hoá các chất hữu cơ trong nước Vì: Vì Độ oxy hóa của nước là lượng oxy cần thiết để oxy hóa các chất hữu cơ và một số chất vô cơ có trong nước. Đây cũng là  một chỉ số quan trọng để đánh giá mức độ ô nhiễm của nước, đặc biệt là ô nhiễm hữu cơ. Tham khảo:",
-          reference: "Mục 3.4.8.",
-        },
-        {
-          id: 61,
-          text: "Mỗi năm nước mưa cung cấp lượng N vô cơ cho 1 ha đất là :",
-          answers: [
-            "A. 10,35 kg N",
-            "B. 15 kg N",
-            "C. 10,5 kg N",
-            "D. 10 kg N",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: 10,35 kg N Vì: Vì trong cơn giông có sấm, sét, nước mưa thường có chứa một tỷ lệ khá cao gốc NO 3 phân ly Tham khảo:",
-          reference: "Mục 3.2.1.",
-        },
-        {
-          id: 62,
-          text: "Màu thật của nước là do",
-          answers: [
-            "A. Các hợp chất nhiễm bẩn còn đang lơ lửng",
-            "B. Các hợp chất vô cơ, hữu cơ hoà tan",
-            "C. Cả 3 loại hợp chất đều đúng",
-            "D. Các hợp chất ô nhiễm hoà tan",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Các hợp chất vô cơ, hữu cơ hoà tan Vì: Trong nước có các hợp chất hòa tan như các ion kim loại như sắt, mangan có thể tạo ra màu vàng, đỏ hoặc nâu trong nước. Các chất hữu cơ tự nhiên như tanin, lignin, axit humic từ thực vật phân hủy có thể tạo ra màu vàng, nâu hoặc đen. Các hợp chất hòa tan này hấp thụ và phản xạ ánh sáng ở các bước sóng khác nhau, từ đó tạo ra màu sắc cho nước. Tham khảo:",
-          reference: "Mục 3.3.2.",
-        },
-        {
-          id: 63,
-          text: "Độ cứng tạm thời của nước....",
-          answers: [
-            "A. Chủ yếu do các muối bicacbonat hoà tan",
-            "B. Chủ yếu do các muối sulfat hoà tan",
-            "C. Do các loại muối trên",
-            "D. Do các muối Ca++, Mg++ quyết định",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Chủ yếu do các muối bicacbonat hoà tan Vì: Độ cứng tạm thời của nước chủ yếu là do các muối bicacbonat hòa tan, cụ thể là canxi bicacbonat (Ca(HCO 3 ) 2 ) và magie bicacbonat (Mg(HCO 3 ) 2 ). Tham khảo:",
-          reference: "Mục 3.4.7.",
-        },
-        {
-          id: 64,
-          text: "Trong nước ngầm lượng oxy hoà tan",
-          answers: [
-            "A. Nhiều hơn lượng CO 2",
-            "B. Rất thấp",
-            "C. Rất cao",
-            "D. Ít hơn lượng CO 2",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Rất thấp Vì: Vì nước ngầm nằm sâu trong lòng đất, hạn chế tiếp xúc trực tiếp với không khí. Điều này làm giảm khả năng oxy từ không khí hòa tan vào nước. Tham khảo:",
-          reference: "Mục 3.2.2.",
-        },
-        {
-          id: 65,
-          text: "Tại sao nước có nhiều phù sa sẽ làm cho nước đục",
-          answers: [
-            "A. Vì đất phù xa gồm các hạt đất, cát sét và các chất hữu cơ bị xói mòn từ đất đá và được dòng nước cuốn trôi",
-            "B. Vì đất phù xa có nhiều chất hữu cơ",
-            "C. Vì đất phù xa có nhiều chất hữu cơ và vô cơ",
-            "D. Vì đất phù xa gồm các hạt đất, cát sét",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Vì đất phù xa gồm các hạt đất, cát sét và các chất hữu cơ bị xói mòn từ đất đá và được dòng nước cuốn trôi Vì: Phù sa bao gồm các hạt đất, cát, sét và các chất hữu cơ nhỏ bé bị xói mòn từ đất đá và được dòng nước cuốn trôi. Khi các hạt này lơ lửng trong nước, chúng làm tán xạ ánh sáng, khiến nước không còn trong suốt mà trở nên đục Tham khảo:",
-          reference: "Mục 3.2.3.1",
-        },
-        {
-          id: 66,
-          text: "Số lượng vi khuẩn yếm khí Clostridium perfrigens cho phép trong 100 ml nước giếng :",
-          answers: ["A. 10 VK", "B. 20VK", "C. 30 VK", "D. 0 VK"],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: 0 VK Vì: Vì sự hiện diện của nó trong nước uống cho thấy sự ô nhiễm phân và có thể gây nguy hiểm cho sức khỏe con người. Tham khảo:",
-          reference: "Mục 3.5.",
-        },
-        {
-          id: 67,
-          text: "Nước sạch có độ pH:",
-          answers: ["A. 6,5 – 8", "B. 7 – 8", "C. < 7", "D. 5 – 8,5"],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: 6,5 – 8 Vì: Vì Khoảng pH này đảm bảo rằng nước không quá axit hoặc quá kiềm, giúp bảo vệ sức khỏe và tránh gây ăn mòn đường ống dẫn nước. Tham khảo:",
-          reference: "Mục 3.4.1.",
-        },
-        {
-          id: 68,
-          text: "Có mấy biện pháp tiêu độc khử trùng nước :",
-          answers: ["A. 7", "B. 4", "C. 5", "D. 6"],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: 5 Vì: (1) Dùng Clo (Cl 2 ) hoặc Hypochlorit canxi Ca(OCl) 2 ; (2) Khử trùng nước bằng ozon (O 3 ); (3) Dùng tia tử ngoại; Dùng nhiệt độ; Phương pháp lọc nước cơ học Tham khảo:",
-          reference: "Mục 3.7.7.",
-        },
-        {
-          id: 69,
-          text: "Tính chất của nước mưa",
-          answers: [
-            "A. Phụ thuộc vào tính chất của không khí",
-            "B. Tất cả các yếu tố đều đúng",
-            "C. Chứa nhiều hợp chất kim loại",
-            "D. Là nguồn nước sạch nhất có thể sử dụng trực tiếp",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Phụ thuộc vào tính chất của không khí Vì: Nước mưa trong quá trình di chuyển qua không khí sẽ hòa tan các chất trong không khí, vì thế tính chất không khí sẽ quyết định đến tính chất của nước mưa Tham khảo:",
-          reference: "Mục 3.2.1",
-        },
-        {
-          id: 70,
-          text: "Nồng độ cần thiết để đảm bảo tiêu độc, khử trùng có hiệu quả bằng nước Ozon (O 3 ) là:",
-          answers: [
-            "A. Từ 1 – 5 mg/l nước",
-            "B. Từ 1 – 3 mg/l nước",
-            "C. Từ 1 – 2 mg/l nước",
-            "D. Từ 5 – 8 mg/l nước",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Từ 1 – 5 mg/l nước Vì: Vì Ở nồng độ 1-5 mg/l, Ozon có thể tiêu diệt hầu hết các loại vi sinh vật gây bệnh, bao gồm vi khuẩn, virus, nấm và bào tử. Nó cũng có khả năng loại bỏ các chất hữu cơ gây mùi và màu trong nước. Tham khảo:",
-          reference: "Mục 3.7.7.",
-        },
-        {
-          id: 71,
-          text: "Số lượng vi khuẩn E.coli cho phép trong 100 ml nước giếng:",
-          answers: [
-            "A. 40 – 60 VK",
-            "B. 80 – 100 VK",
-            "C. < 20 VK",
-            "D. 20 – 40 VK",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: < 20 VK Vì: Vì E.coli là một loại vi khuẩn đường ruột, sự hiện diện của nó trong nước giếng cho thấy sự ô nhiễm phân và có thể gây ra các bệnh đường ruột nguy hiểm. Tham khảo:",
-          reference: "Mục 3.5.",
-        },
-        {
-          id: 72,
-          text: "nước ở trạng thái tĩnh (không chảy)",
-          answers: [
-            "A. Thường có hàm lượng chất hữu cơ cao hơn so với nước cháy",
-            "B. Thường có hàm lượng chất vô cơ cao hơn so với nước cháy",
-            "C. Thường có hàm lượng chất hữu cơ thấp hơn so với nước cháy",
-            "D. Thường có hàm lượng chất vô cơ thấp hơn so với nước cháy",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Thường có hàm lượng chất hữu cơ cao hơn so với nước cháy Vì: Trong nước tĩnh, các chất hữu cơ từ lá cây rụng, xác động vật, chất thải sinh hoạt... dễ dàng lắng đọng và tích tụ lại. Do không có dòng chảy để cuốn trôi, các chất này sẽ phân hủy tại chỗ. Tham khảo:",
-          reference: "Mục 3.5.",
-        },
-        {
-          id: 73,
-          text: "Nước có màu vàng nâu là do:",
-          answers: [
-            "A. Có nhiều vi sinh vật",
-            "B. Nhiễm Fe(HCO 3 ) 2",
-            "C. Đất sét, phù sa với nồng độ cao",
-            "D. Tất cả các yếu tố đều đúng",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Nhiễm Fe(HCO 3 ) 2 Vì: Vì do quá trình oxy hóa sắt trong nước tạo ra một chất kết tủa có màu vàng nâu. Mặt khác Fe(OH) 3 là một chất keo, tạo thành các hạt nhỏ lơ lửng trong nước. Các hạt này tán xạ ánh sáng, khiến nước có màu vàng nâu. Tham khảo:",
-          reference: "Mục 3.3.2.",
-        },
-        {
-          id: 74,
-          text: "Loại nước nào có hàm lượng Ca++, Mg++ ít nhất",
-          answers: [
-            "A. Nước mưa",
-            "B. Cả 3 loại đều sai",
-            "C. Nước ngầm",
-            "D. Nước bề mặt",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Nước mưa Vì: Vì nước mưa là nước mềm do hàm lượng  Ca++, Mg++ ít nhất Tham khảo:",
-          reference: "Mục 3.2.1.",
-        },
-        {
-          id: 75,
-          text: "Nước mưa còn được gọi là nước mềm vì trong nước mưa có:",
-          answers: [
-            "A. Nồng độ Ca++, Mg++  ít, các muối hoà tan nhiều",
-            "B. Nồng độ Ca++, Mg++  nhiều, các muối hoà tan ít",
-            "C. Nồng độ Ca++, Mg++  và các muối hoà tan nhiều",
-            "D. Nồng độ Ca++, Mg++  và các muối hoà tan ít",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Nồng độ Ca++, Mg++  và các muối hoà tan ít Vì: Nó có hàm lượng khoáng chất hòa tan thấp, đặc biệt là canxi và magiê. Tham khảo:",
-          reference: "Mục 3.2.1.",
-        },
-        {
-          id: 76,
-          text: "Chọn đáp án sai trong câu sau: Nguyên tắc quản lý vệ sinh chuồng trại:",
-          answers: [
-            "A. Xây dựng nội quy vệ sinh trong chuồng nuôi",
-            "B. Vệ sinh thú y đối với môi trường chăn nuôi",
-            "C. Gần đường quốc lộ để đi lại thuận tiện",
-            "D. Xây dựng nhà cách ly và phòng kỹ thuật thú y",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Gần đường quốc lộ để đi lại thuận tiện Vì: Chuồng trại xây dựng gần đường quốc lộ sẽ là nguy cơ tiếp xúc với dịch bệnh cho vật nuôi Tham khảo:",
-          reference: "Mục 4.1.",
-        },
-        {
-          id: 77,
-          text: "Kích thước trung bình của hố huỷ xác gia cầm:",
-          answers: [
-            "A. Kích thước mỗi chiều 1 m, độ sâu 2 – 3 m",
-            "B. Kích thước mỗi chiều 2 m, độ sâu 1,0 – 1,5 m",
-            "C. Kích thước mỗi chiều 1 m, độ sâu 1,5 – 2m",
-            "D. Kích thước mỗi chiều 2 m, độ sâu 1,5 – 2m",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Kích thước mỗi chiều 2 m, độ sâu 1,5 – 2m Vì: Vì với kích thước này mới đảm bảo mầm bệnh không thể phát sinh gây bệnh cho vật nuôi khác Tham khảo:",
-          reference: "Mục 4.7.1",
-        },
-        {
-          id: 78,
-          text: "Kiểu rãnh chìm có nắp kín gọn gàng, ít gây ô nhiễm, thiết kế phải khoa học, và hạn chế lớn là",
-          answers: [
-            "A. Không diệt được trứng giun sán",
-            "B. Xử lý vệ sinh phức tạp trong trường hợp bị tắc",
-            "C. Chi phí xây dựng tốn kém",
-            "D. Không có ánh sáng mặt trời để diệt khuẩn",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Xử lý vệ sinh phức tạp trong trường hợp bị tắc Vì: Vì rãnh chìm nằm ngầm bên dưới Tham khảo:",
-          reference: "Mục 4.5.2.5.",
-        },
-        {
-          id: 79,
-          text: "Những ngày đầu sau khi sinh trong ổ đẻ cho lợn nái phải có chụp sưởi để đảm bảo nhiêt độ thích hợp là:",
-          answers: [
-            "A. 35 – 37 o C",
-            "B. 28 – 33 o C",
-            "C. 27 – 28 o C",
-            "D. 33 – 35 o C",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: 28 – 33 o C Vì: Vì lợn con mới từ trong bụng mẹ ra ngoài môi trường nên khả năng điều tiết thân nhiệt còn kém. Nên nhiệt độ phải duy trì từ 28 – 33 o C Tham khảo:",
-          reference: "Mục 4.7.4.",
-        },
-        {
-          id: 80,
-          text: "Địa điểm xây dựng chuồng trại phải được cấp có thẩm quyền cho phép và theo...",
-          answers: [
-            "A. Địa hình khu vực",
-            "B. Hướng Đông – Nam hoặc chính Nam",
-            "C. Quy hoạch của Nhà nước",
-            "D. Quy hoạch của chính quyền địa phương",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Quy hoạch của chính quyền địa phương Vì: Theo Luật chăn nuôi 2018 quy định Tham khảo:",
-          reference: "Mục 4.1.",
-        },
-        {
-          id: 81,
-          text: "Kích thước chỗ nằm của trâu, bò trên 6 tháng tuổi:",
-          answers: [
-            "A. Chiều dài 160 – 170 cm; chiều rộng 115 – 125 cm",
-            "B. Chiều dài 170 – 190 cm; Chiều rộng 110 – 125 cm",
-            "C. Chiều dài 140 – 150 cm; chiều rộng 80 – 100 cm",
-            "D. Chiều dài 160 – 170 cm; chiều rộng 105 – 115 cm",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Chiều dài 140 – 150 cm; chiều rộng 80 – 100 cm Vì: Theo quy chuẩn về chuồng nuôi Tham khảo:",
-          reference: "Mục 4.7.1",
-        },
-        {
-          id: 82,
-          text: "Loại vật liệu nào tương đối lạnh trong mùa đông, nóng trong mùa hè ?",
-          answers: ["A. Gỗ", "B. Gạch đỏ", "C. Tre", "D. Đá"],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Đá Vì: Vì Đá là vật liệu có tính dẫn nhiệt cao Tham khảo:",
-          reference: "Mục 4.5.2.2.",
-        },
-        {
-          id: 83,
-          text: "Kích thước chỗ nằm của trâu, bò trưởng thành, bò sữa:",
-          answers: [
-            "A. Chiều dài 160 – 170 cm; chiều rộng 115 – 125 cm",
-            "B. Chiều dài 170 – 190 cm; Chiều rộng 110 – 125 cm",
-            "C. Chiều dài 140 – 150 cm; chiều rộng 80 – 100 cm",
-            "D. Chiều dài 160 – 170 cm; chiều rộng 105 – 115 cm",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Chiều dài 160 – 170 cm; chiều rộng 105 – 115 cm Vì: Theo quy chuẩn về chuồng nuôi Tham khảo:",
-          reference: "Mục 4.7.1",
-        },
-        {
-          id: 84,
-          text: "Nền chuồng bằng xi măng: Đã khắc phục được một số hạn chế của nền chuồng bằng đá, nhưng không phải loại nền chuồng ưu việt với sức khoẻ gia súc, để chống ẩm và lạnh phải ...",
-          answers: [
-            "A. Cả 3 biện pháp trên",
-            "B. Lót chuồng bằng rơm hay cỏ khô và thường xuyên thay đổi",
-            "C. Sưởi ấm cho gia súc vào mùa đông",
-            "D. Vệ sinh, tiêu độc khử trùng nền chuồng thường xuyên",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Lót chuồng bằng rơm hay cỏ khô và thường xuyên thay đổi Vì: Nền chuồng bằng xi măng vào mùa Đông vẫn làm cho gia súc dễ bị mất nhiệt do lạnh. Tham khảo:",
-          reference: "Mục 4.5.2.2.",
-        },
-        {
-          id: 85,
-          text: "Diện tích nền chuồng nuôi nhốt với quy mô đàn trung bình (100 con) là bao nhiêu ?",
-          answers: [
-            "A. 0,40 m 2 /gà",
-            "B. 0,45 m 2 /gà",
-            "C. 0,25 m 2 /gà",
-            "D. 0,35 m 2 /gà",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: 0,35 m 2 /gà Vì: Ở mật độ này mới đảm bảo cho gà sinh trưởng, phát triển tốt. Tham khảo:",
-          reference: "Mục 3.4.7.",
-        },
-        {
-          id: 86,
-          text: "Đối với gà sinh sản nuôi trên sàn gỗ, mật độ trung bình",
-          answers: [
-            "A. 0,165 m 2 sàn/gà",
-            "B. 0,175 m 2 sàn/gà",
-            "C. 0,155 m 2 sàn/gà",
-            "D. 0,185 m 2 sàn/gà",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: 0,185 m 2 sàn/gà Vì: Vì ở mật độ này sẽ đảm bảo cho gà có thể sinh trưởng tốt, không ảnh hưởng đến sức sản xuất của vật nuôi Tham khảo:",
-          reference: "Mục 4.7.4.1",
-        },
-        {
-          id: 87,
-          text: "Chọn đáp án sai trong câu sau: Vật liệu kiến trúc phải có điều kiện...",
-          answers: [
-            "A. Có sự dẫn nhiệt thấp",
-            "B. Vững chắc, có thể sử dụng được lâu dài",
-            "C. Có tính hút ẩm",
-            "D. Có tính thông thoáng khí",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Có tính hút ẩm Vì: Vật liệu kiến trúc có tính hút ẩm sẽ làm cho ẩm độ chuồng nuôi tăng, khó vệ sinh, là điều kiện thuận lợi cho mầm bệnh phát triển Tham khảo:",
-          reference: "Mục 4.5.1.",
-        },
-        {
-          id: 88,
-          text: "Nền chuồng bằng gỗ thường dùng cho loại vật nuôi nào ?",
-          answers: [
-            "A. Trâu, bò, ngựa",
-            "B. Ngựa, lợn, dê",
-            "C. Trâu, bò, lợn",
-            "D. Ngựa, dê, gà",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Ngựa, dê, gà Vì: Những động vật trên có khối lượng cơ thể nhẹ, đặc điểm phân của động vật khác với những động vật còn lại (phân dạng khô) Tham khảo:",
-          reference: "Mục 4.5.2.2.",
-        },
-        {
-          id: 89,
-          text: "Hướng Đông – Nam hoặc chính Nam có nhiều ưu điểm về ánh nắng mặt trời buổi sáng, nhiệt độ không khí và...",
-          answers: [
-            "A. Tránh nóng trong mùa hè",
-            "B. Giảm bệnh ký sinh trùng cho vật nuôi",
-            "C. Độ thông thoáng tự nhiên",
-            "D. Tránh rét trong mùa đông",
-          ],
-          correct: 2,
-          explanation:
-            "Đáp án đúng là: Độ thông thoáng tự nhiên Vì: Tận dụng được gió Đông-Nam để thông gió tự nhiên, giúp không gian luôn thoáng đãng. Hướng Nam cũng đón được gió từ nhiều hướng khác nhau, giúp không gian thông thoáng. Tham khảo:",
-          reference: "Mục 4.2.2.",
-        },
-        {
-          id: 90,
-          text: "Hướng chuồng có ảnh hưởng lớn tới...",
-          answers: [
-            "A. Độ ẩm trong chuồng nuôi",
-            "B. Nhiệt độ chuồng nuôi",
-            "C. Ánh sáng trong chuồng nuôi",
-            "D. Tiểu khí hậu chuồng nuôi",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Tiểu khí hậu chuồng nuôi Vì: Vì tiểu khí hậu chuồng nuôi bao gồm cả nhiệt độ, ẩm độ và ánh sáng của chuồng nuồi. Tham khảo:",
-          reference: "Mục 4.2.2.",
-        },
-        {
-          id: 91,
-          text: "Nếu địa thế bắt buộc, có thể hướng chuồng lệch sang phía Đông Bắc một góc nhưng không vượt quá...",
-          answers: ["A. 0 0 C", "B. 30 0 C", "C. 35 0 C", "D. 15 0 C"],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: 30 0 C Vì: Nếu vượt quá một góc 30 độ C sẽ là điều kiện bất lợi cho vật nuôi do có gió mùa đông bắc Tham khảo:",
-          reference: "Mục 4.2.2.",
-        },
-        {
-          id: 92,
-          text: "Nền chuồng phải cao hơn rãnh nước thải ở bên ngoài tối thiểu...",
-          answers: ["A. 35 cm", "B. 15 cm", "C. 30 cm", "D. 20 cm"],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: 20 cm Vì: Nếu nền chuồng độ dốc nhỏ hơn 20cm sẽ làm cho việc vệ sinh chuồng trại, thoát nước trong chuồng nuôi khó Tham khảo:",
-          reference: "Mục 4.5.2.2.",
-        },
-        {
-          id: 93,
-          text: "Khoảng cách giữa các dãy chuồng so với chiều cao của chuồng tối thiểu",
-          answers: [
-            "A. Bằng 1,5 – 2 lần",
-            "B. Bằng 1 – 1,5 lần",
-            "C. Bằng 2,5 – 3 lần",
-            "D. Bằng 2 – 2,5 lần",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Bằng 2 – 2,5 lần Vì: Ở khoảng cách này mới đảm bảo phòng chống dịch bệnh Tham khảo:",
-          reference: "Mục 4.1.2.",
-        },
-        {
-          id: 94,
-          text: "Chọn đáp án sai: Tác dụng của ánh nắng mặt trời buổi sáng ...",
-          answers: [
-            "A. Giúp hệ vi sinh vật phát triển",
-            "B. Giúp gia súc tăng cường hoạt động trao đổi chất",
-            "C. Tổng hợp vitamin D",
-            "D. Hạn chế, tiêu diệt mầm bệnh",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Giúp hệ vi sinh vật phát triển Vì: Ánh nắng có tác dụng diệt khuẩn, diệt các mầm bệnh Tham khảo:",
-          reference: "Mục 4.2.2.",
-        },
-        {
-          id: 95,
-          text: "Chất liệu và kiến trúc tường phải đảm bảo chắc chắn, hợp lý để...",
-          answers: [
-            "A. Dễ dàng vệ sinh, tiêu độc khử trùng",
-            "B. Giảm chi phí xây dựng và sửa chữa",
-            "C. Hạn chế sự xâm nhập của động vật truyền bệnh",
-            "D. Bảo vệ gia súc khi thời tiết bất thường",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Dễ dàng vệ sinh, tiêu độc khử trùng Vì: Nếu sử dụng các vật liệu không phù hợp sẽ ảnh hưởng đến quá trình vệ sinh, tiêu độc khử trùng, là nguyên nhân làm phát sinh mầm bệnh trong chuồng nuôi Tham khảo:",
-          reference: "Mục 4.5.1.",
-        },
-        {
-          id: 96,
-          text: "Kiểu rãnh nổi dễ bảo quản vệ sinh, thuận tiện khi thông tắc, lợi dụng được ánh sáng mặt trời để diệt khuẩn nhưng có hạn chế lớn là:",
-          answers: [
-            "A. Mất nhiều diện tích vận động",
-            "B. Mùi hôi thối gây ô nhiễm môi trường",
-            "C. Gia súc vận động dễ bị vướng ngã",
-            "D. Mất cảnh quan trong khu vực chăn nuôi",
-          ],
-          correct: 1,
-          explanation:
-            "Đáp án đúng là: Mùi hôi thối gây ô nhiễm môi trường Vì: Do rãnh nổi lộ thiên trên mặt đất. Tham khảo:",
-          reference: "Mục 4.5.2.5.",
-        },
-        {
-          id: 97,
-          text: "Nền chuồng và chỗ nằm của gia súc phải khô ráo, bằng phẳng, chắc chắn và không được trơn, thuận tiện cho",
-          answers: [
-            "A. Vệ sinh, tiêu độc khử trùng",
-            "B. Xây dựng và sửa chữa",
-            "C. Gia súc ra vào và người chăn nuôi thao tác",
-            "D. Tất cả các ý đều sai",
-          ],
-          correct: 0,
-          explanation:
-            "Đáp án đúng là: Vệ sinh, tiêu độc khử trùng Vì: Nền chuồng làm bằng các vật liệu khó vệ sinh sẽ ảnh hưởng đến quá trình vệ sinh, tiêu độc khử trùng chuồng trại, là nguyên nhân phát sinh dịch bệnh",
-          reference: "Mục 4.5.2.2.",
-        },
-        {
-          id: 98,
-          text: "Hố ủ hặc hầm biogas phải bố trí cách chuồng nuôi ít nhất:",
-          answers: ["A. 40 m", "B. 60 m", "C. 30 m", "D. 50 m"],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: 50 m Vì: Vì hố ủ hoặc hầm biogas là nơi có nhiều mầm bệnh, đề phòng bệnh thì phải đảm bảo khoảng cách tối thiểu. Tham khảo:",
-          reference: "Mục 4.5.2.6.",
-        },
-        {
-          id: 99,
-          text: "Hố ủ hặc hầm biogas phải bố trí cách nguồn nước sinh hoạt ít nhất",
-          answers: ["A. 80m", "B. 90m", "C. 70m", "D. 100m"],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: 100m Vì: 100m là khoảng cách tối thiểu để đảm bảo không gây ô nhiễm nguồn nước do hố ủ hoặc hầm Biogas gây ra Tham khảo:",
-          reference: "Mục 4.5.2.6.",
-        },
-        {
-          id: 100,
-          text: "Chỉ tiêu góc thấu quang cho ta biết khả năng thực tế...",
-          answers: [
-            "A. Ánh sáng chiếu vào giữa chuồng nuôi",
-            "B. Ánh sáng làm thông thoáng chuồng nuôi",
-            "C. Ánh sáng chiếu thẳng vào chuồng nuôi",
-            "D. Ánh sáng tự nhiên chiếu vào trong chuồng nuôi",
-          ],
-          correct: 3,
-          explanation:
-            "Đáp án đúng là: Ánh sáng tự nhiên chiếu vào trong chuồng nuôi Vì: Nó có ý nghĩa trong xây dựng chuồng trại: Góc thấu quang của vật liệu lợp mái, cửa sổ,... cho biết lượng ánh sáng tự nhiên có thể chiếu vào bên trong công trình. Tham khảo:",
-          reference: "Mục 4.3.3.",
-        },
-      ];
-    </script>
+<script>
+const QUESTIONS = [{"id":1,"text":"Độ ẩm thích hợp của hàng nông sản khi đem vào bảo quản, thích hợp nhất là","answers":["A. < 9%","B. 9 – 10%","C. 12 – 15%","D. 10 – 12%"],"correct":2,"explanation":"Đáp án đúng là: 12 – 15% Vì: Vì hàm lượng nước trong nông sản lớn, phải phơi (sấy) lâu để giảm độ ẩm (xuống đến 12-15%).","reference":"Mục 1.2.2.4."},{"id":2,"text":"Hàm lượng oxy giảm xuống đến bao nhiêu % mới gây ra phản ứng cơ thể gia súc có biểu hiện hô hấp sâu ?","answers":["A. 6%","B. 13%","C. 9%","D. 15%"],"correct":3,"explanation":"Đáp án đúng là: 15% Vì: Chỉ khi lượng oxy biến động giảm xuống 15% mới gây ra phản ứng cơ thể, gia súc biểu hiện hô hấp sâu, nhịp tim tăng, mạch nhanh, quá trình oxy hoá giảm","reference":"Mục 1.2.7.2"},{"id":3,"text":"Chế độ nhiệt có ảnh hưởng đến chu trình nước trong tự nhiên vì","answers":["A. Nhiệt độ cao hơn có thể làm tăng tốc độ bốc hơi nước ngầm, làm giảm mực nước ngầm.","B. Vì nó liên quan đến cơ chế bốc hơi, ngưng tụ nước, lượng mưa, tuyết và băng, dòng chảy, nước ngầm","C. Chế độ nhiệt ảnh hưởng đến sự phân bố và cường độ mưa.","D. Chế độ nhiệt ảnh hưởng đến dòng chảy sông và suối thông qua tác động đến lượng mưa và tan chảy băng tuyết."],"correct":1,"explanation":"Đáp án đúng là: Vì nó liên quan đến cơ chế bốc hơi, ngưng tụ nước, lượng mưa, tuyết và băng, dòng chảy, nước ngầm Vì: Vì nó liên quan đến cơ chế bốc hơi, ngưng tụ nước, lượng mưa, tuyết và băng, dòng chảy, nước ngầm","reference":"Mục 1.2.1."},{"id":4,"text":"Hàm lượng khí CO2 tăng đến bao nhiêu thì bắt đầu có ảnh hưởng đến cơ năng hô hấp của gia súc?","answers":["A. 3 – 5 %","B. 0,25 – 0,3%","C. 1%","D. 0,03%"],"correct":1,"explanation":"Đáp án đúng là: 0,25 – 0,3% Vì: Vì chỉ tiêu vệ sinh chất khí CO2 cho phép trong khu vực chuồng nuôi từ 0,25-0,3%","reference":"Mục 1.2.7.2"},{"id":5,"text":"Thức ăn thô xanh bảo quản tốt nhất trong điều kiện độ ẩm không khí","answers":["A. Từ 60 – 70%","B. Từ 75 – 85%","C. Từ 65 – 75%","D. Từ 80 – 90%"],"correct":3,"explanation":"Đáp án đúng là: Từ 80 – 90% Vì: Vì độ ẩm thấp sẽ làm cho thức ăn xanh bị mất nước do quá trình bốc hơi lớn, dẫn tới khô héo, vàng úa, giảm chất lượng","reference":"Mục 1.2.2.4."},{"id":6,"text":"Hàm lượng khí CO 2 tăng đến bao nhiêu thì gia súc rơi vào trạng thái trúng độc cấp tính ?","answers":["A. 14 – 16%","B. 3 – 5%","C. 5 – 8%","D. 15%"],"correct":2,"explanation":"Đáp án đúng là: 5 – 8% Vì: Vì CO 2 hòa tan trong máu tạo thành axit carbonic, làm tăng độ axit của máu. Gây sản sinh độc tố trong máu, làm cho gia súc trúng độc cấp tính","reference":"Mục 1.2.7.2."},{"id":7,"text":"Quá trình oxy hoá của cơ thể gia súc bị ngừng trệ khi hàm lượng khí CO là bao nhiêu?","answers":["A. 0,25 – 0,30%","B. 0,01%","C. 1%","D. 0,03%"],"correct":1,"explanation":"Đáp án đúng là: 0,01% Vì: Khi nồng độ CO 2 trong không khí tăng cao, nó sẽ làm giảm lượng oxy có sẵn cho gia súc hô hấp. O 2 dư thừa trong máu có thể làm thay đổi độ pH, dẫn đến tình trạng nhiễm toan. ồng độ CO 2 quá cao có thể gây ức chế hệ thần kinh trung ương, dẫn đến các triệu chứng như khó thở, co giật và thậm chí tử vong","reference":"Mục 1.2.7.2."},{"id":8,"text":"Nguồn gốc của bụi trong chuồng nuôi gia súc chủ yếu là","answers":["A. Từ gia súc, đệm lót, chất thải","B. Từ các chất hoá học sát trùngTừ dụng cụ chăn nuôi","C. Do vệ sinh không sạch sẽ","D. Từ đất"],"correct":0,"explanation":"Đáp án đúng là: Từ gia súc, đệm lót, chất thải Vì: Vì các hoạt động hàng ngày của con vật là nguyên nhân hình thành và phát sinh ra bụi","reference":"Mục 1.2.5.1."},{"id":9,"text":"Yếu tố nào là một trong những điều kiện quan trọng ảnh hưởng sâu sắc nhất đến sự tồn tại, sinh trưởng và phát triển của sinh vật?","answers":["A. Dinh dưỡng","B. Nước","C. Không khí","D. Oxi"],"correct":2,"explanation":"Đáp án đúng là: Không khí Vì: Vì thành phần của không khí là môi trường sống quan trọng đối với VSV. Đặc biệt là nhiệt độ và ẩm độ của không khí","reference":"Mục 1.2.5.2"},{"id":10,"text":"Độ ẩm thích hợp trong chuồng nuôi trâu bò là","answers":["A. 80 – 85%","B. 62 – 95%","C. 75 – 80%","D. 62 – 75%"],"correct":0,"explanation":"Đáp án đúng là: 80 – 85% Vì: Vì nếu ấm độ cao hơn 85% sẽ là môi trường thuận lợi cho VSV gây bệnh cho vật nuôi.","reference":"Mục 1.2.2.4"},{"id":11,"text":"Tiêu chuẩn vệ sinh của tiếng ồn ở mức cho phép đối với cơ thể gia súc tối đa là :","answers":["A. 50 – 70dB","B. 40 – 50dB","C. 30 – 40dB","D. 40 – 60 dB"],"correct":1,"explanation":"Đáp án đúng là: 40 – 50dB Vì: Nếu giới hạn tiếng ồn vượt quá ngưỡng giới hạn tối đa cho phép sẽ ảnh hưởng nghiêm trọng đến cơ thể vật nuôi","reference":"Mục 1.2.6"},{"id":12,"text":"Vùng nhiệt độ dễ chịu của động vật trưởng thành là bao nhiêu ?","answers":["A. Từ 10 – 30 o C","B. Từ 21 – 26 o C","C. Từ 18 – 24 o C","D. Từ 15 – 30 o C"],"correct":1,"explanation":"Đáp án đúng là: Từ 21 – 26 o C Vì: Ở khu nhiệt này động vật cảm thấy dễ chịu, khoẻ mạnh, sự sinh trưởng, phát triển, sản xuất đều đạt ở mức cao nhất.","reference":"Mục 1.2.1.3"},{"id":13,"text":"Thân nhiệt tăng cao một cách nhanh chóng kết hợp với loạn nhịp tuần hoàn, hô hấp là triệu chứng lâm sàng điển hình của hiện tượng ...","answers":["A. Cảm lạnh","B. Cảm nắng","C. Nhiễm ký sinh trùng","D. Cảm nóng"],"correct":3,"explanation":"Đáp án đúng là: Cảm nóng Vì: Hậu quả của sự tích luỹ nhiệt quá cao và phản ứng điều tiết nhiệt của cơ thể động vật đối với nóng","reference":"Mục 1.2.1.4."},{"id":14,"text":"Khi hơi nước chưa đạt độ bão hoà nhưng khi nhiệt độ tiếp tục xuống thấp tuy không có thêm hơi nước tăng cường nhưng hơi nước trong không khí sẽ chuyển sang trạng thái bão hoà, thời điểm đó được gọi là....","answers":["A. Độ ẩm chênh lệch","B. Độ ẩm bão hoà","C. Điểm sương","D. Độ ẩm tuyệt đối"],"correct":2,"explanation":"Đáp án đúng là: Điểm sương Vì: Điểm sương là nhiệt độ mà tại đó không khí chứa một lượng hơi nước nhất định trở nên bão hòa. Khi nhiệt độ giảm, khả năng chứa hơi nước của không khí giảm, dẫn đến tăng độ ẩm tương đối và đạt trạng thái bão hòa tại điểm sương.","reference":"Mục 1.2.2.1"},{"id":15,"text":"Quá trình toả nhiệt của cơ thể gia súc theo phương thức bốc hơi bị cản trở là do:","answers":["A. Nhiệt độ cao, ẩm độ thấp","B. Nhiệt độ cao, ẩm độ cao","C. Nhiệt độ thấp, ẩm độ cao","D. Nhiệt độ cao, ẩm độ thấp"],"correct":1,"explanation":"Đáp án đúng là: Nhiệt độ cao, ẩm độ cao Vì: Khi độ ẩm không khí cao, không khí đã chứa nhiều hơi nước, khiến cho quá trình bay hơi mồ hôi diễn ra chậm hơn.","reference":"Mục 1.2.2.3"},{"id":16,"text":"Nguồn nhiệt trong chuồng nuôi gia súc chịu ảnh hưởng của:","answers":["A. Nhiệt độ không khí","B. Bức xạ mặt trời","C. Nhiệt độ bề mặt đất","D. Nhiệt độ không khí và thân nhiệt gia súc"],"correct":3,"explanation":"Đáp án đúng là: Nhiệt độ không khí và thân nhiệt gia súc Vì: Vì nhiệt độ của không khí chịu tác động của bức xạ mặt trời chiếu thẳng xuống trái đất. Nên khi nhiệt độ không khí tăn lên hay giám đi sẽ ảnh hưởng đến nhiệt độ của chuồng nuôi, nhiệt của cơ thể gia súc","reference":"Mục 1.2.1.3."},{"id":17,"text":"Trong chuồng nuôi gia súc hơi nước được sản sinh ra nhiều nhất từ","answers":["A. Hơi nước không khí từ ngoài đưa vào","B. Chất thải của gia súc","C. Từ cơ thể gia súc","D. Thức ăn, nước uống"],"correct":2,"explanation":"Đáp án đúng là: Từ cơ thể gia súc Vì: Hơi nước trong chuồng nuôi, chiếm khoảng 75% được sản sinh từ cơ thể gia súc","reference":"Mục 1.2.2.4."},{"id":18,"text":"Khu nhiệt điều hoà sẽ tăng nếu gia súc ăn khẩu phần","answers":["A. Duy trì","B. Duy trì và sản xuất","C. Sản xuất","D. Khẩu phần không ảnh hưởng"],"correct":0,"explanation":"Đáp án đúng là: Duy trì Vì: Vì quá trình tiêu hóa và chuyển hóa thức ăn tạo ra nhiệt lượng. Ngay cả với khẩu phần duy trì, các phản ứng sinh hóa vẫn diễn ra, dẫn đến tăng sinh nhiệt.","reference":"Mục 1.2.1.3."},{"id":19,"text":"Địa hình cứ lên cao thêm 1000m thì nhiệt độ sẽ giảm....","answers":["A. 3 – 4 o C","B. 2 – 3 o C","C. 5 – 6 o C","D. 4 – 5 o C"],"correct":2,"explanation":"Đáp án đúng là: 5 – 6 o C Vì: Độ cao càng tăng thì nhiệt độ giảm đi rõ rệt","reference":"Mục 1.1.2"},{"id":20,"text":"Độ ẩm tương đối trong chuồng ngựa khoảng......","answers":["A. 70%","B. 60%","C. 80%","D. 65 – 70%"],"correct":2,"explanation":"Đáp án đúng là: 80% Vì: Độ ẩm tương đối trong chuồng ngựa khoảng 80% là một mức lý tưởng, bởi vì nó mang lại sự cân bằng giữa việc duy trì sức khỏe của ngựa và ngăn ngừa các vấn đề liên quan đến độ ẩm.","reference":"Mục 1.2.2.4."},{"id":21,"text":"Sự thay đổi áp suất không khí dẫn đến sự thay đổi:","answers":["A. Hàm lượng khí Nitơ","B. Hàm lượng khí CO","C. Hàm lượng khí O 2","D. Hàm lượng khí CO 2"],"correct":2,"explanation":"Đáp án đúng là: Hàm lượng khí O 2 Vì: Áp suất không khí là sức nén của trọng lực không khí trên một đơn vị diện tích bề mặt tiếp xúc. Ở nơi cao thì áp suất không khí thấp, ở chỗ thấp thì có khí áp cao. Trên cùng một mặt phẳng, áp suất không khí cũng luôn thay đổi do hàm lượng hơi nước và sự chuyển động của không khí.","reference":"Mục 1.2.3.2."},{"id":22,"text":".............là chất khí không màu, rất độc với cơ quan hô hấp và thị giác","answers":["A. Oxit cacbon (CO)","B. Cácbonic (CO 2 )","C. NH 3","D. H 2 S"],"correct":2,"explanation":"Đáp án đúng là: NH 3 Vì: Vì NH 3 có tính ăn mòn mạnh, đặc biệt khi ở nồng độ cao. Khi tiếp xúc với các mô ẩm ướt như mắt, mũi, họng và phổi, NH 3 sẽ phản ứng với nước tạo thành amoni hydroxit (NH 4 OH), một chất kiềm mạnh.","reference":"Mục 1.2.7.1."},{"id":23,"text":"Khi nhiệt độ của gió thấp hơn nhiệt độ của da sẽ dẫn tới","answers":["A. Thúc đẩy quá trình toả nhiệt của cơ thể qua bức xạ nhiệt","B. Cả 3 phương án trên","C. Thúc đẩy quá trình toả nhiệt của cơ thể qua truyền dẫn đối lưu","D. Thúc đẩy quá trình toả nhiệt của cơ thể qua bốc hơi"],"correct":2,"explanation":"Đáp án đúng là: Thúc đẩy quá trình toả nhiệt của cơ thể qua truyền dẫn đối lưu Vì: Vì gió làm tăng tốc độ quá trình truyền nhiệt từ cơ thể ra môi trường. Cơ thể sẽ mất nhiệt nhanh hơn do sự chênh lệch nhiệt độ giữa da và không khí. Quá trình này diễn ra thông qua dẫn truyền và đối lưu nhiệt.","reference":"Mục 1.2.1.5"},{"id":24,"text":"Hậu quả của nhiệt độ quá cao đối với cơ thể gia súc:","answers":["A. Tăng sản nhiệt, tăng hô hấp, huyết áp tăng","B. Tăng sản nhiệt, hô hấp giảm, tăng hoạt động tiết niệu, huyết áp tăng","C. Giảm sản nhiệt, giảm hô hấp, giảm tiêu hoá hấp thu","D. Giảm sản nhiệt, hô hấp tăng, khả năng tiêu hoá hấp thu kém, cử động chậm chạp"],"correct":3,"explanation":"Đáp án đúng là: Giảm sản nhiệt, hô hấp tăng, khả năng tiêu hoá hấp thu kém, cử động chậm chạp Vì: Vì Khi nhiệt độ môi trường quá cao, cơ thể động vật sẽ trải qua một loạt các thay đổi sinh lý để cố gắng duy trì nhiệt độ cơ thể ổn định.","reference":"Mục 1.2.1.4."},{"id":25,"text":"Khi nhiệt độ không khí giảm đi 1oC tác dụng trao đổi chất sẽ tăng","answers":["A. 3 - 4%","B. 2 – 5%","C. 1 - 2%","D. 5 – 6%"],"correct":1,"explanation":"Đáp án đúng là: 2 – 5% Vì: Vì khi nhiệt độ môi trường giảm xuống, cơ thể cũng có thể tăng cường quá trình đốt cháy chất béo, đặc biệt là mỡ nâu, để tạo ra nhiệt.","reference":"Mục 1.2.1.3."},{"id":26,"text":"Loài vật nào lấy gián tiếp các nguyên tố hoá học trong đất qua cây cỏ?","answers":["A. Gia súc nhai lại","B. Lợn","C. Gà","D. Cả 3 loài trên"],"correct":0,"explanation":"Đáp án đúng là: Gia súc nhai lại Vì: Vì gia súc nhai lại mới ăn cỏ Tham khảo:","reference":"Mục 2.3.1."},{"id":27,"text":"Quá trình tự rửa sạch của đất chính là quá trình","answers":["A. Oxy hoá các hợp chất hữu cơ","B. Vô cơ hoá các hợp chất hữu cơ","C. Phân giải hiếu khí các chất hữu cơ","D. Phân giải yếm khí các chất hữu cơ"],"correct":1,"explanation":"Đáp án đúng là: Vô cơ hoá các hợp chất hữu cơ Vì: Vì Quá trình tự làm sạch của đất chủ yếu dựa vào hoạt động của vi sinh vật. Vi sinh vật trong đất phân hủy các chất hữu cơ phức tạp thành các chất vô cơ đơn giản hơn như CO 2 , H 2 O, NO 3 - , NH 4 + , và các khoáng chất. Quá trình này được gọi là vô cơ hóa, và nó loại bỏ các chất ô nhiễm hữu cơ khỏi đất. Tham khảo:","reference":"Mục 2.4.3."},{"id":28,"text":"Sản phẩm cuối cùng của quá trình phân giải các hợp chất hữu cơ chứa nitơ là:","answers":["A. NH 3","B. H 2 S","C. Cl 2","D. NO 3"],"correct":3,"explanation":"Đáp án đúng là: NO 3 Vì: Vì NO 3 - (nitrat) là sản phẩm cuối cùng của quá trình phân giải các hợp chất hữu cơ chứa nitơ thông qua một loạt các phản ứng sinh hóa phức tạp. Quá trình này được gọi là chu trình nitơ, Tham khảo:","reference":"Mục 2.3.3."},{"id":29,"text":"Độ oxy hoá của đất là chỉ tiêu gián tiếp để xác định","answers":["A. Hàm lượng vi sinh vật có trong đất","B. Hàm lượng chất hữu cơ có trong đất","C. Hàm lượng oxy có trong đất","D. Cả 3 ý đều đúng"],"correct":1,"explanation":"Đáp án đúng là: Hàm lượng chất hữu cơ có trong đất Vì: Vì: Chất hữu cơ trong đất chứa nhiều carbon và hydro, là những nguyên tố có khả năng cung cấp electron trong các phản ứng oxy hóa khử, Khi chất hữu cơ bị phân hủy bởi vi sinh vật, electron được giải phóng, làm tăng độ oxy hóa của đất. Tham khảo:","reference":"Mục 2.3.3."},{"id":30,"text":"Dạng nước mà cây trồng có thể sử dụng trực tiếp là:","answers":["A. Nước liên kết","B. Cả 3 dạng đều đúng","C. Nước mao dẫn","D. Nước trọng lực"],"correct":2,"explanation":"Đáp án đúng là: Nước mao dẫn Vì: Nước mao dẫn di chuyển trong đất thông qua các lỗ rỗng nhỏ (mao quản) giữa các hạt đất. Sự di chuyển này diễn ra nhờ lực mao dẫn, cho phép nước di chuyển ngược chiều trọng lực, từ vùng ẩm ướt đến vùng khô ráo. Điều này giúp nước phân phối đều trong đất, cung cấp nước cho rễ cây ở mọi vị trí. Tham khảo:","reference":"Mục 2.2.1"},{"id":31,"text":"Về cấu tạo cơ học, đất do những viên đất hoặc những hạt đất lớn nhỏ khác nhau hợp thành. Chúng là thành phần rắn của đất, được coi là bộ xương của đất, quyết định.............","answers":["A. Trạng thái không khí của đất","B. Trạng thái nước trong đất và những tính chất khác","C. Nhiệt độ của đất","D. Độ màu mỡ của đất"],"correct":1,"explanation":"Đáp án đúng là: Trạng thái nước trong đất và những tính chất khác Vì: nó ảnh hưởng trực tiếp đến khả năng giữ nước, thoát nước, lưu thông không khí và các quá trình hóa học, sinh học diễn ra trong đất. Tham khảo:","reference":"Mục 2.2."},{"id":32,"text":"Hạt đất càng lớn, càng có nhiều...","answers":["A. SiO 2","B. Fe","C. O 2","D. Ca"],"correct":0,"explanation":"Đáp án đúng là: SiO 2 Vì: Vì Các hạt lớn hơn, như cát, ít bị ảnh hưởng bởi quá trình phong hóa hóa học hơn so với các hạt nhỏ hơn. Do đó, chúng giữ lại thành phần khoáng vật ban đầu của chúng, bao gồm hàm lượng SiO 2 cao. Tham khảo:","reference":"Mục 2.3"},{"id":33,"text":"Hoá chất bảo vệ thực vật phun trên cây trồng sẽ rơi xuống đất khoảng","answers":["A. 30%","B. 50%","C. 40%","D. 60%"],"correct":1,"explanation":"Đáp án đúng là: 50% Vì: Do sự bay hơi, rửa trôi của hóa chất hoặc sự phân hủy của hóa chất  bởi ánh sáng mặt trời, nhiệt độ, độ ẩm và các yếu tố môi trường khác. Tham khảo:","reference":"Mục 2.3.3."},{"id":34,"text":"Cấu tạo cơ học của đất quyết định đến tính thấm nước và …. trong đất.","answers":["A. Oxi","B. Độ thông thông thoáng","C. Độ liên kết","D. Không khí"],"correct":1,"explanation":"Đáp án đúng là: Độ thông thông thoáng Vì: Vì thông qua kích thước và sự phân bố của các hạt đất sẽ quyết định đến tính thấm nước và độ thông thoáng trong đất Tham khảo:","reference":"Mục 2.2.1."},{"id":35,"text":"Loại chất nào có ở độ sâu 1m, chứng tỏ đất đã nhiễm bẩn từ lâu?","answers":["A. NO 2","B. Cl 2","C. H 2 S","D. NO 3"],"correct":1,"explanation":"Đáp án đúng là: Cl 2 Vì: Vì Clo là một nguyên tố tương đối ít di động trong đất, Do đó, khi clo xâm nhập vào đất, nó có xu hướng tích tụ tại vị trí xâm nhập hoặc di chuyển chậm theo chiều sâu. Việc phát hiện clo ở độ sâu 1m cho thấy clo đã có thời gian đủ dài để di chuyển đến độ sâu đó. Tham khảo:","reference":"Mục 2.3.3."},{"id":36,"text":"Hạt đất................càng có nhiều chất dinh dưỡng cho cây trồng","answers":["A. Càng nhỏ","B. Tơi xốp","C. Càng thoáng khí","D. Trung bình"],"correct":0,"explanation":"Đáp án đúng là: Càng nhỏ Vì: Vì: Hạt đất nhỏ, đặc biệt là hạt sét, có diện tích bề mặt lớn hơn nhiều so với hạt đất lớn như cát. Diện tích bề mặt lớn này tạo điều kiện cho các ion dinh dưỡng (như kali, canxi, magie, amoni) bám vào bề mặt hạt đất. Tham khảo:","reference":"Mục 2.2."},{"id":37,"text":"Hàm lượng chất nào tăng cao trong đất, chứng tỏ đất bị ô nhiễm các hợp chất hữu cơ nguồn gốc động vật ?","answers":["A. H 2 S","B. NH 3","C. NO 2","D. NO 3"],"correct":1,"explanation":"Đáp án đúng là: NH 3 Vì: Vì Các hợp chất hữu cơ động vật thường chứa hàm lượng nitơ cao. Khi các hợp chất này phân hủy, nitơ được giải phóng vào đất dưới dạng amoniac. Sự tích tụ amoniac trong đất là dấu hiệu cho thấy sự dư thừa nitơ từ nguồn gốc động vật. Tham khảo:","reference":"Mục 2.3.3."},{"id":38,"text":"Tại sao hạt đất nhỏ thì lượng nước trong đất lớn","answers":["A. Hạt đất càng nhỏ, hợp chất keo và mùn nhiều thì lượng chứa nước lớn.","B. Do độ liên kết của đất tốt","C. Vì khe hở đất nhỏ","D. Vì khả năng thấm hút tốt"],"correct":0,"explanation":"Đáp án đúng là: Hạt đất càng nhỏ, hợp chất keo và mùn nhiều thì lượng chứa nước lớn. Vì: Hạt đất càng nhỏ, hợp chất keo và mùn nhiều thì lượng chứa nước lớn. Tham khảo:","reference":"Mục 2.2.1."},{"id":39,"text":"Tại sao lớp đất sâu không khí có ít O 2 và nhiều CO 2","answers":["A. Ở lớp đất sâu, do ít tiếp xúc với không khí hơn, sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO 2 và giảm lượng O 2 .","B. Ở lớp đất sâu sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO 2 và giảm lượng O 2 .","C. Quá trình phân hủy chất hữu cơ bởi vi sinh vật cũng tiêu thụ O 2","D. Ở lớp đất sâu, do độ ẩm thấp, sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO 2 và giảm lượng O 2 ."],"correct":0,"explanation":"Đáp án đúng là: Ở lớp đất sâu, do ít tiếp xúc với không khí hơn, sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO 2 và giảm lượng O 2 . Vì: Ở lớp đất sâu, do ít tiếp xúc với không khí hơn, sự trao đổi khí diễn ra chậm, dẫn đến sự tích tụ CO2 và giảm lượng O 2 . Tham khảo:","reference":"Mục 2.2.2."},{"id":40,"text":"Những điều kiện bất lợi cho sự sinh trưởng phát triển của vi sinh vật?","answers":["A. Đất ở độ sâu 2 – 3 m","B. Đất có nhiều chất hữu cơ","C. Đất ẩm ướt","D. Đất khô"],"correct":0,"explanation":"Đáp án đúng là: Đất ở độ sâu 2 – 3 m Vì: Càng xuống sâu, lượng oxy trong đất càng giảm. Nhiều vi sinh vật đất là vi sinh vật hiếu khí, cần oxy để hoạt động. Ở độ sâu 2-3 mét, lượng chất hữu cơ giảm đáng kể, làm giảm nguồn thức ăn cho vi sinh vật. ự thiếu ánh sáng ở độ sâu này làm hạn chế sự phát triển của chúng. Tham khảo:","reference":"Mục 2.4.1.2."},{"id":41,"text":"Thành phần gây ô nhiễm đất do chất phế thải sinh hoạt thường ở những dạng nào ?","answers":["A. Chất rắn và chất khí","B. Chất rắn và chất lỏng","C. Chất rắn và vi sinh vật","D. Chất  lỏng và chất khí"],"correct":1,"explanation":"Đáp án đúng là: Chất rắn và chất lỏng Vì: Vì chất thải rắn khó phân hủy, chứa nhiều chất độc hại; chất thải lỏng dễ dàng thấm sâu vào lòng đất, lan rộng và gây ô nhiễm trên diện rộng và chứa nhiều chất độc hại gây ô nhiễm môi trường và ảnh hưởng đến môi trường và sức khỏe con người, động vật Tham khảo:","reference":"Mục 2.5.1."},{"id":42,"text":"Nguồn gốc hữu cơ của muối Clo","answers":["A. Từ các chất thải của nhà máy hoá chất","B. Từ các hợp chất Clo trong đất","C. Từ phân, nước tiểu gia súc và chất phế thải sinh hoạt","D. Tất cả các yếu tố"],"correct":2,"explanation":"Đáp án đúng là: Từ phân, nước tiểu gia súc và chất phế thải sinh hoạt Vì: Từ phân, nước tiểu gia súc và chất phế thải sinh hoạt, khi phân hủy các chất thải này có thể giải phóng clo hữu cơ vào môi trường. Tham khảo:","reference":"Mục 2.5.1."},{"id":43,"text":"Nhóm vi sinh vật nào thường xuyên có mặt trong đất ?","answers":["A. Nhóm vi sinh vật gây bệnh","B. Nhóm vi sinh vật hiếu khí","C. Nhóm vi sinh vật yếm khí","D. Nhóm vi sinh vật cố định đạm"],"correct":3,"explanation":"Đáp án đúng là: Nhóm vi sinh vật cố định đạm Vì: Vì để duy trì độ phì nhiêu của đất, cung cấp nitơ cho cây trồng và đảm bảo sự cân bằng của chu trình nitơ. Tham khảo:","reference":"Mục 2.3.3."},{"id":44,"text":"Quá trình tự rửa sạch Clo trong đất ở độ sâu 1m phải cần đến","answers":["A. 1 năm","B. 3 năm","C. 4 năm","D. 5 năm"],"correct":1,"explanation":"Đáp án đúng là: 3 năm Vì: Vì Clo là một nguyên tố tương đối ít di động trong đất, đặc biệt là khi nó liên kết với các chất hữu cơ hoặc khoáng chất. Do đó, khi clo xâm nhập vào đất, nó có xu hướng tích tụ tại vị trí xâm nhập hoặc di chuyển chậm theo chiều sâu. Tham khảo:","reference":"Mục 2.3.3."},{"id":45,"text":"Chỉ tiêu nào chứng tỏ đất đã ở giai đoạn cuối cùng của quá trình nhiễm bẩn?","answers":["A. H 2 S","B. Cl 2","C. NO 3","D. NO 2"],"correct":2,"explanation":"Đáp án đúng là: NO 3 Vì: Nitrat là một ion hòa tan cao, dễ dàng bị rửa trôi khỏi đất bởi nước mưa hoặc nước tưới. Do đó, sự hiện diện của nitrat trong đất có thể cho thấy rằng quá trình phân giải các hợp chất hữu cơ chứa nitơ đã diễn ra từ lâu, và nitrat đã có thời gian để tích tụ. Tham khảo:","reference":"Mục 2.3.3."},{"id":46,"text":"Loại đất nào bất lợi cho vi sinh sinh vật phát triển","answers":["A. Đất nhiều mùn và chất hữu cơ","B. Đất thoáng khí","C. Đất khô hoặc ngập nước","D. Đất có độ ẩm vừa phải"],"correct":2,"explanation":"Đáp án đúng là: Đất khô hoặc ngập nước Vì: Đất khô hạn làm giảm độ ẩm cần thiết cho các hoạt động sinh lý của vi sinh vật, bao gồm cả sự phân hủy chất hữu cơ và chu trình dinh dưỡng. Đất ngập nước thiếu oxy, tạo ra môi trường kỵ khí. Trong điều kiện thiếu oxy, hoạt động của vi sinh vật hiếu khí bị ức chế, và các quá trình sinh học quan trọng như nitrat hóa bị chậm lại. Tham khảo:","reference":"Mục 2.4.1.2"},{"id":47,"text":"Hàm lượng chất nào tăng cao trong đất chứng tỏ đất bị nhiễm bẩn vô cơ hoặc hữu cơ.","answers":["A. NO 3","B. Cl 2","C. NO 2","D. H 2 S"],"correct":1,"explanation":"Đáp án đúng là: Cl 2 Vì: Cl 2 có nguồn gốc vô cơ: Nước thải công nghiệp, Muối khoáng, Các hóa chất chứa clo, như thuốc tẩy hoặc chất khử trùng. Cl 2 có nguồn gốc hữu cơ bao gồm: Thuốc trừ sâu và thuốc diệt cỏ. Một số chất thải hữu cơ, như chất thải từ ngành công nghiệp nhựa hoặc dược phẩm, có thể chứa clo. Tham khảo:","reference":"Mục 2.3.3."},{"id":48,"text":"Sự phân giải các chất hữu cơ trong điểu kiện........sẽ sản sinh nhiều CH 4 , NH 3 , H 2 S","answers":["A. Hiếu khí tuỳ tiện","B. Yếm khí","C. Hiếu khí","D. Yếm khí tuỳ tiện"],"correct":1,"explanation":"Đáp án đúng là: Yếm khí Vì: Vì khi không có oxy, vi sinh vật yếm khí (kỵ khí) phải sử dụng các chất khác thay thế oxy để phân giải chất hữu cơ. Quá trình này tạo ra các sản phẩm phụ khác nhau, bao gồm CH 4 , NH 3 , và H 2 S. Tham khảo:","reference":"Mục 2.2.2."},{"id":49,"text":"Đất có mối liên quan chặt chẽ đến khí hậu, nguồn nước, chuồng trại, bãi chăn thả, cây thức ăn  v.v... Đất cũng là môi trường ......... nên ảnh hưởng lớn đến  dịch bệnh và sức khoẻ vật nuôi","answers":["A. Chứa nhiều chất độc","B. Chứa nhiều trứng giun sán","C. Chứa nhiều mầm bệnh","D. Chứa nhiều vi khuẩn"],"correct":2,"explanation":"Đáp án đúng là: Chứa nhiều mầm bệnh Vì: Vì đất là môi trường sống của nhiều loại VSV trong đó có VSV gây bệnh, bao gồm vi khuẩn, nấm, virus, và ký sinh trùng. Tham khảo:","reference":"Mục 2.1."},{"id":50,"text":"Sự biến đổi của nhiệt độ của đất sẽ ảnh hưởng đến.....","answers":["A. Quá trình điều tiết nhiệt của cơ thể gia súc","B. Quá trình tự rửa sạch của đất","C. Quá trình hoạt động của vi sinh vật","D. Quá trình oxy hoá các chất hữu cơ"],"correct":0,"explanation":"Đáp án đúng là: Quá trình điều tiết nhiệt của cơ thể gia súc Vì: Vì Nhiệt độ không khí là một yếu tố quan trọng ảnh hưởng đến quá trình điều tiết nhiệt của cơ thể gia súc. Tham khảo:","reference":"Mục 2.2.3."},{"id":51,"text":"Nước nhiễm hợp chất vô cơ Mn, Fe cặn sẽ có màu :","answers":["A. Xanh lục","B. Hơi xám","C. Trắng","D. Vàng nâu"],"correct":3,"explanation":"Đáp án đúng là: Vàng nâu Vì: Vì do các phản ứng hóa học xảy ra khi chúng tiếp xúc với oxy trong không khí. Tham khảo:","reference":"Mục 3.3.2."},{"id":52,"text":"Những vùng đất có nhiều quặng sắt và muối lưu huỳnh thì nước ngầm có đặc điểm:","answers":["A. Màu vàng, mùi hôi","B. Màu vàng, mùi tanh","C. Màu đen, mùi hôi","D. Màu đen, mùi tanh"],"correct":1,"explanation":"Đáp án đúng là: Màu vàng, mùi tanh Vì: Do sự hòa tan sắt, sự hình thành khí H 2 S và các phản ứng hóa học giữa sắt và lưu huỳnh. Tham khảo:","reference":"Mục 3.2.2."},{"id":53,"text":"Tổng số vi khuẩn hiếu khí cho phép trong nước giếng :","answers":["A. 200 – 300 vi khuẩn/ml","B. 300 – 400 vi khuẩn/ml","C. 100 – 200 vi khuẩn/ml","D. 100 – 1000 vi khuẩn/ml"],"correct":3,"explanation":"Đáp án đúng là: 100 – 1000 vi khuẩn/ml Vì: Vì Nước giếng bị ô nhiễm vi khuẩn có thể gây ra các bệnh đường ruột và các vấn đề sức khỏe khác. Tham khảo:","reference":"Mục 3.5."},{"id":54,"text":"Nhiệt độ nước uống thích hợp đối với gia súc non là :","answers":["A. Từ 30 – 35 o C","B. Từ 22 – 28 o C","C. Từ 28 – 30 o C","D. Từ 20 – 25 o C"],"correct":0,"explanation":"Đáp án đúng là: Từ 30 – 35 o C Vì: Vì đối với gia súc non trong những ngày đầu đời, khi chúng chưa có khả năng điều chỉnh nhiệt độ cơ thể tốt, dẫn đến dễ mắc bệnh Tham khảo:","reference":"Mục 2.2.3."},{"id":55,"text":"Độ cứng vĩnh cửu của nước........","answers":["A. Do các muối Ca++, Mg++ quyết định","B. Chủ yếu do các muối sulfat hoà tan","C. Do các loại muối trên","D. Chủ yếu do các muối bicacbonat hoà tan"],"correct":1,"explanation":"Đáp án đúng là: Chủ yếu do các muối sulfat hoà tan Vì: Do các muối sunfat, clorua và nitrat của canxi và magie gây ra. Không thể loại bỏ bằng cách đun sôi Tham khảo:","reference":"Mục 3.4.7."},{"id":56,"text":"Nước có nhiều Fe(HCO 3 ) 2 có vị:","answers":["A. Chua","B. Đắng","C. Tanh","D. Chát"],"correct":3,"explanation":"Đáp án đúng là: Chát Vì: Vì vị chát trong nước có nhiều Fe(HCO 3 ) 2 là do sự kết hợp của các phản ứng hóa học, bao gồm thủy phân, oxy hóa sắt và sự hiện diện của các ion kim loại khác. Tham khảo:","reference":"Mục 3.3.4."},{"id":57,"text":"Nước có vai trò","answers":["A. Tham gia vào quá trình trao đổi chất, chuyển hoá các chất","B. Cả 3 ý đều đúng","C. Điều hoà thân nhiệt","D. Cân bằng chất điện giải, thải chất độc ra ngoài"],"correct":1,"explanation":"Đáp án đúng là: Cả 3 ý đều đúng Vì: Tham gia vào quá trình trao đổi chất, chuyển hoá các chất; Cân bằng chất điện giải, thải chất độc ra ngoài và điều hòa thân nhiệt Tham khảo:","reference":"Mục 3.1."},{"id":58,"text":"Chọn đáp án sai trong câu sau: Quá trình tự rửa sạch của nước:","answers":["A. Phải có khoảng thời gian nhất định","B. Phải có nhiệt độ nhất định","C. Phải có quãng đường nhất định","D. Chất hữu cơ bị chuyển thành những chất vô cơ đơn giản"],"correct":1,"explanation":"Đáp án đúng là: Phải có nhiệt độ nhất định Vì: Nhiệt độ không liên quan đến quá trình tự rửa sạch của nước Tham khảo:","reference":"Mục 3.9.2."},{"id":59,"text":"Nước có nhiều Fe(HCO 3 ) 2 có màu:","answers":["A. Đỏ gạch","B. Hồng nhạt","C. Vàng nâu","D. Xanh lục"],"correct":2,"explanation":"Đáp án đúng là: Vàng nâu Vì: Vì do quá trình oxy hóa sắt trong nước tạo ra một chất kết tủa có màu vàng nâu. Mặt khác Fe(OH) 3 là một chất keo, tạo thành các hạt nhỏ lơ lửng trong nước. Các hạt này tán xạ ánh sáng, khiến nước có màu vàng nâu. Tham khảo:","reference":"Mục 3.3.2."},{"id":60,"text":"Độ oxy hoá của nước là","answers":["A. Nhu cầu tiêu thu oxy để oxy hoá các chất vô cơ","B. Lượng oxy hoà tan trong nước","C. Lượng oxy tiêu hao dùng để oxy hoá các chất hữu cơ trong nước","D. Nhu cầu tiêu thụ oxy sinh học"],"correct":2,"explanation":"Đáp án đúng là: Lượng oxy tiêu hao dùng để oxy hoá các chất hữu cơ trong nước Vì: Vì Độ oxy hóa của nước là lượng oxy cần thiết để oxy hóa các chất hữu cơ và một số chất vô cơ có trong nước. Đây cũng là  một chỉ số quan trọng để đánh giá mức độ ô nhiễm của nước, đặc biệt là ô nhiễm hữu cơ. Tham khảo:","reference":"Mục 3.4.8."},{"id":61,"text":"Mỗi năm nước mưa cung cấp lượng N vô cơ cho 1 ha đất là :","answers":["A. 10,35 kg N","B. 15 kg N","C. 10,5 kg N","D. 10 kg N"],"correct":0,"explanation":"Đáp án đúng là: 10,35 kg N Vì: Vì trong cơn giông có sấm, sét, nước mưa thường có chứa một tỷ lệ khá cao gốc NO 3 phân ly Tham khảo:","reference":"Mục 3.2.1."},{"id":62,"text":"Màu thật của nước là do","answers":["A. Các hợp chất nhiễm bẩn còn đang lơ lửng","B. Các hợp chất vô cơ, hữu cơ hoà tan","C. Cả 3 loại hợp chất đều đúng","D. Các hợp chất ô nhiễm hoà tan"],"correct":1,"explanation":"Đáp án đúng là: Các hợp chất vô cơ, hữu cơ hoà tan Vì: Trong nước có các hợp chất hòa tan như các ion kim loại như sắt, mangan có thể tạo ra màu vàng, đỏ hoặc nâu trong nước. Các chất hữu cơ tự nhiên như tanin, lignin, axit humic từ thực vật phân hủy có thể tạo ra màu vàng, nâu hoặc đen. Các hợp chất hòa tan này hấp thụ và phản xạ ánh sáng ở các bước sóng khác nhau, từ đó tạo ra màu sắc cho nước. Tham khảo:","reference":"Mục 3.3.2."},{"id":63,"text":"Độ cứng tạm thời của nước....","answers":["A. Chủ yếu do các muối bicacbonat hoà tan","B. Chủ yếu do các muối sulfat hoà tan","C. Do các loại muối trên","D. Do các muối Ca++, Mg++ quyết định"],"correct":0,"explanation":"Đáp án đúng là: Chủ yếu do các muối bicacbonat hoà tan Vì: Độ cứng tạm thời của nước chủ yếu là do các muối bicacbonat hòa tan, cụ thể là canxi bicacbonat (Ca(HCO 3 ) 2 ) và magie bicacbonat (Mg(HCO 3 ) 2 ). Tham khảo:","reference":"Mục 3.4.7."},{"id":64,"text":"Trong nước ngầm lượng oxy hoà tan","answers":["A. Nhiều hơn lượng CO 2","B. Rất thấp","C. Rất cao","D. Ít hơn lượng CO 2"],"correct":1,"explanation":"Đáp án đúng là: Rất thấp Vì: Vì nước ngầm nằm sâu trong lòng đất, hạn chế tiếp xúc trực tiếp với không khí. Điều này làm giảm khả năng oxy từ không khí hòa tan vào nước. Tham khảo:","reference":"Mục 3.2.2."},{"id":65,"text":"Tại sao nước có nhiều phù sa sẽ làm cho nước đục","answers":["A. Vì đất phù xa gồm các hạt đất, cát sét và các chất hữu cơ bị xói mòn từ đất đá và được dòng nước cuốn trôi","B. Vì đất phù xa có nhiều chất hữu cơ","C. Vì đất phù xa có nhiều chất hữu cơ và vô cơ","D. Vì đất phù xa gồm các hạt đất, cát sét"],"correct":0,"explanation":"Đáp án đúng là: Vì đất phù xa gồm các hạt đất, cát sét và các chất hữu cơ bị xói mòn từ đất đá và được dòng nước cuốn trôi Vì: Phù sa bao gồm các hạt đất, cát, sét và các chất hữu cơ nhỏ bé bị xói mòn từ đất đá và được dòng nước cuốn trôi. Khi các hạt này lơ lửng trong nước, chúng làm tán xạ ánh sáng, khiến nước không còn trong suốt mà trở nên đục Tham khảo:","reference":"Mục 3.2.3.1"},{"id":66,"text":"Số lượng vi khuẩn yếm khí Clostridium perfrigens cho phép trong 100 ml nước giếng :","answers":["A. 10 VK","B. 20VK","C. 30 VK","D. 0 VK"],"correct":3,"explanation":"Đáp án đúng là: 0 VK Vì: Vì sự hiện diện của nó trong nước uống cho thấy sự ô nhiễm phân và có thể gây nguy hiểm cho sức khỏe con người. Tham khảo:","reference":"Mục 3.5."},{"id":67,"text":"Nước sạch có độ pH:","answers":["A. 6,5 – 8","B. 7 – 8","C. < 7","D. 5 – 8,5"],"correct":0,"explanation":"Đáp án đúng là: 6,5 – 8 Vì: Vì Khoảng pH này đảm bảo rằng nước không quá axit hoặc quá kiềm, giúp bảo vệ sức khỏe và tránh gây ăn mòn đường ống dẫn nước. Tham khảo:","reference":"Mục 3.4.1."},{"id":68,"text":"Có mấy biện pháp tiêu độc khử trùng nước :","answers":["A. 7","B. 4","C. 5","D. 6"],"correct":2,"explanation":"Đáp án đúng là: 5 Vì: (1) Dùng Clo (Cl 2 ) hoặc Hypochlorit canxi Ca(OCl) 2 ; (2) Khử trùng nước bằng ozon (O 3 ); (3) Dùng tia tử ngoại; Dùng nhiệt độ; Phương pháp lọc nước cơ học Tham khảo:","reference":"Mục 3.7.7."},{"id":69,"text":"Tính chất của nước mưa","answers":["A. Phụ thuộc vào tính chất của không khí","B. Tất cả các yếu tố đều đúng","C. Chứa nhiều hợp chất kim loại","D. Là nguồn nước sạch nhất có thể sử dụng trực tiếp"],"correct":0,"explanation":"Đáp án đúng là: Phụ thuộc vào tính chất của không khí Vì: Nước mưa trong quá trình di chuyển qua không khí sẽ hòa tan các chất trong không khí, vì thế tính chất không khí sẽ quyết định đến tính chất của nước mưa Tham khảo:","reference":"Mục 3.2.1"},{"id":70,"text":"Nồng độ cần thiết để đảm bảo tiêu độc, khử trùng có hiệu quả bằng nước Ozon (O 3 ) là:","answers":["A. Từ 1 – 5 mg/l nước","B. Từ 1 – 3 mg/l nước","C. Từ 1 – 2 mg/l nước","D. Từ 5 – 8 mg/l nước"],"correct":0,"explanation":"Đáp án đúng là: Từ 1 – 5 mg/l nước Vì: Vì Ở nồng độ 1-5 mg/l, Ozon có thể tiêu diệt hầu hết các loại vi sinh vật gây bệnh, bao gồm vi khuẩn, virus, nấm và bào tử. Nó cũng có khả năng loại bỏ các chất hữu cơ gây mùi và màu trong nước. Tham khảo:","reference":"Mục 3.7.7."},{"id":71,"text":"Số lượng vi khuẩn E.coli cho phép trong 100 ml nước giếng:","answers":["A. 40 – 60 VK","B. 80 – 100 VK","C. < 20 VK","D. 20 – 40 VK"],"correct":2,"explanation":"Đáp án đúng là: < 20 VK Vì: Vì E.coli là một loại vi khuẩn đường ruột, sự hiện diện của nó trong nước giếng cho thấy sự ô nhiễm phân và có thể gây ra các bệnh đường ruột nguy hiểm. Tham khảo:","reference":"Mục 3.5."},{"id":72,"text":"nước ở trạng thái tĩnh (không chảy)","answers":["A. Thường có hàm lượng chất hữu cơ cao hơn so với nước cháy","B. Thường có hàm lượng chất vô cơ cao hơn so với nước cháy","C. Thường có hàm lượng chất hữu cơ thấp hơn so với nước cháy","D. Thường có hàm lượng chất vô cơ thấp hơn so với nước cháy"],"correct":0,"explanation":"Đáp án đúng là: Thường có hàm lượng chất hữu cơ cao hơn so với nước cháy Vì: Trong nước tĩnh, các chất hữu cơ từ lá cây rụng, xác động vật, chất thải sinh hoạt... dễ dàng lắng đọng và tích tụ lại. Do không có dòng chảy để cuốn trôi, các chất này sẽ phân hủy tại chỗ. Tham khảo:","reference":"Mục 3.5."},{"id":73,"text":"Nước có màu vàng nâu là do:","answers":["A. Có nhiều vi sinh vật","B. Nhiễm Fe(HCO 3 ) 2","C. Đất sét, phù sa với nồng độ cao","D. Tất cả các yếu tố đều đúng"],"correct":1,"explanation":"Đáp án đúng là: Nhiễm Fe(HCO 3 ) 2 Vì: Vì do quá trình oxy hóa sắt trong nước tạo ra một chất kết tủa có màu vàng nâu. Mặt khác Fe(OH) 3 là một chất keo, tạo thành các hạt nhỏ lơ lửng trong nước. Các hạt này tán xạ ánh sáng, khiến nước có màu vàng nâu. Tham khảo:","reference":"Mục 3.3.2."},{"id":74,"text":"Loại nước nào có hàm lượng Ca++, Mg++ ít nhất","answers":["A. Nước mưa","B. Cả 3 loại đều sai","C. Nước ngầm","D. Nước bề mặt"],"correct":0,"explanation":"Đáp án đúng là: Nước mưa Vì: Vì nước mưa là nước mềm do hàm lượng  Ca++, Mg++ ít nhất Tham khảo:","reference":"Mục 3.2.1."},{"id":75,"text":"Nước mưa còn được gọi là nước mềm vì trong nước mưa có:","answers":["A. Nồng độ Ca++, Mg++  ít, các muối hoà tan nhiều","B. Nồng độ Ca++, Mg++  nhiều, các muối hoà tan ít","C. Nồng độ Ca++, Mg++  và các muối hoà tan nhiều","D. Nồng độ Ca++, Mg++  và các muối hoà tan ít"],"correct":3,"explanation":"Đáp án đúng là: Nồng độ Ca++, Mg++  và các muối hoà tan ít Vì: Nó có hàm lượng khoáng chất hòa tan thấp, đặc biệt là canxi và magiê. Tham khảo:","reference":"Mục 3.2.1."},{"id":76,"text":"Chọn đáp án sai trong câu sau: Nguyên tắc quản lý vệ sinh chuồng trại:","answers":["A. Xây dựng nội quy vệ sinh trong chuồng nuôi","B. Vệ sinh thú y đối với môi trường chăn nuôi","C. Gần đường quốc lộ để đi lại thuận tiện","D. Xây dựng nhà cách ly và phòng kỹ thuật thú y"],"correct":2,"explanation":"Đáp án đúng là: Gần đường quốc lộ để đi lại thuận tiện Vì: Chuồng trại xây dựng gần đường quốc lộ sẽ là nguy cơ tiếp xúc với dịch bệnh cho vật nuôi Tham khảo:","reference":"Mục 4.1."},{"id":77,"text":"Kích thước trung bình của hố huỷ xác gia cầm:","answers":["A. Kích thước mỗi chiều 1 m, độ sâu 2 – 3 m","B. Kích thước mỗi chiều 2 m, độ sâu 1,0 – 1,5 m","C. Kích thước mỗi chiều 1 m, độ sâu 1,5 – 2m","D. Kích thước mỗi chiều 2 m, độ sâu 1,5 – 2m"],"correct":3,"explanation":"Đáp án đúng là: Kích thước mỗi chiều 2 m, độ sâu 1,5 – 2m Vì: Vì với kích thước này mới đảm bảo mầm bệnh không thể phát sinh gây bệnh cho vật nuôi khác Tham khảo:","reference":"Mục 4.7.1"},{"id":78,"text":"Kiểu rãnh chìm có nắp kín gọn gàng, ít gây ô nhiễm, thiết kế phải khoa học, và hạn chế lớn là","answers":["A. Không diệt được trứng giun sán","B. Xử lý vệ sinh phức tạp trong trường hợp bị tắc","C. Chi phí xây dựng tốn kém","D. Không có ánh sáng mặt trời để diệt khuẩn"],"correct":1,"explanation":"Đáp án đúng là: Xử lý vệ sinh phức tạp trong trường hợp bị tắc Vì: Vì rãnh chìm nằm ngầm bên dưới Tham khảo:","reference":"Mục 4.5.2.5."},{"id":79,"text":"Những ngày đầu sau khi sinh trong ổ đẻ cho lợn nái phải có chụp sưởi để đảm bảo nhiêt độ thích hợp là:","answers":["A. 35 – 37 o C","B. 28 – 33 o C","C. 27 – 28 o C","D. 33 – 35 o C"],"correct":1,"explanation":"Đáp án đúng là: 28 – 33 o C Vì: Vì lợn con mới từ trong bụng mẹ ra ngoài môi trường nên khả năng điều tiết thân nhiệt còn kém. Nên nhiệt độ phải duy trì từ 28 – 33 o C Tham khảo:","reference":"Mục 4.7.4."},{"id":80,"text":"Địa điểm xây dựng chuồng trại phải được cấp có thẩm quyền cho phép và theo...","answers":["A. Địa hình khu vực","B. Hướng Đông – Nam hoặc chính Nam","C. Quy hoạch của Nhà nước","D. Quy hoạch của chính quyền địa phương"],"correct":3,"explanation":"Đáp án đúng là: Quy hoạch của chính quyền địa phương Vì: Theo Luật chăn nuôi 2018 quy định Tham khảo:","reference":"Mục 4.1."},{"id":81,"text":"Kích thước chỗ nằm của trâu, bò trên 6 tháng tuổi:","answers":["A. Chiều dài 160 – 170 cm; chiều rộng 115 – 125 cm","B. Chiều dài 170 – 190 cm; Chiều rộng 110 – 125 cm","C. Chiều dài 140 – 150 cm; chiều rộng 80 – 100 cm","D. Chiều dài 160 – 170 cm; chiều rộng 105 – 115 cm"],"correct":2,"explanation":"Đáp án đúng là: Chiều dài 140 – 150 cm; chiều rộng 80 – 100 cm Vì: Theo quy chuẩn về chuồng nuôi Tham khảo:","reference":"Mục 4.7.1"},{"id":82,"text":"Loại vật liệu nào tương đối lạnh trong mùa đông, nóng trong mùa hè ?","answers":["A. Gỗ","B. Gạch đỏ","C. Tre","D. Đá"],"correct":3,"explanation":"Đáp án đúng là: Đá Vì: Vì Đá là vật liệu có tính dẫn nhiệt cao Tham khảo:","reference":"Mục 4.5.2.2."},{"id":83,"text":"Kích thước chỗ nằm của trâu, bò trưởng thành, bò sữa:","answers":["A. Chiều dài 160 – 170 cm; chiều rộng 115 – 125 cm","B. Chiều dài 170 – 190 cm; Chiều rộng 110 – 125 cm","C. Chiều dài 140 – 150 cm; chiều rộng 80 – 100 cm","D. Chiều dài 160 – 170 cm; chiều rộng 105 – 115 cm"],"correct":3,"explanation":"Đáp án đúng là: Chiều dài 160 – 170 cm; chiều rộng 105 – 115 cm Vì: Theo quy chuẩn về chuồng nuôi Tham khảo:","reference":"Mục 4.7.1"},{"id":84,"text":"Nền chuồng bằng xi măng: Đã khắc phục được một số hạn chế của nền chuồng bằng đá, nhưng không phải loại nền chuồng ưu việt với sức khoẻ gia súc, để chống ẩm và lạnh phải ...","answers":["A. Cả 3 biện pháp trên","B. Lót chuồng bằng rơm hay cỏ khô và thường xuyên thay đổi","C. Sưởi ấm cho gia súc vào mùa đông","D. Vệ sinh, tiêu độc khử trùng nền chuồng thường xuyên"],"correct":1,"explanation":"Đáp án đúng là: Lót chuồng bằng rơm hay cỏ khô và thường xuyên thay đổi Vì: Nền chuồng bằng xi măng vào mùa Đông vẫn làm cho gia súc dễ bị mất nhiệt do lạnh. Tham khảo:","reference":"Mục 4.5.2.2."},{"id":85,"text":"Diện tích nền chuồng nuôi nhốt với quy mô đàn trung bình (100 con) là bao nhiêu ?","answers":["A. 0,40 m 2 /gà","B. 0,45 m 2 /gà","C. 0,25 m 2 /gà","D. 0,35 m 2 /gà"],"correct":3,"explanation":"Đáp án đúng là: 0,35 m 2 /gà Vì: Ở mật độ này mới đảm bảo cho gà sinh trưởng, phát triển tốt. Tham khảo:","reference":"Mục 3.4.7."},{"id":86,"text":"Đối với gà sinh sản nuôi trên sàn gỗ, mật độ trung bình","answers":["A. 0,165 m 2 sàn/gà","B. 0,175 m 2 sàn/gà","C. 0,155 m 2 sàn/gà","D. 0,185 m 2 sàn/gà"],"correct":3,"explanation":"Đáp án đúng là: 0,185 m 2 sàn/gà Vì: Vì ở mật độ này sẽ đảm bảo cho gà có thể sinh trưởng tốt, không ảnh hưởng đến sức sản xuất của vật nuôi Tham khảo:","reference":"Mục 4.7.4.1"},{"id":87,"text":"Chọn đáp án sai trong câu sau: Vật liệu kiến trúc phải có điều kiện...","answers":["A. Có sự dẫn nhiệt thấp","B. Vững chắc, có thể sử dụng được lâu dài","C. Có tính hút ẩm","D. Có tính thông thoáng khí"],"correct":2,"explanation":"Đáp án đúng là: Có tính hút ẩm Vì: Vật liệu kiến trúc có tính hút ẩm sẽ làm cho ẩm độ chuồng nuôi tăng, khó vệ sinh, là điều kiện thuận lợi cho mầm bệnh phát triển Tham khảo:","reference":"Mục 4.5.1."},{"id":88,"text":"Nền chuồng bằng gỗ thường dùng cho loại vật nuôi nào ?","answers":["A. Trâu, bò, ngựa","B. Ngựa, lợn, dê","C. Trâu, bò, lợn","D. Ngựa, dê, gà"],"correct":3,"explanation":"Đáp án đúng là: Ngựa, dê, gà Vì: Những động vật trên có khối lượng cơ thể nhẹ, đặc điểm phân của động vật khác với những động vật còn lại (phân dạng khô) Tham khảo:","reference":"Mục 4.5.2.2."},{"id":89,"text":"Hướng Đông – Nam hoặc chính Nam có nhiều ưu điểm về ánh nắng mặt trời buổi sáng, nhiệt độ không khí và...","answers":["A. Tránh nóng trong mùa hè","B. Giảm bệnh ký sinh trùng cho vật nuôi","C. Độ thông thoáng tự nhiên","D. Tránh rét trong mùa đông"],"correct":2,"explanation":"Đáp án đúng là: Độ thông thoáng tự nhiên Vì: Tận dụng được gió Đông-Nam để thông gió tự nhiên, giúp không gian luôn thoáng đãng. Hướng Nam cũng đón được gió từ nhiều hướng khác nhau, giúp không gian thông thoáng. Tham khảo:","reference":"Mục 4.2.2."},{"id":90,"text":"Hướng chuồng có ảnh hưởng lớn tới...","answers":["A. Độ ẩm trong chuồng nuôi","B. Nhiệt độ chuồng nuôi","C. Ánh sáng trong chuồng nuôi","D. Tiểu khí hậu chuồng nuôi"],"correct":3,"explanation":"Đáp án đúng là: Tiểu khí hậu chuồng nuôi Vì: Vì tiểu khí hậu chuồng nuôi bao gồm cả nhiệt độ, ẩm độ và ánh sáng của chuồng nuồi. Tham khảo:","reference":"Mục 4.2.2."},{"id":91,"text":"Nếu địa thế bắt buộc, có thể hướng chuồng lệch sang phía Đông Bắc một góc nhưng không vượt quá...","answers":["A. 0 0 C","B. 30 0 C","C. 35 0 C","D. 15 0 C"],"correct":1,"explanation":"Đáp án đúng là: 30 0 C Vì: Nếu vượt quá một góc 30 độ C sẽ là điều kiện bất lợi cho vật nuôi do có gió mùa đông bắc Tham khảo:","reference":"Mục 4.2.2."},{"id":92,"text":"Nền chuồng phải cao hơn rãnh nước thải ở bên ngoài tối thiểu...","answers":["A. 35 cm","B. 15 cm","C. 30 cm","D. 20 cm"],"correct":3,"explanation":"Đáp án đúng là: 20 cm Vì: Nếu nền chuồng độ dốc nhỏ hơn 20cm sẽ làm cho việc vệ sinh chuồng trại, thoát nước trong chuồng nuôi khó Tham khảo:","reference":"Mục 4.5.2.2."},{"id":93,"text":"Khoảng cách giữa các dãy chuồng so với chiều cao của chuồng tối thiểu","answers":["A. Bằng 1,5 – 2 lần","B. Bằng 1 – 1,5 lần","C. Bằng 2,5 – 3 lần","D. Bằng 2 – 2,5 lần"],"correct":3,"explanation":"Đáp án đúng là: Bằng 2 – 2,5 lần Vì: Ở khoảng cách này mới đảm bảo phòng chống dịch bệnh Tham khảo:","reference":"Mục 4.1.2."},{"id":94,"text":"Chọn đáp án sai: Tác dụng của ánh nắng mặt trời buổi sáng ...","answers":["A. Giúp hệ vi sinh vật phát triển","B. Giúp gia súc tăng cường hoạt động trao đổi chất","C. Tổng hợp vitamin D","D. Hạn chế, tiêu diệt mầm bệnh"],"correct":0,"explanation":"Đáp án đúng là: Giúp hệ vi sinh vật phát triển Vì: Ánh nắng có tác dụng diệt khuẩn, diệt các mầm bệnh Tham khảo:","reference":"Mục 4.2.2."},{"id":95,"text":"Chất liệu và kiến trúc tường phải đảm bảo chắc chắn, hợp lý để...","answers":["A. Dễ dàng vệ sinh, tiêu độc khử trùng","B. Giảm chi phí xây dựng và sửa chữa","C. Hạn chế sự xâm nhập của động vật truyền bệnh","D. Bảo vệ gia súc khi thời tiết bất thường"],"correct":0,"explanation":"Đáp án đúng là: Dễ dàng vệ sinh, tiêu độc khử trùng Vì: Nếu sử dụng các vật liệu không phù hợp sẽ ảnh hưởng đến quá trình vệ sinh, tiêu độc khử trùng, là nguyên nhân làm phát sinh mầm bệnh trong chuồng nuôi Tham khảo:","reference":"Mục 4.5.1."},{"id":96,"text":"Kiểu rãnh nổi dễ bảo quản vệ sinh, thuận tiện khi thông tắc, lợi dụng được ánh sáng mặt trời để diệt khuẩn nhưng có hạn chế lớn là:","answers":["A. Mất nhiều diện tích vận động","B. Mùi hôi thối gây ô nhiễm môi trường","C. Gia súc vận động dễ bị vướng ngã","D. Mất cảnh quan trong khu vực chăn nuôi"],"correct":1,"explanation":"Đáp án đúng là: Mùi hôi thối gây ô nhiễm môi trường Vì: Do rãnh nổi lộ thiên trên mặt đất. Tham khảo:","reference":"Mục 4.5.2.5."},{"id":97,"text":"Nền chuồng và chỗ nằm của gia súc phải khô ráo, bằng phẳng, chắc chắn và không được trơn, thuận tiện cho","answers":["A. Vệ sinh, tiêu độc khử trùng","B. Xây dựng và sửa chữa","C. Gia súc ra vào và người chăn nuôi thao tác","D. Tất cả các ý đều sai"],"correct":0,"explanation":"Đáp án đúng là: Vệ sinh, tiêu độc khử trùng Vì: Nền chuồng làm bằng các vật liệu khó vệ sinh sẽ ảnh hưởng đến quá trình vệ sinh, tiêu độc khử trùng chuồng trại, là nguyên nhân phát sinh dịch bệnh","reference":"Mục 4.5.2.2."},{"id":98,"text":"Hố ủ hặc hầm biogas phải bố trí cách chuồng nuôi ít nhất:","answers":["A. 40 m","B. 60 m","C. 30 m","D. 50 m"],"correct":3,"explanation":"Đáp án đúng là: 50 m Vì: Vì hố ủ hoặc hầm biogas là nơi có nhiều mầm bệnh, đề phòng bệnh thì phải đảm bảo khoảng cách tối thiểu. Tham khảo:","reference":"Mục 4.5.2.6."},{"id":99,"text":"Hố ủ hặc hầm biogas phải bố trí cách nguồn nước sinh hoạt ít nhất","answers":["A. 80m","B. 90m","C. 70m","D. 100m"],"correct":3,"explanation":"Đáp án đúng là: 100m Vì: 100m là khoảng cách tối thiểu để đảm bảo không gây ô nhiễm nguồn nước do hố ủ hoặc hầm Biogas gây ra Tham khảo:","reference":"Mục 4.5.2.6."},{"id":100,"text":"Chỉ tiêu góc thấu quang cho ta biết khả năng thực tế...","answers":["A. Ánh sáng chiếu vào giữa chuồng nuôi","B. Ánh sáng làm thông thoáng chuồng nuôi","C. Ánh sáng chiếu thẳng vào chuồng nuôi","D. Ánh sáng tự nhiên chiếu vào trong chuồng nuôi"],"correct":3,"explanation":"Đáp án đúng là: Ánh sáng tự nhiên chiếu vào trong chuồng nuôi Vì: Nó có ý nghĩa trong xây dựng chuồng trại: Góc thấu quang của vật liệu lợp mái, cửa sổ,... cho biết lượng ánh sáng tự nhiên có thể chiếu vào bên trong công trình. Tham khảo:","reference":"Mục 4.3.3."},{"id":101,"text":"Biogas gồm các loại khí...","answers":["A. CH 4 , CO 2 , H 2 S","B. CH 4 , NO 3 , CO 2","C. CH 4 , H 2 S, CO","D. CH 4 , CO 2 , NH 3"],"correct":0,"explanation":"Đáp án đúng là: CH 4 , CO 2 , H 2 S Vì: CH 4 Đây là thành phần chính của biogas, chiếm khoảng 50-70% thể tích. CO 2 : Chiếm khoảng 25-50% thể tích. Ngoài ra còn có H 2 S Tham khảo:","reference":"Mục 8.2.2.2."},{"id":102,"text":"Kích cỡ nguyên liệu ...... có tác dụng làm tăng hiệu suất quá trình thông khí trong hố ủ phân compost","answers":["A. To","B. Nhỏ","C. Rất to","D. Trung bình"],"correct":1,"explanation":"Đáp án đúng là: Nhỏ Vì: Nguyên liệu nhỏ có diện tích bề mặt tiếp xúc lớn hơn so với nguyên liệu lớn. tạo điều kiện thuận lợi cho vi sinh vật hiếu khí hoạt động, vì chúng cần oxy để phân hủy chất hữu cơ. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":103,"text":"Xử lý chất thải chăn nuôi bằng phương pháp hoá học thường được áp dụng để xử lý chất thải của...","answers":["A. Khu vực chứa nước thải","B. Khu vực giết mổ, nơi chế biến súc sản","C. Khu vực chứa phân","D. Trang trại chăn nuôi"],"correct":1,"explanation":"Đáp án đúng là: Khu vực giết mổ, nơi chế biến súc sản Vì: Chất thải từ khu vực giết mổ và chế biến súc sản thường chứa nhiều thành phần phức tạp như máu, mỡ, protein, và các hóa chất khác. Những thành phần này khó phân hủy bằng các phương pháp sinh học thông thường. Phương pháp hóa học có thể xử lý hiệu quả các thành phần này, đảm bảo chất thải được xử lý triệt để. Tham khảo:","reference":"Mục 8.3.1.3."},{"id":104,"text":"Nồng độ muối NaCl..... không gây ảnh hưởng đến tốc độ sản sinh khí metal.","answers":["A. ≤ 0,3","B. 0,3 – 0,5","C. > 0,7","D. 0,5 – 0,7"],"correct":0,"explanation":"Đáp án đúng là: ≤ 0,3 Vì: Nồng độ NaCl 0,3% thường nằm trong phạm vi chịu đựng của nhiều loại vi sinh vật này.","reference":"Mục 8.4.1"},{"id":105,"text":"Nguyên liệu cung cấp vào hầm ủ biogas nên phối trộn theo tỷ số C/N là","answers":["A. 30/1 đến 35/1","B. 20/1 đến 25/1","C. 15/1 đến 20/1","D. 25/1 đến 30/1"],"correct":3,"explanation":"Đáp án đúng là: 25/1 đến 30/1 Vì: Tỷ lệ C/N 25/1 đến 30/1 cung cấp sự cân bằng dinh dưỡng, đảm bảo vi sinh vật hoạt động hiệu quả nhất. Tỷ lệ C/N phù hợp giúp tối ưu hóa quá trình lên men kỵ khí, đảm bảo sản xuất lượng biogas cao nhất. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":106,"text":"Biên độ nhiệt phù hợp với vi sinh vật kỵ khí sinh biogas là","answers":["A. 35 – 40 o C","B. 20 – 40 o C","C. 40 – 45 o C","D. 20 – 30 o C"],"correct":1,"explanation":"Đáp án đúng là: 20 – 40 o C Vì: Đây là khoảng nhiệt độ tối ưu cho hầu hết các hệ thống biogas. Quá trình sinh biogas diễn ra nhanh và hiệu quả nhất. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":107,"text":"Quá trình lên men kỵ khí điều kiện môi trường khá nghiêm ngặt, trong đó.... đóng vai trò quan trọng","answers":["A. Nhiệt độ và số lượng vi khuẩn","B. pH và số lượng vi khuẩn","C. pH và nhiệt độ","D. Nhiệt độ và áp suất"],"correct":2,"explanation":"Đáp án đúng là: pH và nhiệt độ Vì: Chúng tác động trực tiếp đến hoạt động của các vi sinh vật tham gia vào quá trình này Tham khảo:","reference":"Mục 8.2.2.2."},{"id":108,"text":"Xử lý chất thải chăn nuôi bằng phương pháp vật lý (phương pháp lắng cặn) nhằm mục đích:","answers":["A. Sa lắng trứng giun sán, chống lây lan bệnh giun sán","B. Thu lấy phần chất thải rắn, tiếp tục xử lý, tái chế để sử dụng trong canh tác","C. Thu lấy phần chất lỏng, sử dụng trong tưới tiêu cho cây trồng","D. Giảm ô nhiễm môi trường nước và không khí"],"correct":1,"explanation":"Đáp án đúng là: Thu lấy phần chất thải rắn, tiếp tục xử lý, tái chế để sử dụng trong canh tác Vì: Phương pháp lắng cặn giúp tách riêng phần chất thải rắn ra khỏi chất thải lỏng. Điều này tạo điều kiện thuận lợi cho việc xử lý và tái chế từng phần chất thải một cách hiệu quả. Tham khảo:","reference":"Mục 8.2.2.6."},{"id":109,"text":"Phân lọai chất thải chăn nuôi gồm:","answers":["A. Gồm phân, nước tiểu và các khí thải","B. Gồm phân, nước tiểu, xác động vật chết","C. gồm chất thải rắn và chất thải khí","D. Trong chăn nuôi, chất thải được phân loại thành ba loại chính: chất thải rắn, chất thải lỏng và chất thải khí."],"correct":3,"explanation":"Đáp án đúng là: Trong chăn nuôi, chất thải được phân loại thành ba loại chính: chất thải rắn, chất thải lỏng và chất thải khí. Vì: Theo quy định của Luật chăn nuôi 2018 Tham khảo:","reference":"Mục 8.1."},{"id":110,"text":"Trường hợp pH trong hầm ủ biogas thấp hơn 6,6 nên xử lý bằng cách","answers":["A. Tăng thêm nước thải vào hầm ủ","B. Nạp thêm nguyên liệu","C. Giảm lượng nguyên liệu","D. Ngừng nạp nguyên liệu"],"correct":3,"explanation":"Đáp án đúng là: Ngừng nạp nguyên liệu Vì: Khi pH thấp, môi trường trong hầm trở nên axit hơn. Việc tiếp tục nạp nguyên liệu mới, đặc biệt là các nguyên liệu dễ sinh axit, sẽ làm tình trạng này trầm trọng hơn. Ngừng nạp nguyên liệu giúp giảm bớt lượng axit được tạo ra, cho phép các biện pháp xử lý Tham khảo:","reference":"Mục 8.2.2.2."},{"id":111,"text":"Khái niệm Chất thải chăn nuôi là gì","answers":["A. Chất thải chăn nuôi là một loại chất thải nông nghiệp","B. là loại chất thải phổ biến nhất, bao gồm phân của các loại gia súc, gia cầm","C. Là chất thải rắn, chất thải lỏng và chất thải khí","D. Chất thải chăn nuôi là một loại chất thải nông nghiệp, bao gồm các chất thải phát sinh từ hoạt động chăn nuôi động vật."],"correct":3,"explanation":"Đáp án đúng là: Chất thải chăn nuôi là một loại chất thải nông nghiệp, bao gồm các chất thải phát sinh từ hoạt động chăn nuôi động vật. Vì: Theo quy định của Luật chăn nuôi 2018 Tham khảo:","reference":"Mục 8.1."},{"id":112,"text":"Các vi khuẩn sinh metal sử dụng các nguyên liệu:","answers":["A. Axit axetic, CO 2 , NO 2 , H 2 O","B. Axit axetic, methanol, CO 2 , H 2","C. Axit axetic, CO 2 , H 2 O, metanol","D. Methanol, CO 2 , H 2 O, H 2 S"],"correct":1,"explanation":"Đáp án đúng là: Axit axetic, methanol, CO 2 , H 2 Vì: Các chất này là nguồn cung cấp năng lượng và carbon cho vi khuẩn sinh methane. Vi khuẩn sinh methane sử dụng chúng để tạo ra ATP (adenosine triphosphate), phân tử mang năng lượng của tế bào, và xây dựng các thành phần tế bào. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":113,"text":"Độ PH thích hợp cho vi sinh vật kỵ khí sản sinh biogas là","answers":["A. 5,6 – 6,5","B. 7,6 – 8,5","C. 6,6 – 7,6","D. 5,6 – 8,5"],"correct":2,"explanation":"Đáp án đúng là: 6,6 – 7,6 Vì: Đây là khoảng pH tối ưu để các vi sinh vật hoạt động hiệu quả nhất, đảm bảo quá trình lên men kỵ khí diễn ra tốt nhất. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":114,"text":"Thức ăn không được tiêu thụ hết sẽ trở thành chất thải gì trong chăn nuôi?","answers":["A. Chất thải rắn hữu cơ","B. Không phải là chất thải rắn","C. Chất thải rắn","D. Chất thải khác"],"correct":0,"explanation":"Đáp án đúng là: Chất thải rắn hữu cơ Vì: Thức ăn thừa, rơi vãi, bị ôi thiu sẽ phân hủy, tạo thành chất thải rắn hữu cơ. Tham khảo:","reference":"Mục 8.2.1.1."},{"id":115,"text":"Điều kiện không khí trong hố ủ phân compost cho vi sinh vật hoạt động?","answers":["A. Thông thoáng","B. Yếm khí","C. Nhiều CO 2","D. Nhiều CH 4"],"correct":0,"explanation":"Đáp án đúng là: Thông thoáng Vì: Điều kiện không khí thông thoáng trong hố ủ phân compost rất quan trọng để vi sinh vật hoạt động hiệu quả. Ví dụ như: Vi sinh vật hiếu khí:Quá trình ủ phân compost chủ yếu dựa vào hoạt động của vi sinh vật hiếu khí. Nếu không có đủ oxy, quá trình phân hủy. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":116,"text":"Nhiệt độ trong hố ủ phân compost thường đạt tới...","answers":["A. 50 – 60 o C","B. 30 – 40 o C","C. 40 – 50 o C","D. 50 – 70 o C"],"correct":3,"explanation":"Đáp án đúng là: 50 – 70 o C Vì: Nhiệt độ 50-70°C là mức nhiệt độ lý tưởng để tiêu diệt hầu hết các mầm bệnh. Nhiệt độ cao giúp tăng tốc độ phân hủy chất hữu cơ. Điều này giúp rút ngắn thời gian ủ phân compost. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":117,"text":"Thành phần chất hữu cơ nào có tác dụng kích thích gia tăng lượng khí metal trong hầm ủ biogas?","answers":["A. Phân","B. Bã thực vật","C. Nước thải sinh hoạt","D. Nước tiểu"],"correct":1,"explanation":"Đáp án đúng là: Bã thực vật Vì: Bã thực vật là nguồn cung cấp chất xơ dồi dào, Chất xơ là nguồn thức ăn chính cho các vi sinh vật kỵ khí, đặc biệt là vi sinh vật methane. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":118,"text":"Khi PH thấp hơn 6,6 có hiện tượng...","answers":["A. Tăng cường hoạt động của vi khuẩn kỵ khí sinh CO2","B. Gây ức chế sự hoạt động của vi khuẩn kỵ khí sinh metal","C. Gây ức chế sự hoạt động của vi khuẩn kỵ khí sinh NH3","D. Tăng cường hoạt động của vi khuẩn kỵ khí sinh metal"],"correct":1,"explanation":"Đáp án đúng là: Gây ức chế sự hoạt động của vi khuẩn kỵ khí sinh metal Vì: Vi sinh vật methane, nhóm vi sinh vật chính sản xuất khí methane, hoạt động hiệu quả nhất trong môi trường pH trung tính đến hơi kiềm (6,5 - 7,5). Khi pH giảm xuống, hoạt động của chúng bị ức chế, dẫn đến giảm lượng khí methane được tạo ra. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":119,"text":"Lượng phân thải ra trong một ngày đêm phụ thuộc vào giống, loài, tuổi, khẩu phần ăn và...","answers":["A. Tỷ lệ tiêu hoá, hấp thu","B. Tỷ lệ chất xơ trong khẩu phần","C. Khả năng ăn của gia súc, gia cầm","D. Thể trọng của gia súc, gia cầm"],"correct":3,"explanation":"Đáp án đúng là: Thể trọng của gia súc, gia cầm Vì: Gia súc có thể trọng lớn hơn thường tiêu thụ nhiều thức ăn hơn, dẫn đến lượng phân thải ra nhiều hơn. Tham khảo:","reference":"Mục 8.2.1.2."},{"id":120,"text":"Nguồn gốc khí NH 3 trong chuồng nuôi chủ yếu do quá trình phân huỷ từ:","answers":["A. Hợp chất hữu cơ chứa Nitơ","B. Hợp chất hữu cơ chứa Lưu huỳnh","C. Hợp chất hữu cơ chứa Carbonhydrat","D. Cả 3 loại đã nêu đúng"],"correct":0,"explanation":"Đáp án đúng là: Hợp chất hữu cơ chứa Nitơ Vì: Urê là sản phẩm cuối cùng của quá trình chuyển hóa protein trong cơ thể vật nuôi. Khi nước tiểu tiếp xúc với môi trường bên ngoài, các vi khuẩn có trong phân và nước tiểu sẽ phân hủy urê thành amoniac. Phân của vật nuôi chứa một lượng lớn protein không được tiêu hóa hết. Vi khuẩn trong phân sẽ phân hủy protein này thành các hợp chất chứa nitơ, bao gồm cả amoniac. Tham khảo:","reference":"Mục 8.4.1.1."},{"id":121,"text":"Lông, da, xương và các phế phẩm từ quá trình chế biến sản phẩm chăn nuôi thuộc chất thải gì?","answers":["A. Không phải là chất thải rắn","B. Chất thải khác","C. Chất thải rắn","D. Chất thải rắn hữu cơ"],"correct":3,"explanation":"Đáp án đúng là: Chất thải rắn hữu cơ Vì: Lông, da, xương và các phế phẩm từ quá trình chế biến sản phẩm chăn nuôi thuộc loại chất thải rắn hữu cơ. Tham khảo:","reference":"Mục 8.2.1.1."},{"id":122,"text":"Để quá trình phân giải hiếu khí được tiến hành thuận lợi, độ ẩm ban đầu của nguyên liệu trong hố ủ phân compost cần đạt được ....","answers":["A. 50 – 60%","B. 60 – 70%","C. 70 – 80%","D. 40 – 50%"],"correct":1,"explanation":"Đáp án đúng là: 60 – 70% Vì: Độ ẩm 60-70% cung cấp môi trường lý tưởng cho vi sinh vật hoạt động hiệu quả. Độ ẩm 60-70% giúp duy trì độ thông thoáng tốt, đảm bảo oxy được cung cấp đầy đủ cho vi sinh vật. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":123,"text":"Để duy trì nhiệt độ đồng nhất cho toàn hệ thống và đảm bảo độ khuếch tán đều các hợp chất hữu cơ để gia tăng tác dụng của vi sinh vật trong hầm ủ biogas, cần phải...","answers":["A. Khuấy trộn nguyên liệu","B. Sử dụng khí thải đều đặn","C. Cung cấp thêm vi sinh vật","D. Nạp nguyên liệu đều"],"correct":0,"explanation":"Đáp án đúng là: Khuấy trộn nguyên liệu Vì: Việc khuấy trộn nguyên liệu trong hầm ủ biogas đóng vai trò quan trọng trong việc duy trì nhiệt độ đồng nhất và đảm bảo sự khuếch tán đều các hợp chất hữu cơ. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":124,"text":"Để quá trình lên men kỵ khí được khởi động nhanh chóng cần có...","answers":["A. Nhiệt độ thích hợp","B. Môi trường pH phù hợp","C. Nhiều vi sinh vật ban đầu","D. Lượng chất thải nhiều"],"correct":2,"explanation":"Đáp án đúng là: Nhiều vi sinh vật ban đầu Vì: Khi có nhiều vi sinh vật ban đầu, quá trình phân hủy chất hữu cơ sẽ diễn ra nhanh hơn. Điều này giúp rút ngắn giai đoạn khởi động của quá trình lên men. Vi sinh vật ban đầu giúp tạo ra một môi trường ổn định cho quá trình lên men. Chúng giúp điều chỉnh pH Tham khảo:","reference":"Mục 8.2.2.2."},{"id":125,"text":"Metal là chất khí không màu, không mùi, dễ cháy ở 15 o C trong áp suất khí quyển 735mmhg, năng lượng tạo ra đạt...","answers":["A. 4.500 – 5.000 Kcal/m 3","B. 4.000 – 4.500 Kcal/m 3","C. 5.000 – 5.500 Kcal/m 3","D. 5.500 – 6.000 Kcal/m 3"],"correct":3,"explanation":"Đáp án đúng là: 5.500 – 6.000 Kcal/m 3 Vì: Năng lượng tạo ra khi đốt cháy methane đạt 5.500 – 6.000 Kcal/m 3 , cho thấy đây là một nguồn nhiên liệu hiệu quả. Nhiệt trị cao này là do liên kết C-H trong phân tử methane có năng lượng cao. Tham khảo:","reference":"Mục 8.2.2.2."},{"id":126,"text":"Gia súc thường ăn phải cây cỏ độc và ngoại vật ngoài bãi chăn thả trong trường hợp nào?","answers":["A. Khi gia súc bị đói","B. Khi gia súc bị đánh đuổi trong lúc ăn","C. Khi gia súc bị đói quá","D. Khi gia súc bị đói quá hoặc bị đánh đuổi trong khi ăn"],"correct":3,"explanation":"Đáp án đúng là: Khi gia súc bị đói quá hoặc bị đánh đuổi trong khi ăn Vì: Khi bị bỏ đói, gia súc có thể không tìm thấy thức ăn quen thuộc của mình. Hoặc Trong trạng thái hoảng loạn do bị đánh đuổi, chúng có thể không còn đủ tỉnh táo để phân biệt thức ăn an toàn và nguy hiểm. Trong tình huống đó, chúng sẽ ăn bất cứ thứ gì có thể Tham khảo:","reference":"Mục 5.2.3."},{"id":127,"text":"Thức ăn là rơm hoặc cỏ khô hàm lượng nước tối đa quy định là ….","answers":["A. 5%","B. 10%","C. 15%","D. 20%"],"correct":3,"explanation":"Đáp án đúng là: 20% Vì: Nếu độ ẩm cao sẽ tạo điều kiện cho vi sinh vật phát triển, gây hư hỏng thức ăn. Tham khảo:","reference":"Mục 5.3."},{"id":128,"text":"Thức ăn thô xanh sau khi phơi khô, yêu cầu hàm lượng nước không được vượt quá …..","answers":["A. 10%","B. 5%","C. 12%","D. 14%"],"correct":3,"explanation":"Đáp án đúng là: 14% Vì: Ở mức độ ẩm này, sự phát triển của nấm mốc và vi khuẩn sẽ bị hạn chế đáng kể. Tham khảo:","reference":"Mục 5.3."},{"id":129,"text":"Nấm mốc có thành phần gì gây biến đổi thành phần hoá học của thức ăn?","answers":["A. Hệ thống enzym hoạt động mạnh","B. Có khả năng sinh sản mạnh","C. Các chất độc tiềm ẩn","D. Các bào quan hoạt động mạnh"],"correct":0,"explanation":"Đáp án đúng là: Hệ thống enzym hoạt động mạnh Vì: Nấm mốc tiết ra nhiều loại enzyme khác nhau, có khả năng phân hủy các chất dinh dưỡng trong thức ăn.  Quá trình này làm thay đổi thành phần hóa học của thức ăn, làm giảm giá trị dinh dưỡng và gây ra các thay đổi về hương vị, màu sắc và kết cấu. Tham khảo:","reference":"Mục 5.2.4."},{"id":130,"text":"Trong thức ăn hỗn hợp hoàn chỉnh  cho lợn, yêu cầu hàm lượng aflatoxin tổng số không lớn hơn:","answers":["A. 10 ppm","B. 150 ppm","C. 100 ppm","D. 200 ppm"],"correct":2,"explanation":"Đáp án đúng là: 100 ppm Vì: Theo Quy chuẩn kỹ thuật quốc gia QCVN 01-183:2016/BNNPTNT Tham khảo:","reference":"Mục 5.2.4.5"},{"id":131,"text":"Trong thức ăn hỗn hợp hoàn chỉnh  cho gà, yêu cầu hàm lượng thuỷ ngân (Hg) không lớn hơn:","answers":["A. 2,0 mg/kg","B. 5,0 mg/kg","C. 0,1 mg/kg","D. 0,5 mg/kg"],"correct":2,"explanation":"Đáp án đúng là: 0,1 mg/kg Vì: Theo Quy chuẩn kỹ thuật quốc gia QCVN 01-183:2016/BNNPTNT về giới hạn tối đa cho phép các chất độc hại và kim loại nặng trong thức ăn chăn nuôi. Tham khảo:","reference":"Mục 5.2.4.5."},{"id":132,"text":"Trong quá trình bảo quản, tác nhân nào đe doạ lớn nhất đến chất lượng thức ăn?","answers":["A. Ký sinh trùng","B. Vi khuẩn","C. Nấm mốc","D. Vi rus"],"correct":2,"explanation":"Đáp án đúng là: Nấm mốc Vì: Nấm mốc phát triển nhanh chóng và khả năng sinh sản bằng bào tử dễ dàng xâm nhập vào thức ăn, đồng thời nhiều loại nấm mốc sản sinh ra độc tố,  làm giảm giá trị dinh dưỡng của thức ăn Tham khảo:","reference":"Mục 5.2.4."},{"id":133,"text":"Phương pháp nào đánh giá chính xác giá trị dinh dưỡng của thức ăn?","answers":["A. Cảm quan","B. Phân tích thành phần axit amin","C. Thử nghiệm sinh học","D. Phân tích thành phần hoá học"],"correct":3,"explanation":"Đáp án đúng là: Phân tích thành phần hoá học Vì: Các phương pháp phân tích hóa học hiện đại có độ chính xác cao, cho phép xác định chính xác thành phần dinh dưỡng của thức ăn. Tham khảo:","reference":"Mục 5.3.1."},{"id":134,"text":"Không nên cho gia súc ăn loại thức ăn nảy mầm nào ?","answers":["A. Thóc mầm","B. Đậu mầm","C. Khoai tây mầm","D. Tất cả các loại thức ăn trên"],"correct":2,"explanation":"Đáp án đúng là: Khoai tây mầm Vì: Mầm khoai tây chứa một lượng lớn solanine, một loại glycoalkaloid độc hại. Solanine có thể gây ra các triệu chứng ngộ độc, thần kinh … Tham khảo:","reference":"Mục 5.2.3"},{"id":135,"text":"Trong thức ăn hỗn hợp hoàn chỉnh  cho lợn, yêu cầu số lượng vi khuẩn Salmonella là:","answers":["A. Không có trong 25g","B. Không có trong 10g","C. Không có trong 1g","D. Không có trong 1kg"],"correct":0,"explanation":"Đáp án đúng là: Không có trong 25g Vì: Salmonella là một loại vi khuẩn gây bệnh đường ruột, có thể gây ra các triệu chứng như tiêu chảy, sốt và các vấn đề tiêu hóa khác ở lợn. Trong trường hợp nghiêm trọng, nhiễm Salmonella có thể dẫn đến tử vong, đặc biệt là ở lợn con. Tham khảo:","reference":"Mục 5.2.4.5"},{"id":136,"text":"Thành phần nào được nấm mốc hấp thu nguyên vẹn?","answers":["A. Lipit","B. Vitamin","C. Tinh bột","D. Protein"],"correct":1,"explanation":"Đáp án đúng là: Vitamin Vì: Vitamin đóng vai trò quan trọng trong nhiều quá trình sinh hóa của nấm mốc, bao gồm sự phát triển, sinh sản và sản xuất độc tố. Một số loại nấm mốc có khả năng tổng hợp một số vitamin Tham khảo:","reference":"Mục 4.2.2."},{"id":137,"text":"Trong thức ăn hỗn hợp hoàn chỉnh  cho lợn, yêu cầu số lượng vi khuẩn E.coli là:","answers":["A. Không có trong 10g","B. Không có trong 1kg","C. Không có trong 25g","D. Không có trong 1g"],"correct":3,"explanation":"Đáp án đúng là: Không có trong 1g Vì: E.coli là một loại vi khuẩn đường ruột, và một số chủng E.coli có thể gây ra các bệnh đường ruột nghiêm trọng ở lợn, đặc biệt là lợn con sau cai sữa. Vì vậy  trong thức ăn hỗn hợp hoàn hỉnh cho lợn phải không có vi khuẩn E.coli trong thức ăn Tham khảo:","reference":"Mục 5.2.4.5"},{"id":138,"text":"Theo chỉ tiêu cảm quan, thức ăn hỗn hợp hoàn chỉnh cho lợn con có kích cỡ hạt nghiền là bao nhiêu?","answers":["A. 2,5 mm","B. 1,5 mm","C. 2,0 mm","D. 3,0 mm"],"correct":2,"explanation":"Đáp án đúng là: 2,0 mm Vì: Kích thước hạt mịn giúp lợn con dễ dàng tiêu hóa, vì hệ thống tiêu hóa của chúng vẫn còn non yếu. Tham khảo:","reference":"Mục 5.3."},{"id":139,"text":"Loài vật nuôi nào mẫn cảm nhất với độc tố Aflatoxin?","answers":["A. Dê, cừu","B. Gia cầm","C. Trân, bò","D. Lợn"],"correct":1,"explanation":"Đáp án đúng là: Gia cầm Vì: Gia cầm có hệ thống tiêu hóa nhanh, khiến độc tố Aflatoxin hấp thụ nhanh chóng vào cơ thể Tham khảo:","reference":"Mục 5.2.4."},{"id":140,"text":"Gia súc thiếu …. hay bị mất khẩu vị","answers":["A. Lipit","B. Muối","C. Đường","D. Canxi"],"correct":1,"explanation":"Đáp án đúng là: Muối Vì: Muối (natri clorua) là một trong những chất điện giải chính trong cơ thể. Nó giúp duy trì cân bằng chất lỏng và điện giải, rất quan trọng cho các chức năng tế bào và thần kinh. Khi thiếu muối, sự cân bằng này bị phá vỡ, gây ra các vấn đề về sức khỏe và gi Tham khảo:","reference":"Mục 5.3."},{"id":141,"text":"Trong thức ăn hỗn hợp hoàn chỉnh  cho lợn, yêu cầu hàm lượng thuỷ ngân (Hg) không lớn hơn:","answers":["A. 2,0 mg/kg","B. 5,0 mg/kg","C. 0,1 mg/kg","D. 0,5 mg/kg"],"correct":2,"explanation":"Đáp án đúng là: 0,1 mg/kg Vì: Theo Quy chuẩn kỹ thuật quốc gia QCVN 01-183:2016/BNNPTNT Tham khảo:","reference":"Mục 5.2.4.5"},{"id":142,"text":"Thức ăn hạt sau khi phơi khô, yêu cầu hàm lượng nước không được vượt quá …..","answers":["A. 5 - 10 %","B. 2 – 4%","C. 15 - 17%","D. 10 -12 %"],"correct":2,"explanation":"Đáp án đúng là: 15 - 17% Vì: Độ ẩm cao tạo điều kiện thuận lợi cho sự phát triển của nấm mốc và vi khuẩn, dẫn đến hư hỏng và giảm chất lượng thức ăn. Tham khảo:","reference":"Mục 5.3."},{"id":143,"text":"Chọn đáp án sai: Nguyên nhân làm cho gia súc ăn phải cây, cỏ độc:","answers":["A. Gia súc quá đói nên ham ăn","B. Gia súc không nhận biết được loại cây, cỏ độc","C. Bị đánh đuổi trong khi đang ăn","D. Bãi chăn thả có quá nhiều loại cây, cỏ độc"],"correct":1,"explanation":"Đáp án đúng là: Gia súc không nhận biết được loại cây, cỏ độc Vì: Gia súc có khả năng nhận biết một số loại cây, cỏ độc, thông qua bản năng tự nhiên. Tham khảo:","reference":"Mục 5.2.3"},{"id":144,"text":"Thực phẩm bị nấm mốc độc ký sinh đã gây ra sự biến đổi không những chỉ về các mặt cảm quan, hoá học, sinh học mà còn......đe doạ nghiêm trọng cho sức khoẻ của gia súc, gia cầm nếu ăn phải.","answers":["A. Biến đổi hương vị","B. Sản sinh khí độc","C. Sản sinh độc tố","D. Biến đổi thành phần dinh dưỡng"],"correct":2,"explanation":"Đáp án đúng là: Sản sinh độc tố Vì: Độc tố nấm mốc được coi là một cơ chế tự vệ của nấm mốc để chống lại các vi sinh vật khác, côn trùng hoặc động vật ăn chúng. Độc tố giúp nấm mốc cạnh tranh và tồn tại trong môi trường. Tham khảo:","reference":"Mục 5.2.4."},{"id":145,"text":"Trong thức ăn hỗn hợp hoàn chỉnh  cho lợn, yêu cầu số lượng sâu, mọt, bọ là:","answers":["A. Không có trong 10g","B. Không có trong 25g","C. Không có trong 1g","D. Không có trong 1kg"],"correct":3,"explanation":"Đáp án đúng là: Không có trong 1kg Vì: Chúng có thể làm giảm giá trị dinh dưỡng của thức ăn bằng cách tiêu thụ các chất dinh dưỡng quan trọng. Chúng có thể làm ô nhiễm thức ăn bằng phân và các chất thải khác. Chúng có thể mang theo các mầm bệnh gây hại cho lợn Tham khảo:","reference":"Mục 5.2.4.5"},{"id":146,"text":"Nấm mốc khi ký sinh trên cơ chất dinh dưỡng, đã trích lấy những thành phần dinh dưỡng cần thiết để kiến tạo nên cấu trúc tế bào và sản sinh ra năng lượng cung cấp cho quá trình sống, đồng thời biến đổi về mặt hoá học các chất dinh dưỡng này nhờ.....","answers":["A. Hệ vi sinh vật sống cộng sinh","B. Hệ thống các bào quan phát triển","C. Hệ thống enzym rất mạnh","D. Hệ vi khuẩn sống cộng sinh"],"correct":2,"explanation":"Đáp án đúng là: Hệ thống enzym rất mạnh Vì: Nhờ các enzyme này, nấm mốc có thể biến đổi các chất dinh dưỡng trong thức ăn thành các chất mà chúng cần cho sự phát triển và sinh sản. Quá trình này không chỉ làm thay đổi thành phần hóa học của thức ăn mà còn tạo ra các sản phẩm chuyển hóa khác, bao gồm cả độc tố nấm mốc (mycotoxin) trong một số trường hợp. Tham khảo:","reference":"Mục 5.2.4."},{"id":147,"text":"Phương pháp đánh giá cảm quan không dùng để đánh giá loại thức ăn nào?","answers":["A. Thức ăn nguồn gốc động vật","B. Thức ăn thô xanh, ủ chua.","C. Thức ăn dạng hạt, tinh bột hoặc hỗn hợp","D. Thức ăn bổ sung"],"correct":3,"explanation":"Đáp án đúng là: Thức ăn bổ sung Vì: Đối với thức ăn bổ sung, thành phần dinh dưỡng là yếu tố quan trọng nhất để đánh giá chất lượng và hiệu quả. Nên phương pháp đánh giá cảm quan sẽ không đáp ứng được Tham khảo:","reference":"Mục 5.3.1."},{"id":148,"text":"Nhiễm độc do nấm mốc gây ra biểu hiện rõ nhất ở bộ phận nào của cơ thể?","answers":["A. Gan và thận","B. Dạ dày và ruột","C. Da và lông","D. Phổi và tim"],"correct":0,"explanation":"Đáp án đúng là: Gan và thận Vì: Aflatoxin được chuyển hóa trong gan thành một chất độc hại hơn, gây tổn thương tế bào gan. Tham khảo:","reference":"Mục 5.2.4.5."},{"id":149,"text":"Loại độc tố nào do nấm mốc sinh ra gây cho dầu, mỡ có mùi hôi?","answers":["A. Aflatoxin","B. Mycotoxin","C. NH 3","D. H 2 S"],"correct":0,"explanation":"Đáp án đúng là: Aflatoxin Vì: Aflatoxin có thể gây ra quá trình oxy hóa chất béo, dẫn đến sự hình thành các sản phẩm phân hủy có mùi hôi. Tham khảo:","reference":"Mục 5.2.4."},{"id":150,"text":"Thức ăn ướt sương, hấp hơi, thối hỏng dễ làm cho gia súc bị bệnh:","answers":["A. Rối loạn thần kinh","B. Rối loạn tiêu hoá","C. Rối loạn sinh sản","D. Rối loạn hô hấp, tuần hoàn"],"correct":1,"explanation":"Đáp án đúng là: Rối loạn tiêu hoá Vì: Vì thức ăn kém chất lượng sẽ làm cho vật nuôi mắc các bệnh về tiêu hóa Tham khảo:","reference":"Mục 5.2.1."},{"id":151,"text":"Chọn đáp án sai trong câu sau: Các loại gia súc nên cho vận động:","answers":["A. Gia súc sinh sản","B. Đực giống","C. Gia súc non và hậu bị","D. Gia súc vỗ béo"],"correct":3,"explanation":"Đáp án đúng là: Gia súc vỗ béo Vì: Gia súc vỗ béo không cần vận động nhiều, vì khi vận động nhiều sẽ tiêu hao nhiều năng lượng, gia súc chậm lớn Tham khảo:","reference":"Mục 6.2.3"},{"id":152,"text":"Nếu trong khi vận chuyển, trong đàn có gia súc ốm, chết phải dừng lại, tập trung gia súc, ...","answers":["A. Nhanh chóng đưa gia súc về địa điểm cần thiết","B. Thông tin kịp thời cho cơ quan thú y địa phương để phối hợp xử lý","C. Xử lý ngay những gia súc ốm, chết","D. Điều trị và bồi dưỡng sức khoẻ cho gia súc"],"correct":1,"explanation":"Đáp án đúng là: Thông tin kịp thời cho cơ quan thú y địa phương để phối hợp xử lý Vì: Theo quy đinh tại Luật Thú y Tham khảo:","reference":"Mục 6.3.1."},{"id":153,"text":"Cần chú ý thời tiết, hướng gió và.....khi chăn thả","answers":["A. Vị trí của mặt trời","B. Chuẩn bị dụng cụ thú y, thuốc dự phòng","C. Vị trí đến lán trại để nghỉ chân","D. Vị trí bãi chăn thả"],"correct":0,"explanation":"Đáp án đúng là: Vị trí của mặt trời Vì: Để lựa chọn hướng đi, đường đi cho phù hợp. Tham khảo:","reference":"Mục 6.1.4."},{"id":154,"text":"Cho gia súc uống nước muối sinh lý, trà sát hõm hông bên trái, dắt gia súc đi lại trên đường dốc vừa phải, cho uống nước dưa chua, tháo thụt trực tràng, là phương pháp điều trị...","answers":["A. Liệt dạ cỏ","B. Chướng hơi dạ cỏ","C. Rối loạn tiêu hoá","D. Ngộ độc thức ăn"],"correct":1,"explanation":"Đáp án đúng là: Chướng hơi dạ cỏ Vì: Đây là phương pháp điều trị cho gia súc bị chướng hơi dạ cỏ Tham khảo:","reference":"Mục 6.1.5.3"},{"id":155,"text":"Không để gia súc nằm nghỉ ở chỗ...","answers":["A. Có nhiều cỏ hoặc cỏ non","B. Không có cây to","C. Gần nguồn nước","D. Không có lán trại"],"correct":0,"explanation":"Đáp án đúng là: Có nhiều cỏ hoặc cỏ non Vì: Vì có thể làm nát, gẫy có, hỏng có, ảnh hưởng đến khả năng tái sinh của cỏ Tham khảo:","reference":"Mục 6.1.4."},{"id":156,"text":"Chú ý cung cấp đủ nước uống cho gia súc khi trời nắng, nóng. Nên tận dụng nguồn nước tự nhiên trên bãi chăn, có thể chia gia súc thành nhóm nhỏ để...","answers":["A. Phân chia nước uống đồng đều","B. Tránh lây lan bệnh","C. Tránh chen lấn xô đẩy khi uống nước","D. Tránh gia súc đánh nhau"],"correct":2,"explanation":"Đáp án đúng là: Tránh chen lấn xô đẩy khi uống nước Vì: Thuận lợi cho quá trình quản lý và chăm sóc, nuôi dưỡng gia súc, đảm bảo gia súc có đủ nguồn nước và được uống đủ theo nhu cầu Tham khảo:","reference":"Mục 6.1.3."},{"id":157,"text":"Kiểm tra điều kiện vệ sinh, thức ăn nước uống, sử dụng kháng sinh và hoá dược để khống chế, là phương pháp điều trị...","answers":["A. Chướng hơi dạ cỏ","B. Rối loạn tiêu hoá","C. Ngộ độc thức ăn","D. Liệt dạ cỏ"],"correct":1,"explanation":"Đáp án đúng là: Rối loạn tiêu hoá Vì: Đây là phương pháp chẩn đán và điều trị cho gia súc bị rối loạn tiêu hóa Tham khảo:","reference":"Mục 6.1.5.3"},{"id":158,"text":"Trời mưa không nên cho gia súc dừng lâu ở một chỗ để...","answers":["A. Tránh gây ô nhiễm đất","B. Tránh lây lan dịch bệnh","C. Tất cả các ý đều đúng","D. Tránh dẫm nát mặt cỏ, đất bị nén chặt"],"correct":3,"explanation":"Đáp án đúng là: Tránh dẫm nát mặt cỏ, đất bị nén chặt Vì: Khi mưa ẩm độ của đất tăng lên, Gia súc có khối lượng lớn đứng lâu một chỗ sẽ làm cho đất bị nén chặt và có thể dẫm lên cỏ, làm ảnh hưởng đến khả năng tái sinh của cỏ Tham khảo:","reference":"Mục 6.1.4."},{"id":159,"text":"Không nên tắm cho các loại gia súc sau :","answers":["A. Lợn nuôi thịt","B. Lợn nái chửa","C. Lợn nái nuôi con","D. Trâu, ngựa cày kéo"],"correct":2,"explanation":"Đáp án đúng là: Lợn nái nuôi con Vì: Lợn nái mới đẻ cơ thể còn yếu, lợn con mới sinh ra cơ năng điều tiết thân nhiệt còn kém, nếu tắm sẽ ảnh hưởng đến sức khỏe của lợn mẹ và lợn con Tham khảo:","reference":"Mục 6.2.1.2."},{"id":160,"text":"Chỗ nghỉ chân của gia súc phải khô ráo, nên chọn chỗ có cây xanh bóng mát, địa điểm cách xa nguồn nước ít nhất ...","answers":["A. 50 m","B. 100 m","C. 300 m","D. 200 m"],"correct":1,"explanation":"Đáp án đúng là: 100 m Vì: Để phòng ô nhiễm nguồn nước Tham khảo:","reference":"Mục 6.1.2."},{"id":161,"text":"Để phòng ngừa côn trùng hút máu gia súc, nên áp dụng phương pháp...","answers":["A. Dùng thuốc, hoá dược để phun lên cơ thể gia súc","B. Bắt, giết côn trùng trên cơ thể gia súc","C. Dùng thuốc, hoá dược phun trên đồng cỏ","D. Luân phiên chăn thả theo lô"],"correct":0,"explanation":"Đáp án đúng là: Dùng thuốc, hoá dược để phun lên cơ thể gia súc Vì: Các thuốc và hóa dược tác dụng phòng trị ngoại ký sinh trùng Tham khảo:","reference":"Mục 6.1.5.1."},{"id":162,"text":"Trên đường vận chuyển nên .....để phòng bệnh truyền nhiễm","answers":["A. Tránh tiếp xúc với gia súc khác","B. Tiêm phòng cho gia súc","C. Tránh đi qua khu vực thành thị","D. Cho gia súc ăn uống đầy đủ"],"correct":0,"explanation":"Đáp án đúng là: Tránh tiếp xúc với gia súc khác Vì: Khi cho gia súc tiếp xúc với các vật nuôi khác trên đường đi sẽ là nguy cơ để tiếp xúc với mầm bệnh từ bên ngoài hoặc những động vật đang mang bệnh (ủ bênh) trên xe sẽ gây bệnh cho gia súc khác khi tiếp xúc Tham khảo:","reference":"Mục 6.3.1."},{"id":163,"text":"Khi vận chuyển vật nuôi phải đảm bảo đủ các tiêu chuẩn vệ sinh thú y với phương châm : Tránh không để gia súc sút cân, gày yếu. Tránh phát sinh dịch bệnh nhất là bệnh truyền nhiễm trên đường vận chuyển và....","answers":["A. Không cho gia súc nghỉ tuỳ tiện","B. Đề phòng  phát tán, lây lan mầm bệnh ra ngoài môi trường","C. Không để chất thải rơi vãi  ra môi trường","D. Không vứt xác vật nuôi bừa bãi"],"correct":1,"explanation":"Đáp án đúng là: Đề phòng  phát tán, lây lan mầm bệnh ra ngoài môi trường Vì: Theo quy đinh tại Luật Thú y Tham khảo:","reference":"Mục 6.3."},{"id":164,"text":"Không chăn thả gia súc khi cây, cỏ còn ướt đẫm sương, để...","answers":["A. Tất cả các bệnh đều đúng","B. Tránh chướng hơi dạ cỏ","C. Tránh bị bệnh cầu trùng","D. Tránh bệnh tiêu chảy"],"correct":1,"explanation":"Đáp án đúng là: Tránh chướng hơi dạ cỏ Vì: Vì đây là một trong những nguyên nhân làm cho gia súc bị chướng hơi dạ cỏ Tham khảo:","reference":"Mục 6.1.4."},{"id":165,"text":"Chọn đáp án sai trong câu sau: Gia súc thường cước chân trong trường hợp:","answers":["A. Vệ sinh chân, móng kém","B. Mang thai","C. Nhiệt độ môi trường quá lạnh","D. Cầy bừa vào hôm trời quá rét"],"correct":1,"explanation":"Đáp án đúng là: Mang thai Vì: Gia súc mang thai không phải là nguyên nhân gây cước chân ở gia súc Tham khảo:","reference":"Mục 6.2.2."},{"id":166,"text":"Nên định kỳ luân chuyển chỗ nghỉ ở bãi chăn để....","answers":["A. Diệt mầm bệnh truyền nhiễm","B. Diệt côn trùng ký sinh","C. Đảm bảo vệ sinh","D. Diệt ký sinh trùng"],"correct":2,"explanation":"Đáp án đúng là: Đảm bảo vệ sinh Vì: Thuận tiện cho việc vệ sinh chỗ nghỉ chân Tham khảo:","reference":"Mục 6.1.4."},{"id":167,"text":"Phải tiêm phòng các bệnh truyền nhiễm trước khi vận chuyển gia súc....","answers":["A. 7 ngày","B. 10 ngày","C. 21 ngày","D. 14 ngày"],"correct":3,"explanation":"Đáp án đúng là: 14 ngày Vì: 14 ngày là thời điểm bắt đầu cơ thể mới tạo ra kháng thể có khả năng phòng bệnh Tham khảo:","reference":"Mục 6.3.1."},{"id":168,"text":"Gia súc vận động trên bãi chăn, được tận hưởng ánh nắng mặt trời sẽ giúp ...... chống bênh còi xương, sinh trưởng phát dục tốt.","answers":["A. Tăng cường hấp  thụ can xi, phôtpho","B. Tăng cường chuyển hoá sắt (Fe)","C. Tăng cường quá trình trao đổi chất","D. Tăng cường tổng hợp vitamin D"],"correct":3,"explanation":"Đáp án đúng là: Tăng cường tổng hợp vitamin D Vì: Thông qua ánh nắng mặt trời vào buổi sáng sớm, giúp vật nuôi vận động và tổng hợp vitamin D Tham khảo:","reference":"Mục 6.1."},{"id":169,"text":"Cho gia súc uống nhiều nước đường, kích thích phản xạ nôn, thụt rửa dạ dày, ruột, dùng thuốc trợ tim mạch là phương pháp điều trị ...","answers":["A. Nghẽn thực quản","B. Gia súc ăn phải cây, cỏ độc","C. Rối  loạn tiêu hoá","D. Chướng hơi dạ cỏ"],"correct":1,"explanation":"Đáp án đúng là: Gia súc ăn phải cây, cỏ độc Vì: Đây là phương pháp điều trị cho gia súc bị ngộ độc do ăn phải các cây cỏ có chứa chất độc Tham khảo:","reference":"Mục 6.1.5.3"},{"id":170,"text":"Bãi chăn thả không được có...","answers":["A. Những hố nước tù đọng","B. Những cây, cỏ độc","C. Tất cả đáp án đều đúng","D. Những mảnh kim loại sắc nhọn"],"correct":2,"explanation":"Đáp án đúng là: Tất cả đáp án đều đúng Vì: Bãi chăn thả có nhiều cây cỏ độc, những hố nước tù đọng hay những mảnh kim loại sắc nhọn sẽ gây nguy hiểm cho gia súc trong quá trình chăn thả và có thể gây bệnh cho gia súc Tham khảo:","reference":"Mục 6.1.1."},{"id":171,"text":"Gia súc ngoài bãi chăn dễ bị côn trùng đốt, chích hút máu gây ngứa ngáy khó chịu dễ...","answers":["A. Tạo điều kiện cho vi sinh vật xâm nhập vào cơ thể và gây bệnh","B. Bệnh viêm loét da","C. Gây sưng, đau cơ","D. Gây bệnh viêm khớp"],"correct":0,"explanation":"Đáp án đúng là: Tạo điều kiện cho vi sinh vật xâm nhập vào cơ thể và gây bệnh Vì: Khi bề mặt cơ thể bị trầy xước sẽ tạo điều kiện cho vi sinh vật xâm nhập trên bề mặt da, làm viêm nhiễm Tham khảo:","reference":"Mục 6.1.5.1."},{"id":172,"text":"Chọn đáp án sai trong câu sau: Thường xát chải cho các loài vật nuôi như:","answers":["A. Gia súc lấy sữa","B. Trâu, bò cày kéo","C. Gia cầm sinh sản","D. Gia súc kéo xe (ngựa)"],"correct":2,"explanation":"Đáp án đúng là: Gia cầm sinh sản Vì: Gia cầm sinh sản không phải xát chải, chỉ áp dụng phương pháp vệ sinh da bằng xát chải cho gia súc lớn và tiểu gia súc Tham khảo:","reference":"Mục 6.2.1.1"},{"id":173,"text":"Tiến hành phân loại, chia đàn gia súc để...","answers":["A. Tránh cho gia súc đánh nhau","B. Tiện chăm sóc, nuôi dưỡng","C. Đảm bảo đủ lượng thức ăn thô xanh","D. Gia súc không chèn ép lẫn nhau"],"correct":1,"explanation":"Đáp án đúng là: Tiện chăm sóc, nuôi dưỡng Vì: Khi phân đàn sẽ tiện cho việc quản lý, chăm sóc vật nuôi tốt hơn. Tham khảo:","reference":"Mục 6.1.3."},{"id":174,"text":"Không được chăn thả gia súc ở những nơi...","answers":["A. Đông dân cư","B. Chôn xác gia súc mắc bệnh truyền nhiễm hoặc ổ dịch cũ","C. Có nhiều cây cỏ, độc","D. Có nhiều hầm hố, cầu cống, hố nước tù đọng, dốc trơn trượt"],"correct":1,"explanation":"Đáp án đúng là: Chôn xác gia súc mắc bệnh truyền nhiễm hoặc ổ dịch cũ Vì: Ở những nơi chôn xác gia súc mắc bệnh truyền nhiễm hay ổ dịch cũ ... thì nguy cơ bị nhiễm dịch bệnh là rất cao Tham khảo:","reference":"Mục 6.1.1."},{"id":175,"text":"Cho gia súc tắm trước khi ăn....","answers":["A. 1 – 1,5 giờ","B. 15 – 30 phút","C. 0,5 – 1 giờ","D. 1,5 – 2 giờ"],"correct":0,"explanation":"Đáp án đúng là: 1 – 1,5 giờ Vì: Lúc này thức ăn đã được tiêu hóa một phần sau khi ăn. Nếu tắm cho gia súc sau khi ăn sẽ ức chế quá trình tiêu hóa thức ăn Tham khảo:","reference":"Mục 6.2.1.2."},{"id":176,"text":"Gia cầm mới nhập trại phải nuôi cách ly.... chỉ khi nào không có biểu hiện khác thường mới cho nhập đàn","answers":["A. 10 ngày","B. 30 ngày","C. 15 ngày","D. 7 ngày"],"correct":2,"explanation":"Đáp án đúng là: 15 ngày Vì: Gia cầm mới có thể mang mầm bệnh (vi khuẩn, virus, ký sinh trùng) mà chưa biểu hiện triệu chứng. Nên phải cần có thời gian 15 ngày để cách ly Tham khảo:","reference":"Mục 7.4.1.1."},{"id":177,"text":"Chọn đáp án sai trong câu sau: Phương thức nuôi nhốt gia cầm trên sàn gỗ hoặc lưới thép hiện nay…","answers":["A. Khá phổ biến trong chăn nuôi công nghiệp","B. Giảm chi phí đệm lót","C. Ít được áp dụng trong chăn nuôi công nghiệp","D. Điều kiện vệ sinh đảm bảo"],"correct":2,"explanation":"Đáp án đúng là: Ít được áp dụng trong chăn nuôi công nghiệp Vì: Phương pháp này được áp dụng nhiều trong chăn nuôi công nghiệp hiện nay Tham khảo:","reference":"Mục 7.4."},{"id":178,"text":"Thời gian rửa trứng cho phép...","answers":["A. 6 – 8 phút","B. 2 – 3 phút","C. 3 – 4 phút","D. 4 – 6 phút"],"correct":2,"explanation":"Đáp án đúng là: 3 – 4 phút Vì: Nếu bắt buộc phải rửa bằng nước (ví dụ, trứng quá bẩn), hãy rửa thật nhanh dưới dòng nước chảy nhẹ. Tham khảo:","reference":"Mục 7.4.2.1."},{"id":179,"text":"Gia súc không làm việc thường xuyên, khi mang thai phải duy trì chế độ vận động hàng ngày.....","answers":["A. Để cơ, xương phát triển khoẻ mạnh, tăng cường trao đổi chất","B. Để cơ, xương phát triển khoẻ mạnh, tăng cường trao đổi chất","C. để tăng cường trao đổi chất, tăng sức đề kháng","D. Để ngăn chặn hiện tượng phù chân sau do thai chèn ép lên tĩnh mạch"],"correct":3,"explanation":"Đáp án đúng là: Để ngăn chặn hiện tượng phù chân sau do thai chèn ép lên tĩnh mạch Vì: Tuần hoàn máu tốt cũng giúp giảm nguy cơ phù nề, táo bón và các vấn đề khác liên quan đến thai kỳ. Tham khảo:","reference":"Mục 7.1.2.3."},{"id":180,"text":"Muốn có đực giống tốt, phải thực hiện chăm sóc nuôi dưỡng tốt ngay từ:","answers":["A. Khi con mẹ có chửa","B. Khi sơ sinh","C. Khi hậu bị","D. Khi cai sữa"],"correct":0,"explanation":"Đáp án đúng là: Khi con mẹ có chửa Vì: Dinh dưỡng đầy đủ và cân bằng cho lợn mẹ sẽ giúp lợn con sinh ra có hệ miễn dịch tốt, sức khỏe ổn định.Điều này tạo điều kiện thuận lợi cho sự phát triển của tinh hoàn và sản xuất tinh trùng chất lượng cao khi lợn đực trưởng thành. Tham khảo:","reference":"Mục 7.1.1."},{"id":181,"text":"Khi gia súc đẻ phải giữ yên tĩnh, lau sạch dịch nhớt trên thân thể con non, sau đó...","answers":["A. Cho con non bú càng sớm càng tốt","B. Cho gia súc mẹ ăn uống","C. Đưa gia súc sơ sinh vào ổ, sưởi ấm","D. Chuyển gia súc mẹ về chuồng"],"correct":0,"explanation":"Đáp án đúng là: Cho con non bú càng sớm càng tốt Vì: Sữa đầu (colostrum) rất giàu kháng thể, giúp con non tăng cường hệ miễn dịch, chống lại các bệnh tật. Tham khảo:","reference":"Mục 7.1.2.3."},{"id":182,"text":"Trước khi gia súc đẻ 1 tuần nên ...","answers":["A. Giảm tắm chải vệ sinh thân thể","B. Giảm vận động","C. Giảm lượng thức ăn tinh","D. Giảm thức ăn thô"],"correct":2,"explanation":"Đáp án đúng là: Giảm lượng thức ăn tinh Vì: Việc cho ăn quá nhiều thức ăn tinh làm cho gia súc quá béo, dẫn đến tình trạng đẻ khó, dễ sót nhau, viêm tử cung và khó chửa lại sau khi đẻ. Tham khảo:","reference":"Mục 7.1.2.3."},{"id":183,"text":"Trước khi đẻ 2 – 3 ngày nên giảm ... so với nhu cầu hàng ngày để giảm sức chèn ép cho bào thai","answers":["A. 1/3 lượng thức ăn thô","B. 2/3 lượng thức ăn thô","C. 3/4 lượng thức ăn thô","D. 2/5 lượng thức ăn thô"],"correct":1,"explanation":"Đáp án đúng là: 2/3 lượng thức ăn thô Vì: Vì: để giảm áp lực lên ổ bụng, Tạo điều kiện thuận lợi cho quá trình sinh sản. Trước khi đẻ, hệ tiêu hóa của gia súc mẹ hoạt động kém hiệu quả hơn do áp lực từ tử cung. Ăn quá nhiều thức ăn thô có thể gây khó tiêu, đầy hơi, thậm chí táo bón, ảnh hưởng đến sức khỏe của gia súc mẹ và quá trình sinh sản. Tham khảo:","reference":"Mục 7.1.2.2."},{"id":184,"text":"Nên cho gia súc làm việc sau khi ăn…","answers":["A. 20 phút","B. 60 phút","C. 45 phút","D. 30 phút"],"correct":1,"explanation":"Đáp án đúng là: 60 phút Vì: Việc chờ 60 phút giúp thức ăn được tiêu hóa một phần, giảm áp lực lên hệ tiêu hóa khi gia súc bắt đầu làm việc Tham khảo:","reference":"Mục 7.2.1"},{"id":185,"text":"Bệnh viêm vú có triệu chứng gì điển hình?","answers":["A. Bầu vú sưng to","B. Sốt cao","C. Ngừng tiết sữa","D. Gia súc đau khi vắt sữa"],"correct":3,"explanation":"Đáp án đúng là: Gia súc đau khi vắt sữa Vì: Vú bị sưng to, nóng, đỏ và đau. Có thể có các cục cứng hoặc vùng viêm trên vú. Gia súc tỏ ra đau đớn, khó chịu khi vắt sữa hoặc khi chạm vào vú. Đây là một trong những dấu hiệu rõ ràng nhất của bệnh viêm vú. Tham khảo:","reference":"Mục 7.3.2"},{"id":186,"text":"Trước khi đẻ 1 ngày không nên...","answers":["A. Vận chuyển gia súc","B. Cho gia súc vận động","C. Tắm chải vệ sinh thân thể","D. Cho gia súc ăn"],"correct":1,"explanation":"Đáp án đúng là: Cho gia súc vận động Vì: Vận động mạnh có thể làm tăng thêm căng thẳng, gây ảnh hưởng tiêu cực đến quá trình sinh sản. Việc vận động mạnh có thể làm tăng áp lực lên vùng bụng, làm tăng nguy cơ sa tử cung trước khi đẻ. Tham khảo:","reference":"Mục 7.1.2.3."},{"id":187,"text":"Gia súc cày kéo trong mùa làm việc nhiều, khẩu phần ăn nên tăng thêm..","answers":["A. Tinh bột","B. Khoáng","C. Lipit","D. Protein"],"correct":0,"explanation":"Đáp án đúng là: Tinh bột Vì: Để cung cấp năng lượng cho hoạt động; Duy trì sức khỏe và thể trạng; Tăng cường hiệu suất làm việc; Dễ tiêu hóa Tham khảo:","reference":"Mục 7.2.1"},{"id":188,"text":"Giai đoạn chửa cuối cần cho gia súc ăn","answers":["A. Tăng gấp đôi khẩu phần để đảm bảo nhu cầu cho bào thai phát triển","B. Tăng thêm thức ăn tinh, giàu chất dinh dưỡng, dễ tiêu hoá","C. Tăng gấp ba khẩu phần để đảm bảo nhu cầu cho bào thai phát triển","D. Tăng gấp rưỡi khẩu phần để đảm bảo nhu cầu cho bào thai phát triển"],"correct":1,"explanation":"Đáp án đúng là: Tăng thêm thức ăn tinh, giàu chất dinh dưỡng, dễ tiêu hoá Vì: Đây là thời điểm bào thai phát triển nhanh nhất. tăng cường thức ăn tinh, giàu dinh dưỡng, dễ tiêu hóa trong giai đoạn chửa cuối là biện pháp quan trọng để đảm bảo sức khỏe cho cả gia súc mẹ và gia súc con. Tham khảo:","reference":"Mục 7.1.2.2."},{"id":189,"text":"Gia súc làm việc nặng nhọc phải đảm bảo được uống nước sạch đầy đủ, sau khi gia súc nghỉ khoảng... mới cho uống","answers":["A. 20 phút","B. 45 phút","C. 30 phút","D. 60 phút"],"correct":2,"explanation":"Đáp án đúng là: 30 phút Vì: Sau khi làm việc nặng, gia súc thường rất khát và có xu hướng uống nước một cách ồ ạt. Uống quá nhiều nước lạnh ngay lập tức có thể gây ra tình trạng sốc nước, co thắt dạ dày, thậm chí tử vong. Sau khi vận động mạnh, hô hấp của gia súc tăng nhanh. Việc uống nước ngay có thể gây sặc, hoặc các vấn đề liên quan đến hô hấp. Tham khảo:","reference":"Mục 7.2.1"},{"id":190,"text":"Gia súc cày kéo phải nghỉ hoàn toàn trước khi đẻ ít nhất...","answers":["A. 10 ngày","B. 30 ngày","C. 45 ngày","D. 15 ngày"],"correct":1,"explanation":"Đáp án đúng là: 30 ngày Vì: Đây là khoảng thời gian tối thiểu để gia súc mẹ có thể nghỉ ngơi hoàn toàn, phục hồi sức khỏe và chuẩn bị cho quá trình sinh sản. Tham khảo:","reference":"Mục 7.1.2.2."},{"id":191,"text":"Gia súc mang thai cần cho thức ăn...","answers":["A. Có đủ thành phần dinh dưỡng để bào thai sinh trưởng","B. Có đủ dinh dưỡng để cơ thể mẹ phát triển và đề kháng, chống bệnh tốt","C. Có đủ dinh dưỡng cho gia súc mẹ và bào thai sinh trưởng, phát triển","D. Có đủ dinh dưỡng để cơ thể phát triển, trao đổi chất mạnh"],"correct":2,"explanation":"Đáp án đúng là: Có đủ dinh dưỡng cho gia súc mẹ và bào thai sinh trưởng, phát triển Vì: Thiếu dinh dưỡng có thể khiến gia súc mẹ suy nhược, giảm sức đề kháng, dễ mắc bệnh, ảnh hưởng đến khả năng sinh sản sau này. Thiếu dinh dưỡng có thể dẫn đến bào thai phát triển chậm, dị tật bẩm sinh, hoặc thậm chí chết non. Tham khảo:","reference":"Mục 7.1.2."},{"id":192,"text":"Gia súc làm việc, ra mồ hôi nhiều nên bổ sung thêm...","answers":["A. Đường glucoz","B. Đường saccaroz","C. Muối ăn","D. Vitamin"],"correct":2,"explanation":"Đáp án đúng là: Muối ăn Vì: Khi gia súc làm việc nặng, chúng đổ mồ hôi để hạ nhiệt cơ thể. Mồ hôi không chỉ chứa nước mà còn chứa một lượng đáng kể muối (natri clorua). Việc mất muối này có thể dẫn đến mất cân bằng điện giải. Nên phải bổ sung muối ăn cho gia súc Tham khảo:","reference":"Mục 7.2.1"},{"id":193,"text":"Chọn đáp án sai trong câu sau: Tại sao phải tạo phản xạ có điều kiện trong ăn, uống cho gia cầm?","answers":["A. Nâng cao sức sản xuất","B. Giảm công chăm sóc nuôi dưỡng","C. Tăng khả năng tiêu hoá, hấp thu","D. Tăng cường sức đề kháng"],"correct":1,"explanation":"Đáp án đúng là: Giảm công chăm sóc nuôi dưỡng Vì: Việc tạo phản xạ có điều kiện khi ăn, uống cho gia cầm giúp người chăn nuôi dễ dàng quản lý thời gian cho ăn, không cần phải thúc ép hay mất thời gian chờ đợi gia cầm ăn. Chứ không làm giảm công chăm sóc, nuôi dưỡng Tham khảo:","reference":"Mục 7.4.1.2."},{"id":194,"text":"Chọn đáp án sai trong câu sau: Phương thức nuôi nhốt gia cầm trên sàn gỗ hoặc lưới thép có những ưu điểm gì","answers":["A. Chi phí đầu tư ban đầu thấp","B. Tăng tỷ lệ trứng sạch","C. Thuận lợi cho công tác vệ sinh","D. Nâng mật độ nhốt gia cầm"],"correct":0,"explanation":"Đáp án đúng là: Chi phí đầu tư ban đầu thấp Vì: Chi phí đầu tư ban đầu thường cao hơn so với các phương thức chăn nuôi khác Tham khảo:","reference":"Mục 7.4."},{"id":195,"text":"Các chất tẩy sử dụng để rửa trứng:","answers":["A. Formol 5%","B. Xà phòng 0,5 – 10%","C. NaCl 5%","D. Cloramin 3%"],"correct":1,"explanation":"Đáp án đúng là: Xà phòng 0,5 – 10% Vì: Nếu sử dụng xà phòng nguyên chất để tẩy rửa trứng . Các chất này có thể làm hỏng lớp màng bảo vệ tự nhiên của trứng và làm cho vi khuẩn dễ xâm nhập hơn. Tham khảo:","reference":"Mục 7.4.2.1."},{"id":196,"text":"Trước khi gia súc đẻ 1 ngày phải có ...","answers":["A. Người chuyên trách trực đẻ","B. Vệ sinh thân thể sạch sẽ","C. Dụng cụ, thuốc thú y","D. Chế độ cho ăn hợp lý"],"correct":0,"explanation":"Đáp án đúng là: Người chuyên trách trực đẻ Vì: Để phát hiện và xử lý kịp thời các tình huống khẩn cấp; Hỗ trợ gia súc mẹ trong quá trình sinh; Đảm bảo vệ sinh cho quá trình sinh sản; hăm sóc con non sau khi sinh; Giảm thiểu các rủi ro Tham khảo:","reference":"Mục 7.1.2.3."},{"id":197,"text":"Chọn đáp án sai trong câu sau: Trứng đem ấp phải đảm bảo vệ sinh, bằng cách cụ thể :","answers":["A. Thu nhặt trứng hàng ngày","B. Ngâm trứng vào nước trước khi rửa","C. Rửa trứng bẩn ngay sau khi thu.","D. Phun thuốc khử trùng trứng và máy ấp trước khi ấp trứng"],"correct":1,"explanation":"Đáp án đúng là: Ngâm trứng vào nước trước khi rửa Vì: Không nên ngâm trứng giống vào nước trước khi rửa vì sẽ làm mất lớp màng bảo vệ, Việc ngâm trứng trong nước có thể gây ra sự thay đổi áp suất thẩm thấu giữa bên trong và bên ngoài trứng. Điều này có thể khiến nước và vi khuẩn từ bên ngoài xâm nhập vào bên trong trứng qua các lỗ nhỏ trên vỏ, làm tăng nguy cơ nhiễm trùng và làm giảm tỷ lệ nở. Tham khảo:","reference":"Mục 7.4.2.1."},{"id":198,"text":"Gia súc cái không sinh sản được thường do:","answers":["A. Chăm sóc nuôi dưỡng tốt, gia súc quá béo, xác định thời điểm phối giống không chính xác.","B. Chăm sóc nuôi dưỡng kém, gia súc quá gầy, mắc bệnh viêm tử cung do sát nhau khi đẻ.","C. Chăm sóc nuôi dưỡng tốt, khai thác sữa quá lâu, chất lượng tinh dịch không đảm bảo.","D. Chăm sóc nuôi dưỡng không hợp lý, do bệnh tật hoặc chất lượng tinh dịch không đảm bảo, xác định thời điểm phối giống không chính xác."],"correct":3,"explanation":"Đáp án đúng là: Chăm sóc nuôi dưỡng không hợp lý, do bệnh tật hoặc chất lượng tinh dịch không đảm bảo, xác định thời điểm phối giống không chính xác. Vì: Đây chính là nguyên nhân chính làm cho gia súc cái không sinh sản được Tham khảo:","reference":"Mục 7.1.2."},{"id":199,"text":"Khẩu phần ăn của đực giống nên có","answers":["A. Ít thức ăn thô, nhiều chất đạm, chất khoáng và vitamin","B. Nhiều thức ăn thô, chất đạm, chất khoáng và vi tamin","C. Ít tinh bột và chất đạm, nhiều chất khoáng và vitamin","D. Nhiều tinh bột, chất đạm, chất khoáng và vitamin"],"correct":0,"explanation":"Đáp án đúng là: Ít thức ăn thô, nhiều chất đạm, chất khoáng và vitamin Vì: Chất đạm là thành phần quan trọng để xây dựng cơ bắp và sản xuất tinh trùng. Các chất khoáng và vitamin đóng vai trò quan trọng trong việc duy trì chức năng sinh sản của lợn đực. Thức ăn thô có hàm lượng chất xơ cao, có thể gây khó tiêu và ảnh hưởng đến khả năng hấp thụ các chất dinh dưỡng khác. Tham khảo:","reference":"Mục 7.1.1."},{"id":200,"text":"Chọn đáp án sai trong câu sau: Yêu cầu vệ sinh chung đối với dụng cụ làm việc của gia súc như sau:","answers":["A. Không gây trở ngại cho hoạt động bình thường của cơ thể","B. Dụng cụ phải đặt đúng vị trí của cơ thể gia súc","C. Không làm tổn thương da, cơ của gia súc hoặc gây kích ứng ở vị trí tiếp xúc với dụng cụ","D. Dụng cụ phải đảm bảo vệ sinh, kích cỡ phù hợp với cơ thể gia súc"],"correct":1,"explanation":"Đáp án đúng là: Dụng cụ phải đặt đúng vị trí của cơ thể gia súc Vì: Dụng cụ phải đặt đúng vị trí của cơ thể gia súc không phải là yêu cầu về dụng cụ làm việc của gia súc. Tham khảo:","reference":"Mục 7.2.2"}];
+</script>
 
-    <script>
-      (function () {
-        var LETTERS = "ABCDEFGHIJ";
-        var container = document.getElementById("questionContainer");
-        var noResults = document.getElementById("noResults");
-        var searchInput = document.getElementById("searchInput");
-        var searchClear = document.getElementById("searchClear");
-        var countEl = document.getElementById("searchCount");
-        var total = QUESTIONS.length;
+<script>
+(function () {
+  var LETTERS = "ABCDEFGHIJ";
+  var container = document.getElementById("questionContainer");
+  var noResults = document.getElementById("noResults");
+  var searchInput = document.getElementById("searchInput");
+  var searchClear = document.getElementById("searchClear");
+  var countEl = document.getElementById("searchCount");
+  var total = QUESTIONS.length;
 
-        /* ── Escape HTML ── */
-        function esc(s) {
-          return String(s)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-        }
+  /* ── Escape HTML ── */
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-        /* ── Highlight từ khóa ── */
-        function highlight(text, term) {
-          if (!term) return esc(text);
-          var safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          return esc(text).replace(
-            new RegExp("(" + safe.replace(/&amp;/g, "&amp;amp;") + ")", "gi"),
-            "<mark>$1</mark>",
-          );
-        }
+  /* ── Highlight từ khóa ── */
+  function highlight(text, term) {
+    if (!term) return esc(text);
+    var safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return esc(text).replace(
+      new RegExp("(" + safe.replace(/&amp;/g, "&amp;amp;") + ")", "gi"),
+      "<mark>$1</mark>"
+    );
+  }
 
-        /* ── Render 1 câu hỏi ── */
-        function renderQ(q, term) {
-          var answersHtml = q.answers
-            .map(function (ans, i) {
-              var isCorrect = i === q.correct;
-              var cls = "answer-item" + (isCorrect ? " correct" : "");
-              var check = isCorrect
-                ? '<span class="check-mark">&#10003;</span>'
-                : "";
-              return (
-                '<div class="' +
-                cls +
-                '">' +
-                '<span class="answer-letter">' +
-                (LETTERS[i] || i + 1) +
-                ".</span>" +
-                '<span class="answer-text">' +
-                highlight(ans, term) +
-                "</span>" +
-                check +
-                "</div>"
-              );
-            })
-            .join("");
+  /* ── Render 1 câu hỏi ── */
+  function renderQ(q, term) {
+    var answersHtml = q.answers.map(function (ans, i) {
+      var isCorrect = i === q.correct;
+      var cls = "answer-item" + (isCorrect ? " correct" : "");
+      var check = isCorrect ? '<span class="check-mark">&#10003;</span>' : "";
+      return (
+        '<div class="' + cls + '">' +
+        '<span class="answer-letter">' + (LETTERS[i] || i + 1) + ".</span>" +
+        '<span class="answer-text">' + highlight(ans, term) + "</span>" +
+        check +
+        "</div>"
+      );
+    }).join("");
 
-          var feedbackHtml = "";
-          if (q.explanation || q.reference) {
-            feedbackHtml =
-              '<div class="feedback-section">' +
-              (q.explanation
-                ? "<p><strong>Vì: </strong>" + esc(q.explanation) + "</p>"
-                : "") +
-              (q.reference
-                ? "<p><strong>Tham khảo: </strong>" + esc(q.reference) + "</p>"
-                : "") +
-              "</div>";
-          }
+    var feedbackHtml = "";
+    if (q.explanation || q.reference) {
+      feedbackHtml =
+        '<div class="feedback-section">' +
+        (q.explanation
+          ? "<p><strong>Vì: </strong>" + esc(q.explanation) + "</p>"
+          : "") +
+        (q.reference
+          ? "<p><strong>Tham khảo: </strong>" + esc(q.reference) + "</p>"
+          : "") +
+        "</div>";
+    }
 
-          var imagesHtml = "";
-          if (q.images && q.images.length) {
-            imagesHtml =
-              '<div class="q-images">' +
-              q.images
-                .map(function (src) {
-                  return (
-                    '<img src="' +
-                    esc(src) +
-                    '" alt="" loading="lazy" ' +
-                    "onerror=\"this.style.display='none'\">"
-                  );
-                })
-                .join("") +
-              "</div>";
-          }
-
+    var imagesHtml = "";
+    if (q.images && q.images.length) {
+      imagesHtml =
+        '<div class="q-images">' +
+        q.images.map(function (src) {
           return (
-            '<div class="question-block" id="q' +
-            q.id +
-            '">' +
-            '<div class="question-header">' +
-            '<span class="q-badge">Câu ' +
-            q.id +
-            "</span>" +
-            "</div>" +
-            '<div class="question-text">' +
-            highlight(q.text, term) +
-            "</div>" +
-            imagesHtml +
-            '<div class="answers">' +
-            answersHtml +
-            "</div>" +
-            feedbackHtml +
-            "</div>"
+            '<img src="' + esc(src) + '" alt="" loading="lazy" ' +
+            'onerror="this.style.display=\'none\'">'
           );
-        }
+        }).join("") +
+        "</div>";
+    }
 
-        /* ── Render danh sách câu hỏi ── */
-        function renderList(filtered, term) {
-          // Xóa các block cũ (giữ lại #noResults)
-          var old = container.querySelectorAll(".question-block");
-          old.forEach(function (el) {
-            el.remove();
-          });
+    return (
+      '<div class="question-block" id="q' + q.id + '">' +
+      '<div class="question-header">' +
+      '<span class="q-badge">Câu ' + q.id + "</span>" +
+      "</div>" +
+      '<div class="question-text">' + highlight(q.text, term) + "</div>" +
+      imagesHtml +
+      '<div class="answers">' + answersHtml + "</div>" +
+      feedbackHtml +
+      "</div>"
+    );
+  }
 
-          if (filtered.length === 0) {
-            noResults.style.display = "block";
-          } else {
-            noResults.style.display = "none";
-            var frag = document.createDocumentFragment();
-            filtered.forEach(function (q) {
-              var div = document.createElement("div");
-              div.innerHTML = renderQ(q, term);
-              frag.appendChild(div.firstChild);
-            });
-            container.appendChild(frag);
-          }
+  /* ── Render danh sách câu hỏi ── */
+  function renderList(filtered, term) {
+    // Xóa các block cũ (giữ lại #noResults)
+    var old = container.querySelectorAll(".question-block");
+    old.forEach(function (el) { el.remove(); });
 
-          countEl.innerHTML =
-            "<strong>" + filtered.length + "</strong> / " + total + " câu";
-        }
+    if (filtered.length === 0) {
+      noResults.style.display = "block";
+    } else {
+      noResults.style.display = "none";
+      var frag = document.createDocumentFragment();
+      filtered.forEach(function (q) {
+        var div = document.createElement("div");
+        div.innerHTML = renderQ(q, term);
+        frag.appendChild(div.firstChild);
+      });
+      container.appendChild(frag);
+    }
 
-        /* ── Lọc câu hỏi ── */
-        function doSearch(term) {
-          var t = term.trim().toLowerCase();
-          var filtered = t
-            ? QUESTIONS.filter(function (q) {
-                return (
-                  q.text.toLowerCase().includes(t) ||
-                  q.answers.some(function (a) {
-                    return a.toLowerCase().includes(t);
-                  })
-                );
-              })
-            : QUESTIONS;
+    countEl.innerHTML =
+      "<strong>" + filtered.length + "</strong> / " + total + " câu";
+  }
 
-          searchClear.style.display = term ? "block" : "none";
-          renderList(filtered, term.trim());
-        }
+  /* ── Lọc câu hỏi ── */
+  function doSearch(term) {
+    var t = term.trim().toLowerCase();
+    var filtered = t
+      ? QUESTIONS.filter(function (q) {
+          return (
+            q.text.toLowerCase().includes(t) ||
+            q.answers.some(function (a) { return a.toLowerCase().includes(t); })
+          );
+        })
+      : QUESTIONS;
 
-        /* ── Khởi tạo ── */
-        renderList(QUESTIONS, "");
+    searchClear.style.display = term ? "block" : "none";
+    renderList(filtered, term.trim());
+  }
 
-        searchInput.addEventListener("input", function () {
-          doSearch(this.value);
-        });
-        searchClear.addEventListener("click", function () {
-          searchInput.value = "";
-          doSearch("");
-          searchInput.focus();
-        });
+  /* ── Khởi tạo ── */
+  renderList(QUESTIONS, "");
 
-        /* ── Scroll to top ── */
-        var scrollBtn = document.getElementById("scrollTopBtn");
-        window.addEventListener(
-          "scroll",
-          function () {
-            scrollBtn.style.display = window.scrollY > 320 ? "flex" : "none";
-          },
-          { passive: true },
-        );
-        scrollBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      })();
-    </script>
-  </body>
+  searchInput.addEventListener("input", function () {
+    doSearch(this.value);
+  });
+  searchClear.addEventListener("click", function () {
+    searchInput.value = "";
+    doSearch("");
+    searchInput.focus();
+  });
+
+  /* ── Scroll to top ── */
+  var scrollBtn = document.getElementById("scrollTopBtn");
+  window.addEventListener("scroll", function () {
+    scrollBtn.style.display = window.scrollY > 320 ? "flex" : "none";
+  }, { passive: true });
+  scrollBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
 </html>
